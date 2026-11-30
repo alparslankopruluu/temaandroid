@@ -29,3 +29,4 @@ legal-worker/.wrangler/
 screenshots/raw/
 screenshots/upload/
 .asc/reports/
+ai-worker/.wrangler/

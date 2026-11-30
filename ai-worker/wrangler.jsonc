@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "screenmotion-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  // No request, prompt or image logging: invocation logs and traces stay off.
+  "observability": { "enabled": false },
+  "ai": { "binding": "AI" },
+  "kv_namespaces": [
+    // Replace with the id printed by `wrangler kv namespace create screenmotion-ai-quota` (see README).
+    { "binding": "QUOTA", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ],
+  "vars": {
+    "FIREBASE_PROJECTS": "screenmotion-dev,screenmotion-prod",
+    // RevenueCat public iOS SDK key: the same value as REVENUECAT_API_KEY in project.yml. Not a secret.
+    "REVENUECAT_PUBLIC_KEY": "appl_TmvNHRdUtFCFHyWJpURYkkAyCQe",
+    "FREE_TOTAL": "2",
+    "PRO_MONTHLY": "20",
+    // Generations per UTC day across all users. Bounds spend; unset or invalid keeps the service closed.
+    "DAILY_CAP": "300"
+  }
+}
