@@ -220,4 +220,7 @@ Lite mer du.</string>
     <string name="widget_selectionhint" formatted="false">Välj en bakgrund och lägg sedan till en ScreenMotion-widget från hemskärmen.</string>
     <string name="widget_style" formatted="false">Stil</string>
     <string name="widget_theme" formatted="false">Widgetbakgrund</string>
+    <string name="pro_starttrial" formatted="false">Starta min gratis provperiod</string>
+    <string name="pro_trial_badge" formatted="false">%%d dagar gratis</string>
+    <string name="pro_trial_then" formatted="false">Ingen betalning nu. %%1$d dagar gratis, sedan %%2$@ per år.</string>
 </resources>

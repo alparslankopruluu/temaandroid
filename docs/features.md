@@ -21,12 +21,16 @@
 | Tappable widget (day → dusk → night + effect) | Widget extension | None | widget.tap | iOS 1.0.4 (M6) |
 | Lock Screen cards, pill filters, free featured scene | Discover | None | discover.video*, filter.* | iOS 1.0.4 (M6) |
 | Paywall v2: trial timeline, per-week price, welcome offer, locked-scene offer with free preview | Paywall | pro_paywall_viewed(source), pro_paywall_closed, pro_preview_chosen | pro.* | iOS 1.0.4 (M6) |
-| Rating prompt after 1st and 3rd successful save | Export / VideoLive | review_requested | None | iOS 1.0.4 (M6) |
+| Rating prompt after 1st and 3rd successful save (1.0.5: shown when the user returns to the app) | Export / VideoLive | review_requested | None | iOS 1.0.4 (M6) |
 | Onboarding v2: 3 value pages, interest pick, personalized offer (Skip always visible); one-time trial offer for upgraders | Welcome / Root | onboarding_step, onboarding_interests, onboarding_completed, pro_paywall_viewed(source=welcome/upgrade) | onboarding.*, welcome.* | iOS 1.0.4 (M6) |
 | Paywall v3: lifetime plan, yearly savings badge, pinned CTA with trial price line, plan-aware terms, Pro loop header | Paywall | pro_plan_selected, pro_purchase_completed/cancelled(source, plan) | pro.lifetime*, pro.save, pro.trial.then, pro.terms.lifetime | iOS 1.0.4 (M6) |
 | Halloween season: 3 code-rendered Pro loops, Halloween filter, season-first Discover order, `screenmotion://discover/halloween` | Discover / Onboarding | None | theme.halloween-*, filter.halloween | iOS 1.0.4 (M6) |
 | Live-only saving (Live Photo; Spatial still on iOS 26), Lock Screen Live Photo metadata, Fill/Fit video framing, preview-first locked scenes, Pumpkin Patch seasonal gift | Export / VideoLive / Discover | scene_opened, video_converted(framing) | export.description, platform.short, video.framing/fill/fit | iOS 1.0.4 (M6) |
 | Nightstand open-on-charge guide (Shortcuts automation) and remembered scene | Nightstand | charging_guide_viewed | nightstand.auto.* | iOS 1.0.4 (M6) |
+| Paywall v4: moonlit ambient sky (seeded Canvas: stars, nebula drift, breathing moon, shooting star), three-phone Lock Screen fan with the live hero scene, frosted plan cards, buy button armed 0.7 s after appearing | Paywall | unchanged | unchanged | iOS 1.0.5 (M7) |
+| Three-step wallpaper handoff on the saved screen with Open Photos; rating asked on return to the app instead of on top of the save | Export / VideoLive / Discover | setup_photos_opened, review_requested | setup.* | iOS 1.0.5 (M7) |
+| Halloween pill and onboarding interest shown only in season; Discover hero swaps its loop when the featured scene changes | Discover / Onboarding | None | None | iOS 1.0.5 (M7) |
+| Android paywall shows the Play free trial (badge, Start my free trial, price line) when the yearly base plan carries one | Android Paywall | None | pro.trial.*, pro.startTrial | Android source (unreleased) |
 | 22 languages | All screens and widget | None | all | iOS baseline |
 | 22-locale App Store screenshots | Store listing | None | store.screenshots | iOS 1.0 |
 | Native Android experience | Welcome / Discover / Editor / Library / Settings | onboarding_viewed, onboarding_completed, editor_viewed, design_saved | canonical shared keys | Android 1.0; Firebase M5 |

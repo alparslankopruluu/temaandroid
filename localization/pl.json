@@ -275,5 +275,11 @@
   "settings.notifications": "Nowe sceny i oferty",
   "settings.notifications.on": "Włączone",
   "settings.notifications.off": "Wyłączone",
-  "export.completeLook": "Dokończ wygląd: ikony i widżety"
+  "export.completeLook": "Dokończ wygląd: ikony i widżety",
+  "setup.title": "Teraz ustaw ją na ekranie blokady",
+  "setup.step.1": "Otwórz zapisane przed chwilą Live Photo.",
+  "setup.step.2": "Stuknij Udostępnij, a potem Użyj jako tapety.",
+  "setup.step.3": "Stuknij Dodaj. Animacja odtworzy się po wybudzeniu iPhone’a.",
+  "setup.openPhotos": "Otwórz Zdjęcia",
+  "setup.fullGuide": "Zobacz pełny przewodnik"
 }

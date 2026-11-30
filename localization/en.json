@@ -275,5 +275,11 @@
   "settings.notifications": "New scenes & offers",
   "settings.notifications.on": "On",
   "settings.notifications.off": "Off",
-  "export.completeLook": "Complete the look: icons & widgets"
+  "export.completeLook": "Complete the look: icons & widgets",
+  "setup.title": "Now put it on your Lock Screen",
+  "setup.step.1": "Open the Live Photo you just saved.",
+  "setup.step.2": "Tap Share, then Use as Wallpaper.",
+  "setup.step.3": "Tap Add. It plays when you wake your iPhone.",
+  "setup.openPhotos": "Open Photos",
+  "setup.fullGuide": "See the full guide"
 }

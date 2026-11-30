@@ -84,7 +84,7 @@ struct WelcomeView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text("onboarding.interests.detail").foregroundStyle(Design.muted)
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                ForEach(DiscoverFilter.interests(in: themes)) { item in interestCard(item) }
+                ForEach(DiscoverFilter.interests(in: themes, on: LockScreenClock.displayDate(.now))) { item in interestCard(item) }
             }
             Spacer()
             PrimaryButton(title: picked.isEmpty ? "onboarding.next" : "onboarding.interests.done") { finishPages() }

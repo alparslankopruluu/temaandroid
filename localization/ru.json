@@ -275,5 +275,11 @@
   "settings.notifications": "Новые сцены и предложения",
   "settings.notifications.on": "Вкл.",
   "settings.notifications.off": "Выкл.",
-  "export.completeLook": "Завершите образ: иконки и виджеты"
+  "export.completeLook": "Завершите образ: иконки и виджеты",
+  "setup.title": "Теперь поставьте на экран блокировки",
+  "setup.step.1": "Откройте Live Photo, которое вы только что сохранили.",
+  "setup.step.2": "Нажмите «Поделиться», затем «Сделать обоями».",
+  "setup.step.3": "Нажмите «Добавить». Обои оживают, когда вы выводите iPhone из сна.",
+  "setup.openPhotos": "Открыть «Фото»",
+  "setup.fullGuide": "Открыть полную инструкцию"
 }

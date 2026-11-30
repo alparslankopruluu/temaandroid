@@ -275,5 +275,11 @@
   "settings.notifications": "Nieuwe scènes en aanbiedingen",
   "settings.notifications.on": "Aan",
   "settings.notifications.off": "Uit",
-  "export.completeLook": "Maak de look af: iconen en widgets"
+  "export.completeLook": "Maak de look af: iconen en widgets",
+  "setup.title": "Zet hem nu op je toegangsscherm",
+  "setup.step.1": "Open de Live Photo die je net hebt bewaard.",
+  "setup.step.2": "Tik op Deel en kies Gebruik als achtergrond.",
+  "setup.step.3": "Tik op Voeg toe. Hij beweegt als je je iPhone wekt.",
+  "setup.openPhotos": "Open Foto’s",
+  "setup.fullGuide": "Bekijk de volledige uitleg"
 }

@@ -111,12 +111,40 @@ final class LibraryTests: XCTestCase {
         XCTAssertEqual(ThemeCatalog.offer(in: themes, on: afterSeason)?.isHalloween, false)
         XCTAssertEqual(ThemeCatalog.offer(in: themes, on: afterSeason)?.isFree, false)
         XCTAssertEqual(ThemeCatalog.featured(in: themes)?.isFree, true)
-        XCTAssertEqual(DiscoverFilter.visible(in: themes).first, .all)
-        XCTAssertTrue(DiscoverFilter.interests(in: themes).contains(.halloween))
-        XCTAssertFalse(DiscoverFilter.visible(in: themes.filter { !$0.isHalloween }).contains(.halloween))
+        XCTAssertEqual(DiscoverFilter.visible(in: themes, on: inSeason).first, .all)
+        XCTAssertTrue(DiscoverFilter.interests(in: themes, on: inSeason).contains(.halloween))
+        XCTAssertFalse(DiscoverFilter.interests(in: themes, on: afterSeason).contains(.halloween), "no stale seasonal pick in onboarding")
+        XCTAssertFalse(DiscoverFilter.visible(in: themes, on: afterSeason).contains(.halloween))
+        XCTAssertFalse(DiscoverFilter.visible(in: themes.filter { !$0.isHalloween }, on: inSeason).contains(.halloween))
         XCTAssertTrue(Theme.isSeasonalGift(id: "halloween-pumpkins", on: inSeason))
         XCTAssertFalse(Theme.isSeasonalGift(id: "halloween-pumpkins", on: afterSeason))
         XCTAssertFalse(Theme.isSeasonalGift(id: "halloween-moon", on: inSeason))
+    }
+    func testPaywallShowcaseFlanksHeroWithOtherProCollections() {
+        let themes = ThemeCatalog.bundled.themes
+        let hero = ThemeCatalog.offer(in: themes, on: Date(timeIntervalSince1970: 1_796_000_000))
+        let sides = ThemeCatalog.showcase(around: hero, in: themes)
+        XCTAssertEqual(sides.count, 2)
+        XCTAssertTrue(sides.allSatisfy { !$0.isFree && $0.id != hero?.id })
+        XCTAssertNotEqual(sides[0].collection, sides[1].collection)
+        XCTAssertFalse(sides.contains { $0.collection == hero?.collection })
+        XCTAssertEqual(ThemeCatalog.showcase(around: hero, in: themes).map(\.id), sides.map(\.id), "stable across calls")
+        XCTAssertTrue(ThemeCatalog.showcase(around: nil, in: themes.filter(\.isFree)).isEmpty)
+    }
+    @MainActor func testReviewIsQueuedBySaveAndTakenOnce() throws {
+        let suite = "review-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let library = LibraryStore(defaults: defaults)
+        XCTAssertFalse(library.takePendingReview(), "nothing is asked before a save")
+        library.queueReview(afterSave: library.recordSuccessfulExport())
+        XCTAssertTrue(LibraryStore(defaults: defaults).reviewPending, "survives a relaunch until the user returns")
+        XCTAssertTrue(library.takePendingReview())
+        XCTAssertFalse(library.takePendingReview(), "one save, one prompt")
+        library.queueReview(afterSave: library.recordSuccessfulExport())
+        XCTAssertFalse(library.reviewPending, "the 2nd save belongs to the notification question")
+        library.queueReview(afterSave: library.recordSuccessfulExport())
+        XCTAssertTrue(library.reviewPending)
     }
     func testYearlySavingsBadgeMath() {
         XCTAssertEqual(PaywallMath.yearlySavingsPercent(yearly: Decimal(string: "29.99")!, monthly: Decimal(string: "6.99")!), 64)

@@ -85,6 +85,7 @@ import com.screenmotion.studio.model.ThemeCollection
 import com.screenmotion.studio.scene.SceneRenderer
 import com.screenmotion.studio.wallpaper.ScreenMotionWallpaperService
 import com.screenmotion.studio.purchase.PurchaseState
+import com.screenmotion.studio.purchase.TrialCopy
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
@@ -768,7 +769,9 @@ private fun PaywallScreen(
                 SurfaceCard(Modifier.clickable { selected = option.id }) {
                     Text(if (option.annual) l("pro.yearly") else l("pro.monthly"), style = MaterialTheme.typography.titleMedium)
                     Text(option.localizedPrice)
-                    if (option.annual) Text(l("pro.mostPopular"), color = ScreenAccent)
+                    val trialDays = option.trialDays
+                    if (trialDays != null) Text(TrialCopy.fill(l("pro.trial.badge"), trialDays), color = ScreenAccent)
+                    else if (option.annual) Text(l("pro.mostPopular"), color = ScreenAccent)
                     Text(if (selected == option.id) "●" else "○", color = ScreenAccent)
                 }
             }
@@ -777,11 +780,18 @@ private fun PaywallScreen(
             item { SurfaceCard { Text(l("pro.monthly")) } }
         }
         if (purchases.configured && selected != null) {
+            val chosen = purchases.options.firstOrNull { it.id == selected }
+            val trialDays = chosen?.trialDays?.takeIf { !isPro }
             item {
-                PrimaryButton(if (purchases.loading) l("purchase.working") else if (isPro) l("pro.active") else l("pro.continue")) {
+                val action = if (trialDays != null) l("pro.startTrial") else l("pro.continue")
+                PrimaryButton(if (purchases.loading) l("purchase.working") else if (isPro) l("pro.active") else action) {
                     val activity = context as? android.app.Activity
                     if (!isPro && !purchases.loading && activity != null) selected?.let { purchase(activity, it) }
                 }
+            }
+            // What the trial costs afterwards sits directly under the button, as on iOS.
+            if (trialDays != null && chosen != null) {
+                item { Text(TrialCopy.fill(l("pro.trial.then"), trialDays, chosen.localizedPrice), color = ScreenAccent, style = MaterialTheme.typography.bodySmall) }
             }
             if (purchases.error) item { TextButton(retry) { Text(l("action.retry")) } }
         } else if (BuildConfig.DEBUG) {

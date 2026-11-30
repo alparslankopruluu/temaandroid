@@ -220,4 +220,7 @@
     <string name="widget_selectionhint" formatted="false">बैकग्राउंड चुनें, फिर होम स्क्रीन से ScreenMotion विजेट जोड़ें।</string>
     <string name="widget_style" formatted="false">शैली</string>
     <string name="widget_theme" formatted="false">विजेट बैकग्राउंड</string>
+    <string name="pro_starttrial" formatted="false">मेरा मुफ़्त ट्रायल शुरू करें</string>
+    <string name="pro_trial_badge" formatted="false">%%d दिन मुफ़्त</string>
+    <string name="pro_trial_then" formatted="false">अभी कोई भुगतान नहीं। %%1$d दिन मुफ़्त, फिर %%2$@ प्रति वर्ष।</string>
 </resources>

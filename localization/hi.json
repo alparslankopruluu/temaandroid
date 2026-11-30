@@ -275,5 +275,11 @@
   "settings.notifications": "नए सीन और ऑफ़र",
   "settings.notifications.on": "चालू",
   "settings.notifications.off": "बंद",
-  "export.completeLook": "लुक पूरा करें: आइकन और विजेट"
+  "export.completeLook": "लुक पूरा करें: आइकन और विजेट",
+  "setup.title": "अब इसे अपनी लॉक स्क्रीन पर लगाएं",
+  "setup.step.1": "अभी सहेजा गया Live Photo खोलें।",
+  "setup.step.2": "शेयर पर टैप करें, फिर “वॉलपेपर के रूप में उपयोग करें” चुनें।",
+  "setup.step.3": "जोड़ें पर टैप करें। iPhone जगाने पर यह चलता है।",
+  "setup.openPhotos": "Photos खोलें",
+  "setup.fullGuide": "पूरी गाइड देखें"
 }

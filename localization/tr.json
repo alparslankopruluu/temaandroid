@@ -275,5 +275,11 @@
   "settings.notifications": "Yeni sahneler ve teklifler",
   "settings.notifications.on": "Açık",
   "settings.notifications.off": "Kapalı",
-  "export.completeLook": "Görünümü tamamla: simgeler ve widget'lar"
+  "export.completeLook": "Görünümü tamamla: simgeler ve widget'lar",
+  "setup.title": "Şimdi kilit ekranına koy",
+  "setup.step.1": "Az önce kaydettiğin Live Photo’yu aç.",
+  "setup.step.2": "Paylaş’a, ardından Duvar Kâğıdı Olarak Kullan’a dokun.",
+  "setup.step.3": "Ekle’ye dokun. iPhone’unu uyandırdığında oynar.",
+  "setup.openPhotos": "Fotoğraflar’ı aç",
+  "setup.fullGuide": "Tüm rehberi gör"
 }

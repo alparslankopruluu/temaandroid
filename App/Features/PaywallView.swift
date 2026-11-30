@@ -19,12 +19,15 @@ struct ProPaywallView: View {
         Group {
             if loading {
                 ZStack {
-                    Design.background.ignoresSafeArea()
-                    ProgressView()
+                    // The sky starts immediately, so the wait for the store already feels like the offer.
+                    PaywallAmbience().ignoresSafeArea()
+                    ProgressView().tint(.white)
                 }
             } else if let offering {
+                let hero = theme ?? ThemeCatalog.offer(in: content.catalog.themes)
                 NativePaywallView(offering: offering, eligibility: eligibility, source: source,
-                                  theme: theme ?? ThemeCatalog.offer(in: content.catalog.themes),
+                                  theme: hero,
+                                  showcase: ThemeCatalog.showcase(around: hero, in: content.catalog.themes),
                                   sceneCount: content.catalog.themes.count,
                                   loopCount: content.catalog.themes.filter { $0.loopResource != nil }.count,
                                   onPreview: onPreview)
@@ -96,11 +99,15 @@ private struct NativePaywallView: View {
     let eligibility: [String: Bool]
     let source: PaywallSource
     let theme: Theme?
+    let showcase: [Theme]
     let sceneCount: Int
     let loopCount: Int
     let onPreview: (() -> Void)?
     @State private var busy = false
     @State private var appeared = false
+    /// The buy button ignores taps until the screen has settled: the onboarding button that leads here
+    /// sits in the same place, and a double tap must not open Apple's purchase sheet.
+    @State private var armed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selected: Package?
 
@@ -139,18 +146,22 @@ private struct NativePaywallView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                header
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("pro.title").font(.system(.largeTitle, design: .rounded, weight: .bold))
+                PaywallShowcase(hero: theme, sides: showcase, appeared: appeared)
+                    .padding(.top, 40)
+                VStack(spacing: 8) {
+                    Text("pro.title").font(.system(.largeTitle, design: .serif, weight: .semibold))
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("pro.subtitle").font(.body).foregroundStyle(Design.muted)
+                    Text("pro.subtitle").font(.body).foregroundStyle(.white.opacity(0.72))
                 }
+                .multilineTextAlignment(.center).frame(maxWidth: .infinity)
                 VStack(alignment: .leading, spacing: 12) {
                     benefit(String(format: L("pro.benefit.scenes"), sceneCount, loopCount), symbol: "play.rectangle.on.rectangle", order: 0)
                     benefit("pro.benefit.video", symbol: "livephoto", order: 1)
                     benefit("pro.benefit.packs", symbol: "app.dashed", order: 2)
                     benefit("pro.benefit.exports", symbol: "arrow.down.circle", order: 3)
                 }
+                .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                .background(.ultraThinMaterial.opacity(0.6), in: RoundedRectangle(cornerRadius: 20))
                 ForEach(packages) { package in planCard(package) }
                 if let selectedTrial, let selected { timeline(trial: selectedTrial, package: selected) }
                 if let onPreview {
@@ -178,8 +189,9 @@ private struct NativePaywallView: View {
             .padding(.horizontal, Design.padding)
             .padding(.bottom, 24)
         }
-        .background(Design.background)
-        .ignoresSafeArea(edges: .top)
+        .scrollIndicators(.hidden)
+        .background { PaywallAmbience().ignoresSafeArea() }
+        .preferredColorScheme(.dark)
         // The call to action and what it costs stay on screen while the plans scroll.
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
@@ -196,7 +208,12 @@ private struct NativePaywallView: View {
             }
             .padding(.horizontal, Design.padding).padding(.top, 12).padding(.bottom, 8)
             .frame(maxWidth: .infinity)
-            .background(Design.background.shadow(.drop(color: .black.opacity(0.6), radius: 12, y: -6)))
+            // The sky keeps showing through a soft fade instead of a hard bar.
+            .background {
+                LinearGradient(colors: [.clear, AmbientSky.deepest.opacity(0.92), AmbientSky.deepest],
+                               startPoint: .top, endPoint: .init(x: 0.5, y: 0.45))
+                    .ignoresSafeArea(edges: .bottom)
+            }
         }
         .overlay(alignment: .topTrailing) {
             Button {
@@ -216,21 +233,10 @@ private struct NativePaywallView: View {
             }
             if reduceMotion { appeared = true } else { withAnimation(.spring(duration: 0.6)) { appeared = true } }
         }
-    }
-
-    private var header: some View {
-        ZStack(alignment: .bottom) {
-            if let theme {
-                ScenePreview(theme: theme, configuration: SceneConfiguration())
-            } else {
-                Design.surface
-            }
-            LinearGradient(colors: [.clear, Design.background], startPoint: .center, endPoint: .bottom)
+        .task {
+            try? await Task.sleep(for: .milliseconds(Self.armDelayMilliseconds))
+            armed = true
         }
-        .frame(height: 250)
-        .clipped()
-        .padding(.horizontal, -Design.padding)
-        .accessibilityHidden(true)
     }
 
     private func planCard(_ package: Package) -> some View {
@@ -284,8 +290,8 @@ private struct NativePaywallView: View {
                     .contentTransition(.symbolEffect(.replace))
             }
             .padding(16)
-            .background(Design.surface, in: RoundedRectangle(cornerRadius: 20))
-            .overlay { RoundedRectangle(cornerRadius: 20).stroke(isSelected ? Design.accent : .clear, lineWidth: 2) }
+            .background(.ultraThinMaterial.opacity(isSelected ? 0.95 : 0.6), in: RoundedRectangle(cornerRadius: 20))
+            .overlay { RoundedRectangle(cornerRadius: 20).stroke(isSelected ? Design.accent : .white.opacity(0.08), lineWidth: isSelected ? 2 : 1) }
             .scaleEffect(isSelected || reduceMotion ? 1 : 0.97)
             .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
         }
@@ -301,7 +307,8 @@ private struct NativePaywallView: View {
                  detail: String(format: L("pro.timeline.chargeDetail"), package.storeProduct.localizedPriceString))
         }
         .padding(16)
-        .background(Design.surface.opacity(0.6), in: RoundedRectangle(cornerRadius: 20))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.ultraThinMaterial.opacity(0.6), in: RoundedRectangle(cornerRadius: 20))
     }
 
     private func step(_ symbol: String, title: String, detail: String) -> some View {
@@ -326,8 +333,10 @@ private struct NativePaywallView: View {
         .animation(reduceMotion ? nil : .spring(duration: 0.5).delay(0.15 + Double(order) * 0.08), value: appeared)
     }
 
+    private static let armDelayMilliseconds = 700
+
     private func purchase() async {
-        guard let selected, !busy else { return }
+        guard armed, let selected, !busy else { return }
         busy = true
         defer { busy = false }
         do {

@@ -220,4 +220,7 @@
     <string name="widget_selectionhint" formatted="false">Выберите фон, затем добавьте виджет ScreenMotion с экрана «Домой».</string>
     <string name="widget_style" formatted="false">Стиль</string>
     <string name="widget_theme" formatted="false">Фон виджета</string>
+    <string name="pro_starttrial" formatted="false">Начать бесплатный период</string>
+    <string name="pro_trial_badge" formatted="false">Бесплатно: %%d дн.</string>
+    <string name="pro_trial_then" formatted="false">Сейчас без оплаты. %%1$d дня бесплатно, затем %%2$@ в год.</string>
 </resources>

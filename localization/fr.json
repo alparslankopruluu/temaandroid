@@ -275,5 +275,11 @@
   "settings.notifications": "Nouvelles scènes et offres",
   "settings.notifications.on": "Activé",
   "settings.notifications.off": "Désactivé",
-  "export.completeLook": "Complète le look : icônes et widgets"
+  "export.completeLook": "Complète le look : icônes et widgets",
+  "setup.title": "Place-le maintenant sur ton écran verrouillé",
+  "setup.step.1": "Ouvre la Live Photo que tu viens d’enregistrer.",
+  "setup.step.2": "Touche Partager, puis Utiliser en fond d’écran.",
+  "setup.step.3": "Touche Ajouter. Elle s’anime quand tu réveilles ton iPhone.",
+  "setup.openPhotos": "Ouvrir Photos",
+  "setup.fullGuide": "Voir le guide complet"
 }

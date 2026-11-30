@@ -275,5 +275,11 @@
   "settings.notifications": "Cảnh mới & ưu đãi",
   "settings.notifications.on": "Bật",
   "settings.notifications.off": "Tắt",
-  "export.completeLook": "Hoàn thiện giao diện: biểu tượng & tiện ích"
+  "export.completeLook": "Hoàn thiện giao diện: biểu tượng & tiện ích",
+  "setup.title": "Giờ hãy đặt lên Màn hình khóa",
+  "setup.step.1": "Mở Live Photo bạn vừa lưu.",
+  "setup.step.2": "Chạm Chia sẻ, rồi chọn Dùng làm hình nền.",
+  "setup.step.3": "Chạm Thêm. Hình sẽ chuyển động khi bạn đánh thức iPhone.",
+  "setup.openPhotos": "Mở Ảnh",
+  "setup.fullGuide": "Xem hướng dẫn đầy đủ"
 }

@@ -275,5 +275,11 @@
   "settings.notifications": "新しいシーンとお得情報",
   "settings.notifications.on": "オン",
   "settings.notifications.off": "オフ",
-  "export.completeLook": "見た目を仕上げる：アイコンとウィジェット"
+  "export.completeLook": "見た目を仕上げる：アイコンとウィジェット",
+  "setup.title": "ロック画面に設定しよう",
+  "setup.step.1": "保存したLive Photosを開きます。",
+  "setup.step.2": "「共有」をタップし、「壁紙に設定」を選びます。",
+  "setup.step.3": "「追加」をタップ。iPhoneをスリープ解除すると動きます。",
+  "setup.openPhotos": "「写真」を開く",
+  "setup.fullGuide": "くわしい手順を見る"
 }

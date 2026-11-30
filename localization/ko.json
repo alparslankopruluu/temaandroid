@@ -275,5 +275,11 @@
   "settings.notifications": "새 장면 및 혜택",
   "settings.notifications.on": "켬",
   "settings.notifications.off": "끔",
-  "export.completeLook": "룩 완성하기: 아이콘 및 위젯"
+  "export.completeLook": "룩 완성하기: 아이콘 및 위젯",
+  "setup.title": "이제 잠금 화면에 설정하세요",
+  "setup.step.1": "방금 저장한 Live Photo를 엽니다.",
+  "setup.step.2": "공유를 탭한 다음 배경화면으로 사용을 선택합니다.",
+  "setup.step.3": "추가를 탭합니다. iPhone을 깨우면 움직입니다.",
+  "setup.openPhotos": "사진 열기",
+  "setup.fullGuide": "전체 가이드 보기"
 }

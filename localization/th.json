@@ -275,5 +275,11 @@
   "settings.notifications": "ฉากใหม่และข้อเสนอ",
   "settings.notifications.on": "เปิด",
   "settings.notifications.off": "ปิด",
-  "export.completeLook": "เติมลุคให้ครบ: ไอคอนและวิดเจ็ต"
+  "export.completeLook": "เติมลุคให้ครบ: ไอคอนและวิดเจ็ต",
+  "setup.title": "ตั้งเป็นหน้าจอล็อกได้เลย",
+  "setup.step.1": "เปิด Live Photo ที่เพิ่งบันทึก",
+  "setup.step.2": "แตะ แชร์ แล้วเลือก ใช้เป็นภาพพื้นหลัง",
+  "setup.step.3": "แตะ เพิ่ม ภาพจะเคลื่อนไหวเมื่อปลุก iPhone",
+  "setup.openPhotos": "เปิดแอปรูปภาพ",
+  "setup.fullGuide": "ดูคู่มือฉบับเต็ม"
 }

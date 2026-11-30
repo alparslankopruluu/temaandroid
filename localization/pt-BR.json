@@ -275,5 +275,11 @@
   "settings.notifications": "Novas cenas e ofertas",
   "settings.notifications.on": "Ativado",
   "settings.notifications.off": "Desativado",
-  "export.completeLook": "Complete o visual: ícones e widgets"
+  "export.completeLook": "Complete o visual: ícones e widgets",
+  "setup.title": "Agora coloque na sua Tela Bloqueada",
+  "setup.step.1": "Abra a Live Photo que você acabou de salvar.",
+  "setup.step.2": "Toque em Compartilhar e depois em Usar como Imagem de Fundo.",
+  "setup.step.3": "Toque em Adicionar. Ela se move quando você desperta o iPhone.",
+  "setup.openPhotos": "Abrir Fotos",
+  "setup.fullGuide": "Ver o guia completo"
 }

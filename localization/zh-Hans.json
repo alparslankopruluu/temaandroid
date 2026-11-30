@@ -275,5 +275,11 @@
   "settings.notifications": "新场景与优惠",
   "settings.notifications.on": "开",
   "settings.notifications.off": "关",
-  "export.completeLook": "完善整体风格：图标与小组件"
+  "export.completeLook": "完善整体风格：图标与小组件",
+  "setup.title": "现在把它设为锁定屏幕",
+  "setup.step.1": "打开刚刚保存的实况照片。",
+  "setup.step.2": "轻点“共享”，然后选择“用作墙纸”。",
+  "setup.step.3": "轻点“添加”。唤醒 iPhone 时它就会动起来。",
+  "setup.openPhotos": "打开“照片”",
+  "setup.fullGuide": "查看完整指南"
 }

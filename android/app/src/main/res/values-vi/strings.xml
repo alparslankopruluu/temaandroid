@@ -220,4 +220,7 @@ màn hình khác biệt.</string>
     <string name="widget_selectionhint" formatted="false">Chọn nền, sau đó thêm tiện ích ScreenMotion từ Màn hình chính.</string>
     <string name="widget_style" formatted="false">Kiểu</string>
     <string name="widget_theme" formatted="false">Nền tiện ích</string>
+    <string name="pro_starttrial" formatted="false">Bắt đầu dùng thử miễn phí</string>
+    <string name="pro_trial_badge" formatted="false">Miễn phí %%d ngày</string>
+    <string name="pro_trial_then" formatted="false">Chưa thanh toán. Miễn phí %%1$d ngày, sau đó %%2$@ mỗi năm.</string>
 </resources>

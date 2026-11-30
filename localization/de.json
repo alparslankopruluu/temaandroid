@@ -275,5 +275,11 @@
   "settings.notifications": "Neue Szenen & Angebote",
   "settings.notifications.on": "Ein",
   "settings.notifications.off": "Aus",
-  "export.completeLook": "Look vervollständigen: Symbole & Widgets"
+  "export.completeLook": "Look vervollständigen: Symbole & Widgets",
+  "setup.title": "Jetzt auf deinen Sperrbildschirm",
+  "setup.step.1": "Öffne das Live Photo, das du gerade gesichert hast.",
+  "setup.step.2": "Tippe auf „Teilen“ und dann auf „Als Hintergrundbild verwenden“.",
+  "setup.step.3": "Tippe auf „Hinzufügen“. Es bewegt sich, wenn du dein iPhone aufweckst.",
+  "setup.openPhotos": "Fotos öffnen",
+  "setup.fullGuide": "Ganze Anleitung ansehen"
 }

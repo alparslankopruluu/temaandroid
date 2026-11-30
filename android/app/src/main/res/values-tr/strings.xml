@@ -220,4 +220,7 @@ Biraz daha sen.</string>
     <string name="widget_selectionhint" formatted="false">Bir arka plan seç, ardından ana ekranından ScreenMotion widget’ı ekle.</string>
     <string name="widget_style" formatted="false">Stil</string>
     <string name="widget_theme" formatted="false">Widget arka planı</string>
+    <string name="pro_starttrial" formatted="false">Ücretsiz denememi başlat</string>
+    <string name="pro_trial_badge" formatted="false">%%d gün ücretsiz</string>
+    <string name="pro_trial_then" formatted="false">Şimdi ödeme yok. %%1$d gün ücretsiz, sonra yıllık %%2$@.</string>
 </resources>

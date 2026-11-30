@@ -220,4 +220,7 @@
     <string name="widget_selectionhint" formatted="false">背景を選び、ホーム画面からScreenMotionウィジェットを追加してください。</string>
     <string name="widget_style" formatted="false">スタイル</string>
     <string name="widget_theme" formatted="false">ウィジェットの背景</string>
+    <string name="pro_starttrial" formatted="false">無料トライアルを開始</string>
+    <string name="pro_trial_badge" formatted="false">%%d日間無料</string>
+    <string name="pro_trial_then" formatted="false">今はお支払い不要。%%1$d日間無料、その後は年額%%2$@。</string>
 </resources>

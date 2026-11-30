@@ -220,4 +220,7 @@ Un poco más tú.</string>
     <string name="widget_selectionhint" formatted="false">Elige un fondo y añade un widget de ScreenMotion desde tu pantalla de inicio.</string>
     <string name="widget_style" formatted="false">Estilo</string>
     <string name="widget_theme" formatted="false">Fondo del widget</string>
+    <string name="pro_starttrial" formatted="false">Empezar mi prueba gratis</string>
+    <string name="pro_trial_badge" formatted="false">%%d días gratis</string>
+    <string name="pro_trial_then" formatted="false">Sin pago ahora. %%1$d días gratis y luego %%2$@ al año.</string>
 </resources>

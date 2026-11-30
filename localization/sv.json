@@ -275,5 +275,11 @@
   "settings.notifications": "Nya scener och erbjudanden",
   "settings.notifications.on": "På",
   "settings.notifications.off": "Av",
-  "export.completeLook": "Fullborda looken: symboler och widgetar"
+  "export.completeLook": "Fullborda looken: symboler och widgetar",
+  "setup.title": "Lägg den nu på låsskärmen",
+  "setup.step.1": "Öppna den Live Photo du just sparade.",
+  "setup.step.2": "Tryck på Dela och välj Använd som bakgrundsbild.",
+  "setup.step.3": "Tryck på Lägg till. Den spelas när du väcker din iPhone.",
+  "setup.openPhotos": "Öppna Bilder",
+  "setup.fullGuide": "Visa hela guiden"
 }

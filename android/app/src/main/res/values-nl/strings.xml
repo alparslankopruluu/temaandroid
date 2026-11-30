@@ -220,4 +220,7 @@ Een beetje meer jij.</string>
     <string name="widget_selectionhint" formatted="false">Kies een achtergrond en voeg daarna een ScreenMotion-widget toe vanaf je beginscherm.</string>
     <string name="widget_style" formatted="false">Stijl</string>
     <string name="widget_theme" formatted="false">Widgetachtergrond</string>
+    <string name="pro_starttrial" formatted="false">Start mijn gratis proefperiode</string>
+    <string name="pro_trial_badge" formatted="false">%%d dagen gratis</string>
+    <string name="pro_trial_then" formatted="false">Nu niets betalen. %%1$d dagen gratis, daarna %%2$@ per jaar.</string>
 </resources>

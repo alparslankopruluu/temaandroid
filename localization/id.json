@@ -275,5 +275,11 @@
   "settings.notifications": "Adegan baru & penawaran",
   "settings.notifications.on": "Aktif",
   "settings.notifications.off": "Nonaktif",
-  "export.completeLook": "Lengkapi tampilan: ikon & widget"
+  "export.completeLook": "Lengkapi tampilan: ikon & widget",
+  "setup.title": "Sekarang pasang di Layar Kunci Anda",
+  "setup.step.1": "Buka Live Photo yang baru Anda simpan.",
+  "setup.step.2": "Ketuk Bagikan, lalu Gunakan sebagai Wallpaper.",
+  "setup.step.3": "Ketuk Tambah. Animasinya berjalan saat iPhone dibangunkan.",
+  "setup.openPhotos": "Buka Foto",
+  "setup.fullGuide": "Lihat panduan lengkap"
 }

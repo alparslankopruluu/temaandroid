@@ -1,5 +1,17 @@
 # Approved implementation and release progression
 
+## M7 — iOS 1.0.5 conversion and first-save polish (requested 2026-11-30)
+Live App Store state: 1.0.4 (11) approved. Request: 3-day yearly trial on both platforms, an animated aesthetic paywall, a tested and improved app, a new release. Local source work only so far; build upload, metadata apply, review submission and every Play Console change each need a separate exact approval.
+
+- [x] Trial audit: iOS yearly is 3 days in App Store Connect since 2026-10-24 (RevenueCat transactions confirm); Google Play yearly has no trial and is USD 79.99
+- [x] Paywall v4 (ambient sky, three-phone fan, frosted cards, armed buy button)
+- [x] Saved-screen wallpaper handoff, rating on return, seasonal Halloween pill, hero loop swap
+- [x] Android: trial badge, CTA and price line from the Play offer (code only)
+- [x] Unit + journey UI tests green (32 unit, 9 UI on iPhone 17 Pro simulator, iOS 26.2); version 1.0.5 (12)
+- [ ] Approval needed: Google Play yearly price to USD 29.99 and a 3-day free-trial offer; RevenueCat readback
+- [ ] Approval needed: archive, TestFlight upload, 1.0.5 metadata (what's new, non-Halloween promotional text), review submission
+- [ ] Physical-device check: Open Photos handoff, Live Photo motion on the Lock Screen, paywall frame pacing
+
 ## M6 — iOS 1.0.4 recovery and monetization (approved 2026-10-19)
 Live App Store state: 1.0.3 (8) READY_FOR_DISTRIBUTION; repository source is 1.0.2 (6) and the 1.0.3 source is lost. Rebuild the five missing 1.0.3 store promises (cinematic loops, video→Live Photo, tappable widgets, iOS 26 Spatial Scene guide, Nightstand mode, Lock Screen-style cards with a simpler Discover) and ship monetization fixes: featured-order bug, review prompt after a successful save, export failure reasons, dismissible paywall after welcome and on locked scenes, visual paywall with trial timeline, 2 free video conversions. Pricing change (yearly USD 29.99 + 3-day trial), metadata apply, asset upload and review submission each need a separate exact approval.
 

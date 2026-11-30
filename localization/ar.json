@@ -275,5 +275,11 @@
   "settings.notifications": "مشاهد جديدة وعروض",
   "settings.notifications.on": "مفعّل",
   "settings.notifications.off": "متوقف",
-  "export.completeLook": "أكمل الإطلالة: أيقونات وأدوات"
+  "export.completeLook": "أكمل الإطلالة: أيقونات وأدوات",
+  "setup.title": "والآن ضعها على شاشة القفل",
+  "setup.step.1": "افتح صورة Live Photo التي حفظتها للتو.",
+  "setup.step.2": "اضغط على «مشاركة» ثم «استخدام كخلفية».",
+  "setup.step.3": "اضغط على «إضافة». ستتحرك عند إيقاظ iPhone.",
+  "setup.openPhotos": "فتح الصور",
+  "setup.fullGuide": "عرض الدليل الكامل"
 }

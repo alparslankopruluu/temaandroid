@@ -275,5 +275,11 @@
   "settings.notifications": "Nuove scene e offerte",
   "settings.notifications.on": "Attivo",
   "settings.notifications.off": "Disattivo",
-  "export.completeLook": "Completa il look: icone e widget"
+  "export.completeLook": "Completa il look: icone e widget",
+  "setup.title": "Ora mettilo sulla schermata di blocco",
+  "setup.step.1": "Apri la Live Photo che hai appena salvato.",
+  "setup.step.2": "Tocca Condividi, poi Usa come sfondo.",
+  "setup.step.3": "Tocca Aggiungi. Si anima quando riattivi l’iPhone.",
+  "setup.openPhotos": "Apri Foto",
+  "setup.fullGuide": "Vedi la guida completa"
 }

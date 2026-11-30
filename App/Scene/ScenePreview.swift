@@ -475,12 +475,13 @@ private struct LoopSceneSurface: UIViewRepresentable {
 
     func makeUIView(context: Context) -> LoopPlayerView {
         let view = LoopPlayerView()
-        view.load(url)
         updateUIView(view, context: context)
         return view
     }
 
     func updateUIView(_ view: LoopPlayerView, context: Context) {
+        // SwiftUI reuses this view when the hero switches scenes, so a new URL must swap the loop.
+        view.load(url)
         view.apply(zoom: configuration.zoom, style: configuration.style, depth: configuration.depth)
         view.setPlaying(active && !reduceMotion, allowsMotion: !reduceMotion)
     }
@@ -512,10 +513,18 @@ final class LoopPlayerView: UIView {
     }
     required init?(coder: NSCoder) { nil }
 
+    private(set) var loadedURL: URL?
+
+    /// Idempotent: the same URL keeps playing; a different one replaces the queue and re-applies the style.
     func load(_ url: URL) {
+        guard url != loadedURL else { return }
+        looper?.disableLooping()
+        player.removeAllItems()
+        loadedURL = url
         let item = AVPlayerItem(url: url)
         self.item = item
         looper = AVPlayerLooper(player: player, templateItem: item)
+        style = -1
     }
 
     func apply(zoom: Double, style: Int, depth: Double) {

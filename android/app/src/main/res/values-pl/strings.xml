@@ -220,4 +220,7 @@ Jeszcze bardziej Twój.</string>
     <string name="widget_selectionhint" formatted="false">Wybierz tło, a następnie dodaj widżet ScreenMotion z ekranu początkowego.</string>
     <string name="widget_style" formatted="false">Styl</string>
     <string name="widget_theme" formatted="false">Tło widżetu</string>
+    <string name="pro_starttrial" formatted="false">Rozpocznij darmowy okres próbny</string>
+    <string name="pro_trial_badge" formatted="false">Za darmo: %%d dni</string>
+    <string name="pro_trial_then" formatted="false">Bez płatności teraz. %%1$d dni za darmo, potem %%2$@ rocznie.</string>
 </resources>

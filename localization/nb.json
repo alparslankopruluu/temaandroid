@@ -275,5 +275,11 @@
   "settings.notifications": "Nye scener og tilbud",
   "settings.notifications.on": "På",
   "settings.notifications.off": "Av",
-  "export.completeLook": "Fullfør looken: ikoner og widgets"
+  "export.completeLook": "Fullfør looken: ikoner og widgets",
+  "setup.title": "Sett den på låseskjermen nå",
+  "setup.step.1": "Åpne Live Photo-bildet du nettopp lagret.",
+  "setup.step.2": "Trykk på Del, og velg Bruk som bakgrunn.",
+  "setup.step.3": "Trykk på Legg til. Den spilles av når du vekker iPhone.",
+  "setup.openPhotos": "Åpne Bilder",
+  "setup.fullGuide": "Se hele veiledningen"
 }

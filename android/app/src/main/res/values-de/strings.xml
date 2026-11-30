@@ -220,4 +220,7 @@ Ein bisschen mehr du.</string>
     <string name="widget_selectionhint" formatted="false">Wähle einen Hintergrund und füge dann auf deinem Home-Bildschirm ein ScreenMotion-Widget hinzu.</string>
     <string name="widget_style" formatted="false">Stil</string>
     <string name="widget_theme" formatted="false">Widget-Hintergrund</string>
+    <string name="pro_starttrial" formatted="false">Gratis-Testphase starten</string>
+    <string name="pro_trial_badge" formatted="false">%%d Tage gratis</string>
+    <string name="pro_trial_then" formatted="false">Jetzt keine Zahlung. %%1$d Tage gratis, danach %%2$@ pro Jahr.</string>
 </resources>

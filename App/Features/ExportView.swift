@@ -1,5 +1,4 @@
 import SwiftUI
-import StoreKit
 
 struct ExportView: View {
     let theme: Theme
@@ -7,7 +6,6 @@ struct ExportView: View {
     @Environment(LibraryStore.self) private var library
     @Environment(PurchasesService.self) private var purchases
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.requestReview) private var requestReview
     @Environment(\.openURL) private var openURL
     @State private var permissionDenied = false
     @State private var service = ExportService()
@@ -36,7 +34,7 @@ struct ExportView: View {
                     }
                     if let exported {
                         Label("export.success", systemImage: "checkmark.circle.fill").font(.title2.bold()).foregroundStyle(Design.accent)
-                        PrimaryButton(title: "install.title") { showGuide = true }
+                        WallpaperSetupSteps { showGuide = true }
                         // The "theme saved" moment: matching icons, Home and Lock Screen widgets for the same world.
                         NavigationLink { PackageView(collection: theme.collection) } label: {
                             Label("export.completeLook", systemImage: "square.grid.3x3.square")
@@ -71,7 +69,8 @@ struct ExportView: View {
                     if permissionDenied, let settings = URL(string: UIApplication.openSettingsURLString) {
                         Button("export.openSettings") { openURL(settings) }.frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    Text("platform.detail").font(.footnote).foregroundStyle(Design.muted)
+                    // Once saved, the three steps above say what matters; the long platform note would bury them.
+                    if exported == nil { Text("platform.detail").font(.footnote).foregroundStyle(Design.muted) }
                 }.padding(Design.padding)
             }.background(Design.background).navigationTitle("export.title").navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("action.close") { dismiss() }.disabled(service.isExporting).accessibilityIdentifier("action.close") } }
@@ -88,14 +87,10 @@ struct ExportView: View {
                 exported = try await service.export(theme: theme, configuration: configuration, format: .livePhoto)
                 AppTelemetry.log(.exportCompleted, ["kind": theme.loopResource == nil ? "scene" : "loop"])
                 library.save(theme, configuration: configuration)
-                // Rating after the 1st and 3rd save; the notification question waits for the 2nd so prompts never stack.
-            let saves = library.recordSuccessfulExport()
-            if [1, 3].contains(saves) {
-                AppTelemetry.log(.reviewRequested)
-                requestReview()
-            } else if saves == 2 {
-                Task { await PushService.shared.requestPermission(source: "second_save") }
-            }
+                // A rating is queued for the user's return; the notification question waits for the 2nd save so prompts never stack.
+                let saves = library.recordSuccessfulExport()
+                library.queueReview(afterSave: saves)
+                if saves == 2 { Task { await PushService.shared.requestPermission(source: "second_save") } }
                 library.markExported(.wallpaper, themeID: theme.id, configuration: configuration)
 #if DEBUG
                 if !theme.isFree && !purchases.isPro { library.consumeReward(theme.id) }

@@ -130,6 +130,7 @@ struct DiscoverView: View {
                     Text("platform.short").font(.footnote).foregroundStyle(Design.muted).padding(.bottom, 20)
                 }.padding(.horizontal, Design.padding).padding(.top, 10)
             }.background(Design.background).toolbar(.hidden, for: .navigationBar)
+                .modifier(ReviewOnReturn())
                 .navigationDestination(item: $editorTheme) { EditorView(theme: $0) }
                 .sheet(isPresented: $showPro) { ProPaywallView(source: .discover) }
                 .sheet(isPresented: $showVideo) { NavigationStack { VideoLiveView() } }
@@ -199,7 +200,7 @@ struct DiscoverView: View {
     private var filters: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
-                ForEach(DiscoverFilter.visible(in: catalog.themes)) { item in
+                ForEach(DiscoverFilter.visible(in: catalog.themes, on: LockScreenClock.displayDate(.now))) { item in
                     Button { filter = item } label: {
                         Text(LocalizedStringKey(item.titleKey)).font(.subheadline.weight(.semibold)).padding(.horizontal, 18).frame(minHeight: 44)
                             .background(filter == item ? Design.accent : Design.surface, in: Capsule()).foregroundStyle(filter == item ? .black : .white)
@@ -231,12 +232,18 @@ enum DiscoverFilter: String, CaseIterable, Identifiable {
         default: theme.collection.rawValue == rawValue
         }
     }
-    /// Pills that have at least one scene, so a seasonal pill disappears with its content.
-    static func visible(in themes: [Theme]) -> [DiscoverFilter] {
-        allCases.filter { $0 == .all || themes.contains(where: $0.matches) }
+    /// Pills that have at least one scene; the Halloween pill also needs its season, so it does not
+    /// lead Discover and onboarding for the eleven months its scenes stay in the catalog.
+    static func visible(in themes: [Theme], on date: Date = .now) -> [DiscoverFilter] {
+        allCases.filter { filter in
+            if filter == .halloween, !ThemeCatalog.isHalloweenSeason(date) { return false }
+            return filter == .all || themes.contains(where: filter.matches)
+        }
     }
     /// Onboarding choices: every non-empty world except the catch-all.
-    static func interests(in themes: [Theme]) -> [DiscoverFilter] { visible(in: themes).filter { $0 != .all } }
+    static func interests(in themes: [Theme], on date: Date = .now) -> [DiscoverFilter] {
+        visible(in: themes, on: date).filter { $0 != .all }
+    }
 }
 
 /// The date and time the way the iOS Lock Screen draws them, so every card reads as a wallpaper.

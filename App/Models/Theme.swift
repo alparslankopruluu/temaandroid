@@ -161,6 +161,23 @@ struct ThemeCatalog: Sendable {
         if isHalloweenSeason(date), let seasonal = pro.first(where: \.isHalloween) { return seasonal }
         return pro.first ?? featured(in: themes)
     }
+    /// Two Pro scenes that flank the paywall hero: other collections first so the fan shows range,
+    /// cinematic loops before stills, catalog order as the stable tie-break.
+    static func showcase(around center: Theme?, in themes: [Theme]) -> [Theme] {
+        let candidates = themes.enumerated().filter { !$0.element.isFree && $0.element.id != center?.id }
+        let ranked = candidates.sorted { lhs, rhs in
+            let key: ((offset: Int, element: Theme)) -> (Int, Int, Int) = { item in
+                (item.element.collection == center?.collection ? 1 : 0, item.element.loopResource == nil ? 1 : 0, item.offset)
+            }
+            return key(lhs) < key(rhs)
+        }
+        var picked: [Theme] = []
+        for item in ranked where !picked.contains(where: { $0.collection == item.element.collection }) {
+            picked.append(item.element)
+            if picked.count == 2 { break }
+        }
+        return picked
+    }
     /// October 10 through November 2: Halloween scenes lead Discover around the App Store in-app event.
     static func isHalloweenSeason(_ date: Date) -> Bool {
         let parts = Calendar(identifier: .gregorian).dateComponents([.month, .day], from: date)

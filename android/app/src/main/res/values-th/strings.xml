@@ -220,4 +220,7 @@
     <string name="widget_selectionhint" formatted="false">เลือกพื้นหลัง แล้วเพิ่มวิดเจ็ต ScreenMotion จากหน้าจอโฮม</string>
     <string name="widget_style" formatted="false">สไตล์</string>
     <string name="widget_theme" formatted="false">พื้นหลังวิดเจ็ต</string>
+    <string name="pro_starttrial" formatted="false">เริ่มทดลองใช้ฟรี</string>
+    <string name="pro_trial_badge" formatted="false">ฟรี %%d วัน</string>
+    <string name="pro_trial_then" formatted="false">ยังไม่ต้องจ่ายตอนนี้ ฟรี %%1$d วัน จากนั้น %%2$@ ต่อปี</string>
 </resources>

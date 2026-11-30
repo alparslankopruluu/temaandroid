@@ -220,4 +220,7 @@
     <string name="widget_selectionhint" formatted="false">اختر خلفية ثم أضف أداة ScreenMotion من شاشتك الرئيسية.</string>
     <string name="widget_style" formatted="false">النمط</string>
     <string name="widget_theme" formatted="false">خلفية الأداة</string>
+    <string name="pro_starttrial" formatted="false">ابدأ تجربتي المجانية</string>
+    <string name="pro_trial_badge" formatted="false">مجاناً لمدة %%d أيام</string>
+    <string name="pro_trial_then" formatted="false">لا دفع الآن. %%1$d أيام مجانًا، ثم %%2$@ سنويًا.</string>
 </resources>

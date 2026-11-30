@@ -220,4 +220,7 @@ Lebih mencerminkanmu.</string>
     <string name="widget_selectionhint" formatted="false">Pilih latar, lalu tambahkan widget ScreenMotion dari Layar Utama.</string>
     <string name="widget_style" formatted="false">Gaya</string>
     <string name="widget_theme" formatted="false">Latar widget</string>
+    <string name="pro_starttrial" formatted="false">Mulai uji coba gratis</string>
+    <string name="pro_trial_badge" formatted="false">Gratis %%d hari</string>
+    <string name="pro_trial_then" formatted="false">Tanpa bayar sekarang. Gratis %%1$d hari, lalu %%2$@ per tahun.</string>
 </resources>

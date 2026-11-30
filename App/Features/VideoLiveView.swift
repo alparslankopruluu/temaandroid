@@ -1,7 +1,6 @@
 import SwiftUI
 import PhotosUI
 import AVFoundation
-import StoreKit
 import UniformTypeIdentifiers
 
 /// Turns the user's own clip into a Live Photo wallpaper. The first conversions are free; Pro removes the limit.
@@ -9,7 +8,6 @@ struct VideoLiveView: View {
     @Environment(LibraryStore.self) private var library
     @Environment(PurchasesService.self) private var purchases
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.requestReview) private var requestReview
     @State private var pickerItem: PhotosPickerItem?
     @State private var clip: URL?
     @State private var duration = 0.0
@@ -108,7 +106,7 @@ struct VideoLiveView: View {
                 .overlay(alignment: .top) { LockScreenClock(compact: false).padding(.top, 24).allowsHitTesting(false) }
             if exported {
                 Label("export.success", systemImage: "checkmark.circle.fill").font(.title2.bold()).foregroundStyle(Design.accent)
-                PrimaryButton(title: "install.title") { showGuide = true }
+                WallpaperSetupSteps { showGuide = true }
                 Button("video.another") { reset() }.frame(maxWidth: .infinity, minHeight: 44)
             } else {
                 VStack(alignment: .leading, spacing: 6) {
@@ -195,14 +193,10 @@ struct VideoLiveView: View {
             AppTelemetry.log(.videoConverted, ["pro": purchases.isPro ? "1" : "0", "framing": fit ? "fit" : "fill"])
             AppTelemetry.log(.exportCompleted, ["kind": "video"])
             exported = true
-            // Rating after the 1st and 3rd save; the notification question waits for the 2nd so prompts never stack.
+            // A rating is queued for the user's return; the notification question waits for the 2nd save so prompts never stack.
             let saves = library.recordSuccessfulExport()
-            if [1, 3].contains(saves) {
-                AppTelemetry.log(.reviewRequested)
-                requestReview()
-            } else if saves == 2 {
-                Task { await PushService.shared.requestPermission(source: "second_save") }
-            }
+            library.queueReview(afterSave: saves)
+            if saves == 2 { Task { await PushService.shared.requestPermission(source: "second_save") } }
         } catch {
             AppTelemetry.log(.exportFailed, ["kind": "video", "reason": ExportFailure.reason(error)])
             AppTelemetry.record(.export, underlying: error)

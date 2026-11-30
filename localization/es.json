@@ -275,5 +275,11 @@
   "settings.notifications": "Escenas nuevas y ofertas",
   "settings.notifications.on": "Activado",
   "settings.notifications.off": "Desactivado",
-  "export.completeLook": "Completa el estilo: iconos y widgets"
+  "export.completeLook": "Completa el estilo: iconos y widgets",
+  "setup.title": "Ahora ponlo en tu pantalla de bloqueo",
+  "setup.step.1": "Abre la Live Photo que acabas de guardar.",
+  "setup.step.2": "Toca Compartir y luego Usar como fondo de pantalla.",
+  "setup.step.3": "Toca Añadir. Se anima al activar tu iPhone.",
+  "setup.openPhotos": "Abrir Fotos",
+  "setup.fullGuide": "Ver la guía completa"
 }

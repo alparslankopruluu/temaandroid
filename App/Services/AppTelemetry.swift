@@ -44,6 +44,7 @@ enum AppTelemetry {
         case exportCompleted = "export_completed"
         case exportFailed = "export_failed"
         case reviewRequested = "review_requested"
+        case setupPhotosOpened = "setup_photos_opened"
         case videoPickerViewed = "video_picker_viewed"
         case videoConverted = "video_converted"
         case nightstandOpened = "nightstand_opened"

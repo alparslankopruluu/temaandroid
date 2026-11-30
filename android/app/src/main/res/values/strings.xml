@@ -220,4 +220,7 @@ A little more you.</string>
     <string name="widget_selectionhint" formatted="false">Choose a background, then add a ScreenMotion widget from your Home Screen.</string>
     <string name="widget_style" formatted="false">Style</string>
     <string name="widget_theme" formatted="false">Widget background</string>
+    <string name="pro_starttrial" formatted="false">Start my free trial</string>
+    <string name="pro_trial_badge" formatted="false">%%d days free</string>
+    <string name="pro_trial_then" formatted="false">No payment now. %%1$d days free, then %%2$@ per year.</string>
 </resources>
