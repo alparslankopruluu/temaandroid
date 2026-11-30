@@ -281,5 +281,12 @@
   "setup.step.2": "Tryck på Dela och välj Använd som bakgrundsbild.",
   "setup.step.3": "Tryck på Lägg till. Den spelas när du väcker din iPhone.",
   "setup.openPhotos": "Öppna Bilder",
-  "setup.fullGuide": "Visa hela guiden"
+  "setup.fullGuide": "Visa hela guiden",
+  "pro.price.lifetimeNote": "%@ en gång. Inget abonnemang.",
+  "pro.timeline.reminder": "Dagen innan den tar slut",
+  "pro.timeline.reminderDetail": "Du får en notis om att provperioden tar slut i morgon.",
+  "trial.reminder.title": "Din provperiod för ScreenMotion tar slut i morgon",
+  "trial.reminder.body": "Hantera den i Inställningar: tryck på ditt namn och sedan på Prenumerationer.",
+  "pro.bestValue": "Mest prisvärd",
+  "pro.trial.switch": "Vill du hellre testa först? %d dagar gratis med Årsvis"
 }

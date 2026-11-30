@@ -24,7 +24,9 @@ struct ExportView: View {
         theme.isFree || purchases.isPro
 #endif
     }
-    var body: some View {
+    var body: some View { screen.sceneLayer() }
+
+    @ViewBuilder private var screen: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {

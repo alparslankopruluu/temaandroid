@@ -50,6 +50,25 @@ final class ExportTests: XCTestCase {
             XCTAssertEqual(CMTimeGetSeconds(group.timeRange.start), 1.5, accuracy: 0.04)
             let duration = try await asset.load(.duration)
             XCTAssertEqual(duration.seconds, 3, accuracy: 0.04)
+            // The saved movie keeps its pixel size, frame rate, frame count and codec.
+            let videoTracks = try await asset.loadTracks(withMediaType: .video)
+            let video = try XCTUnwrap(videoTracks.first)
+            let (naturalSize, frameRate, formats) = try await video.load(.naturalSize, .nominalFrameRate, .formatDescriptions)
+            XCTAssertEqual(naturalSize, CGSize(width: 64, height: 96))
+            XCTAssertEqual(frameRate, 30, accuracy: 0.01)
+            XCTAssertEqual(formats.first.map(CMFormatDescriptionGetMediaSubType), kCMVideoCodecType_H264)
+            let frameReader = try AVAssetReader(asset: asset)
+            let frames = AVAssetReaderTrackOutput(track: video, outputSettings: nil)
+            frameReader.add(frames)
+            XCTAssertTrue(frameReader.startReading())
+            var sampleCount = 0
+            while let sample = frames.copyNextSampleBuffer() { sampleCount += CMSampleBufferGetNumSamples(sample) }
+            XCTAssertEqual(sampleCount, 90)
+            let stillSource = try XCTUnwrap(CGImageSourceCreateWithURL(imageURL as CFURL, nil))
+            XCTAssertEqual(CGImageSourceGetType(stillSource) as String?, "public.jpeg")
+            let still = try XCTUnwrap(CGImageSourceCreateImageAtIndex(stillSource, 0, nil))
+            XCTAssertEqual(still.width, 64)
+            XCTAssertEqual(still.height, 96)
             await writer.remove(directory)
         } catch {
             await writer.abort()

@@ -86,6 +86,9 @@ struct DiscoverView: View {
     @State private var showVideo = false
     @State private var showNightstand = false
     @State private var editorTheme: Theme?
+    /// The hero scene decodes only while it is on screen in the visible tab.
+    @State private var heroInView = true
+    @State private var onScreen = false
     private var catalog: ThemeCatalog { content.catalog }
     @Environment(LibraryStore.self) private var library
     /// Worlds picked in onboarding come first; the sort is stable so catalog order holds within each group.
@@ -131,6 +134,12 @@ struct DiscoverView: View {
                 }.padding(.horizontal, Design.padding).padding(.top, 10)
             }.background(Design.background).toolbar(.hidden, for: .navigationBar)
                 .modifier(ReviewOnReturn())
+                // Discover is the first tab and stays alive for the session; clear a stale trial reminder here.
+                .onChange(of: TrialReminder.shouldRemove(isPro: purchases.isPro, entitlementsLoaded: purchases.offeringAvailable), initial: true) { _, remove in
+                    if remove { TrialReminderService.shared.removePendingReminder() }
+                }
+                .onAppear { onScreen = true }
+                .onDisappear { onScreen = false }
                 .navigationDestination(item: $editorTheme) { EditorView(theme: $0) }
                 .sheet(isPresented: $showPro) { ProPaywallView(source: .discover) }
                 .sheet(isPresented: $showVideo) { NavigationStack { VideoLiveView() } }
@@ -165,7 +174,8 @@ struct DiscoverView: View {
     private func hero(_ theme: Theme) -> some View {
         Button { open(theme) } label: {
             ZStack(alignment: .bottomLeading) {
-                ScenePreview(theme: theme, configuration: SceneConfiguration(), isActive: editorTheme == nil)
+                ScenePreview(theme: theme, configuration: SceneConfiguration(),
+                             isActive: onScreen && heroInView && editorTheme == nil && !showPro && !showVideo && !showNightstand)
                     .frame(height: 380).allowsHitTesting(false)
                 LockScreenClock(compact: false).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top).padding(.top, 28)
                 LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
@@ -179,6 +189,10 @@ struct DiscoverView: View {
                 }.padding(22)
             }.frame(height: 380).clipShape(RoundedRectangle(cornerRadius: Design.radius))
         }.buttonStyle(.plain).accessibilityIdentifier("featuredTheme")
+        .onGeometryChange(for: Bool.self) { proxy in
+            guard let viewport = proxy.bounds(of: .scrollView) else { return true }
+            return proxy.frame(in: .scrollView).intersects(viewport)
+        } action: { heroInView = $0 }
     }
     private var shortcuts: some View {
         HStack(spacing: 12) {

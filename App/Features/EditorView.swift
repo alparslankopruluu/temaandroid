@@ -11,7 +11,9 @@ struct EditorView: View {
     @State private var isVisible = true
     @State private var saved = false
     @State private var audioPlayer = ThemeAudioPlayer()
-    var body: some View {
+    var body: some View { screen.sceneLayer() }
+
+    @ViewBuilder private var screen: some View {
         ScrollView {
             VStack(spacing: 22) {
                 ZStack(alignment: .top) {

@@ -281,5 +281,12 @@
   "setup.step.2": "Ketuk Bagikan, lalu Gunakan sebagai Wallpaper.",
   "setup.step.3": "Ketuk Tambah. Animasinya berjalan saat iPhone dibangunkan.",
   "setup.openPhotos": "Buka Foto",
-  "setup.fullGuide": "Lihat panduan lengkap"
+  "setup.fullGuide": "Lihat panduan lengkap",
+  "pro.price.lifetimeNote": "%@ sekali bayar. Tanpa langganan.",
+  "pro.timeline.reminder": "Sehari sebelum berakhir",
+  "pro.timeline.reminderDetail": "Anda menerima notifikasi bahwa uji coba berakhir besok.",
+  "trial.reminder.title": "Uji coba ScreenMotion Anda berakhir besok",
+  "trial.reminder.body": "Untuk mengelolanya, buka Pengaturan, ketuk nama Anda, lalu Langganan.",
+  "pro.bestValue": "Paling hemat",
+  "pro.trial.switch": "Ingin coba dulu? Gratis %d hari dengan Tahunan"
 }

@@ -11,21 +11,24 @@ struct ScenePreview: View {
     var isActive: Bool = true
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.sceneDepth) private var depth
 
     var body: some View {
+        // Decoding stops while a sheet or cover hides this scene, not only when the app is in the background.
+        let playing = isActive && scenePhase == .active && !ScenePlayback.shared.isCovered(depth: depth)
         Group {
             if let loop = theme.loopResource {
                 LoopSceneSurface(url: loop, configuration: configuration,
-                                 active: isActive && scenePhase == .active, reduceMotion: reduceMotion)
+                                 active: playing, reduceMotion: reduceMotion)
             } else if theme.remoteScene != nil {
                 RemoteSceneSurface(theme: theme, configuration: configuration,
-                                   active: isActive && scenePhase == .active, reduceMotion: reduceMotion)
+                                   active: playing, reduceMotion: reduceMotion)
             } else if theme.isPixel {
                 PixelSceneSurface(theme: theme, configuration: configuration,
-                                  active: isActive && scenePhase == .active, reduceMotion: reduceMotion)
+                                  active: playing, reduceMotion: reduceMotion)
             } else {
                 SceneSurface(theme: theme, configuration: configuration,
-                             active: isActive && scenePhase == .active, reduceMotion: reduceMotion)
+                             active: playing, reduceMotion: reduceMotion)
             }
         }
         .accessibilityHidden(true)

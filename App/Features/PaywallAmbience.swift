@@ -4,26 +4,57 @@ import SwiftUI
 /// shooting star (the moon belongs to `PaywallShowcase`, so it scrolls away with the phones). Every element
 /// is seeded, so the sky is identical across frames and launches; only time moves it. Reduce Motion and a
 /// backgrounded app freeze it on one still frame.
+///
+/// Cost: no live blur sits on top, the nebulae are rasterized once and only move as a layer, and only the
+/// small moving things (stars, dust, the shooting star) redraw. Everything ticks together at 24 fps, or
+/// 12 fps in Low Power Mode, so the screen never recomposites faster than that for the sky.
 struct PaywallAmbience: View {
     var active = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+
+    /// Both soft lights in one layer, rasterized once; the whole layer drifts slowly. The layer overhangs the
+    /// screen by 10 % on every side, so the drift never reveals its edge.
+    private func nebulae(w: Double, h: Double) -> some View {
+        ZStack(alignment: .topLeading) {
+            AmbientSky.nebula(color: AmbientSky.violet.opacity(0.20), radius: w * 0.95).position(x: w * 0.32, y: h * 0.40)
+            AmbientSky.nebula(color: AmbientSky.teal.opacity(0.12), radius: w * 0.85).position(x: w * 0.95, y: h * 0.72)
+        }
+        .frame(width: w * 1.2, height: h * 1.2)
+        .drawingGroup()
+        .position(x: w / 2, y: h / 2)
+    }
 
     private static let stars = AmbientSky.stars(count: 110, seed: 0x5C2E_E7)
     private static let dust = AmbientSky.stars(count: 22, seed: 0xD057)
 
     var body: some View {
         let running = active && !reduceMotion && scenePhase == .active
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: !running)) { context in
-            // A fixed moment keeps the Reduce Motion frame pleasant: halo mid-breath, no shooting star.
-            let t = running ? context.date.timeIntervalSinceReferenceDate : 4.2
-            Canvas(rendersAsynchronously: true) { canvas, size in
-                AmbientSky.draw(in: &canvas, size: size, time: t, stars: Self.stars, dust: Self.dust)
+        GeometryReader { proxy in
+            let w = proxy.size.width, h = proxy.size.height
+            TimelineView(.animation(minimumInterval: AmbientSky.frameInterval(lowPower: lowPower), paused: !running)) { context in
+                // A fixed moment keeps the Reduce Motion frame pleasant: no shooting star.
+                let t = running ? context.date.timeIntervalSinceReferenceDate : 4.2
+                ZStack(alignment: .topLeading) {
+                    // Nebulae: rasterized once, moved as a layer on slow, unrelated orbits.
+                    nebulae(w: w, h: h)
+                        .offset(x: w * 0.06 * sin(t / 23), y: h * 0.04 * cos(t / 29))
+                    Canvas(rendersAsynchronously: true) { canvas, size in
+                        AmbientSky.draw(in: &canvas, size: size, time: t, stars: Self.stars, dust: Self.dust)
+                    }
+                }
             }
+            .frame(width: w, height: h)
         }
         .background(AmbientSky.void)
         .accessibilityHidden(true)
         .allowsHitTesting(false)
+        .task {
+            for await _ in NotificationCenter.default.notifications(named: .NSProcessInfoPowerStateDidChange) {
+                lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+            }
+        }
     }
 }
 
@@ -52,12 +83,6 @@ enum AmbientSky {
 
     static func draw(in canvas: inout GraphicsContext, size: CGSize, time t: Double, stars: [Star], dust: [Star]) {
         let w = size.width, h = size.height
-        // Nebula: two broad soft lights drifting on slow, unrelated orbits.
-        nebula(&canvas, center: CGPoint(x: w * (0.22 + 0.06 * sin(t / 23)), y: h * (0.30 + 0.04 * cos(t / 29))),
-               radius: w * 0.95, color: violet.opacity(0.20))
-        nebula(&canvas, center: CGPoint(x: w * (0.85 + 0.05 * cos(t / 31)), y: h * (0.62 + 0.05 * sin(t / 19))),
-               radius: w * 0.85, color: teal.opacity(0.12))
-
         for star in stars {
             let twinkle = 0.55 + 0.45 * sin(t * 2 * .pi / star.period + star.phase)
             let point = CGPoint(x: star.x * w, y: star.y * h)
@@ -80,9 +105,14 @@ enum AmbientSky {
         shootingStar(&canvas, size: size, time: t)
     }
 
-    private static func nebula(_ canvas: inout GraphicsContext, center: CGPoint, radius: Double, color: Color) {
-        canvas.fill(Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)),
-                    with: .radialGradient(Gradient(colors: [color, .clear]), center: center, startRadius: 0, endRadius: radius))
+    /// Twinkle and dust stay smooth at 24 fps; Low Power Mode halves it.
+    static func frameInterval(lowPower: Bool) -> Double { lowPower ? 1.0 / 12 : 1.0 / 24 }
+
+    /// A broad soft light, rasterized once; the caller moves it as a layer.
+    static func nebula(color: Color, radius: Double) -> some View {
+        Circle()
+            .fill(RadialGradient(colors: [color, .clear], center: .center, startRadius: 0, endRadius: radius))
+            .frame(width: radius * 2, height: radius * 2)
     }
 
     private static func glint(_ canvas: inout GraphicsContext, at p: CGPoint, length: Double, opacity: Double) {
@@ -92,13 +122,8 @@ enum AmbientSky {
         canvas.stroke(cross, with: .color(.white.opacity(opacity)), lineWidth: 0.6)
     }
 
-    /// The halo breathes on a seven-second cycle; the disc itself stays still so the eye can rest on it.
-    static func moon(_ canvas: inout GraphicsContext, center c: CGPoint, radius r: Double, time t: Double) {
-        let breath = 0.5 + 0.5 * sin(t * 2 * .pi / 7)
-        let halo = r * (3.2 + 0.5 * breath)
-        canvas.fill(Path(ellipseIn: CGRect(x: c.x - halo, y: c.y - halo, width: halo * 2, height: halo * 2)),
-                    with: .radialGradient(Gradient(colors: [moonlight.opacity(0.16 + 0.08 * breath), violet.opacity(0.05), .clear]),
-                                          center: c, startRadius: r * 0.8, endRadius: halo))
+    /// The disc stays still so the eye can rest on it; drawn once. The breathing halo lives in `PaywallMoon`.
+    static func moonDisc(_ canvas: inout GraphicsContext, center c: CGPoint, radius r: Double) {
         let disc = Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2))
         canvas.fill(disc, with: .radialGradient(Gradient(colors: [moonlight, Color(red: 0.80, green: 0.79, blue: 0.86)]),
                                                 center: CGPoint(x: c.x - r * 0.3, y: c.y - r * 0.3), startRadius: 0, endRadius: r * 1.5))
@@ -145,32 +170,40 @@ struct PaywallShowcase: View {
     let hero: Theme?
     let sides: [Theme]
     let appeared: Bool
+    /// 300 pt on regular phones; the paywall passes less on short screens and at large text sizes.
+    var height: CGFloat = PaywallShowcase.fullHeight
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var floating = false
 
-    private static let height: CGFloat = 300
-    private static let width = height * 9 / 19.5
+    static let fullHeight = PaywallLayout.showcaseFullHeight
+    private var width: CGFloat { height * 9 / 19.5 }
+    private var scale: CGFloat { height / Self.fullHeight }
 
     var body: some View {
         ZStack {
-            PaywallMoon().frame(width: 200, height: 200).offset(x: -Self.width * 0.95, y: -Self.height * 0.42)
+            PaywallMoon().frame(width: 200 * scale, height: 200 * scale).offset(x: -width * 0.95, y: -height * 0.42)
             ForEach(Array(sides.prefix(2).enumerated()), id: \.element.id) { index, theme in
                 let side: CGFloat = index == 0 ? -1 : 1
                 phone { ArtworkView(theme: theme).accessibilityHidden(true) }
                     .overlay { Color.black.opacity(0.28).clipShape(RoundedRectangle(cornerRadius: 30)) }
                     .scaleEffect(0.84)
                     .rotationEffect(.degrees(appeared ? side * 9 : 0), anchor: .bottom)
-                    .offset(x: appeared ? side * Self.width * 0.62 : 0, y: 18)
+                    .offset(x: appeared ? side * width * 0.62 : 0, y: 18 * scale)
             }
             phone {
                 if let hero { ScenePreview(theme: hero, configuration: SceneConfiguration()) } else { Design.surface }
             }
-            .overlay(alignment: .top) { LockScreenClock(compact: false).padding(.top, 26).scaleEffect(0.72, anchor: .top) }
+            .overlay(alignment: .top) {
+                // A decorative Lock Screen at a fixed text size, laid out at the full-size phone width and then scaled,
+                // so a smaller fan or a large text setting never truncates the time.
+                LockScreenClock(compact: false).dynamicTypeSize(.large).frame(width: Self.fullHeight * 9 / 19.5).fixedSize()
+                    .padding(.top, 26 * scale).scaleEffect(0.72 * scale, anchor: .top)
+            }
             .shadow(color: AmbientSky.violet.opacity(0.45), radius: 28, y: 10)
             .offset(y: floating ? -5 : 5)
         }
         .frame(maxWidth: .infinity)
-        .frame(height: Self.height + 40)
+        .frame(height: height + 40 * scale)
         .animation(reduceMotion ? nil : .spring(response: 0.8, dampingFraction: 0.75).delay(0.1), value: appeared)
         .onAppear {
             guard !reduceMotion else { return }
@@ -181,7 +214,7 @@ struct PaywallShowcase: View {
 
     private func phone<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
         Color.clear
-            .frame(width: Self.width, height: Self.height)
+            .frame(width: width, height: height)
             .overlay { content() }
             .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
             .overlay { RoundedRectangle(cornerRadius: 30, style: .continuous).stroke(.white.opacity(0.18), lineWidth: 1.5) }
@@ -189,16 +222,31 @@ struct PaywallShowcase: View {
 }
 
 /// The moon sits in the hero, so it scrolls away with the phones instead of hovering over the plans.
+/// The disc is drawn once; only the halo layer breathes (seven-second cycle, 12 fps is plenty).
 private struct PaywallMoon: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+
     var body: some View {
         let running = !reduceMotion && scenePhase == .active
-        TimelineView(.animation(minimumInterval: 1 / 20, paused: !running)) { context in
-            Canvas { canvas, size in
-                AmbientSky.moon(&canvas, center: CGPoint(x: size.width / 2, y: size.height / 2),
-                                radius: size.width * 0.12, time: running ? context.date.timeIntervalSinceReferenceDate : 1.75)
+        GeometryReader { proxy in
+            let r = proxy.size.width * 0.12
+            ZStack {
+                // Halo radius 3.2r to 3.7r and glow 0.16 to 0.24 on a seven-second breath; the gradient is drawn once.
+                TimelineView(.animation(minimumInterval: AmbientSky.frameInterval(lowPower: true), paused: !running)) { context in
+                    let breath = running ? 0.5 + 0.5 * sin(context.date.timeIntervalSinceReferenceDate * 2 * .pi / 7) : 1
+                    Circle()
+                        .fill(RadialGradient(colors: [AmbientSky.moonlight.opacity(0.24), AmbientSky.violet.opacity(0.05), .clear],
+                                             center: .center, startRadius: r * 0.8, endRadius: r * 3.7))
+                        .frame(width: r * 7.4, height: r * 7.4)
+                        .scaleEffect((3.2 + 0.5 * breath) / 3.7)
+                        .opacity((0.16 + 0.08 * breath) / 0.24)
+                }
+                Canvas { canvas, size in
+                    AmbientSky.moonDisc(&canvas, center: CGPoint(x: size.width / 2, y: size.height / 2), radius: r)
+                }
             }
+            .frame(width: proxy.size.width, height: proxy.size.height)
         }
         .accessibilityHidden(true)
     }

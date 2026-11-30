@@ -281,5 +281,12 @@
   "setup.step.2": "Touche Partager, puis Utiliser en fond d’écran.",
   "setup.step.3": "Touche Ajouter. Elle s’anime quand tu réveilles ton iPhone.",
   "setup.openPhotos": "Ouvrir Photos",
-  "setup.fullGuide": "Voir le guide complet"
+  "setup.fullGuide": "Voir le guide complet",
+  "pro.price.lifetimeNote": "%@ une seule fois. Sans abonnement.",
+  "pro.timeline.reminder": "La veille de la fin",
+  "pro.timeline.reminderDetail": "Tu reçois une notification : ton essai se termine demain.",
+  "trial.reminder.title": "Ton essai ScreenMotion se termine demain",
+  "trial.reminder.body": "Pour la gérer, ouvre Réglages, touche ton nom, puis Abonnements.",
+  "pro.bestValue": "Meilleure offre",
+  "pro.trial.switch": "Envie d’essayer d’abord ? %d jours offerts avec Annuel"
 }

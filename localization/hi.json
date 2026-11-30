@@ -281,5 +281,12 @@
   "setup.step.2": "शेयर पर टैप करें, फिर “वॉलपेपर के रूप में उपयोग करें” चुनें।",
   "setup.step.3": "जोड़ें पर टैप करें। iPhone जगाने पर यह चलता है।",
   "setup.openPhotos": "Photos खोलें",
-  "setup.fullGuide": "पूरी गाइड देखें"
+  "setup.fullGuide": "पूरी गाइड देखें",
+  "pro.price.lifetimeNote": "%@ एक बार। कोई सब्सक्रिप्शन नहीं।",
+  "pro.timeline.reminder": "खत्म होने से एक दिन पहले",
+  "pro.timeline.reminderDetail": "आपको सूचना मिलेगी कि ट्रायल कल खत्म होगा।",
+  "trial.reminder.title": "आपका ScreenMotion ट्रायल कल खत्म होगा",
+  "trial.reminder.body": "इसे प्रबंधित करने के लिए सेटिंग्ज़ खोलें, अपने नाम पर टैप करें, फिर सब्सक्रिप्शन चुनें।",
+  "pro.bestValue": "सबसे किफ़ायती",
+  "pro.trial.switch": "पहले आज़माना चाहते हैं? वार्षिक के साथ %d दिन मुफ़्त"
 }

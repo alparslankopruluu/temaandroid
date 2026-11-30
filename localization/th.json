@@ -281,5 +281,12 @@
   "setup.step.2": "แตะ แชร์ แล้วเลือก ใช้เป็นภาพพื้นหลัง",
   "setup.step.3": "แตะ เพิ่ม ภาพจะเคลื่อนไหวเมื่อปลุก iPhone",
   "setup.openPhotos": "เปิดแอปรูปภาพ",
-  "setup.fullGuide": "ดูคู่มือฉบับเต็ม"
+  "setup.fullGuide": "ดูคู่มือฉบับเต็ม",
+  "pro.price.lifetimeNote": "%@ ครั้งเดียว ไม่ต้องสมัครสมาชิก",
+  "pro.timeline.reminder": "หนึ่งวันก่อนสิ้นสุด",
+  "pro.timeline.reminderDetail": "คุณจะได้รับการแจ้งเตือนว่าช่วงทดลองใช้จะหมดพรุ่งนี้",
+  "trial.reminder.title": "ช่วงทดลองใช้ ScreenMotion จะหมดพรุ่งนี้",
+  "trial.reminder.body": "หากต้องการจัดการ ให้เปิด การตั้งค่า แตะชื่อของคุณ แล้วแตะ การสมัครรับ",
+  "pro.bestValue": "คุ้มที่สุด",
+  "pro.trial.switch": "อยากลองก่อนไหม ฟรี %d วันกับแผนรายปี"
 }

@@ -26,7 +26,9 @@ struct VideoLiveView: View {
 
     private var canConvert: Bool { purchases.isPro || library.freeVideoConversionsLeft > 0 }
 
-    var body: some View {
+    var body: some View { screen.sceneLayer() }
+
+    @ViewBuilder private var screen: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 if let clip {

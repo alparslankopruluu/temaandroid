@@ -5,6 +5,11 @@ enum Design {
     static let surface = Color(red: 0.085, green: 0.095, blue: 0.11)
     static let accent = Color(red: 0.76, green: 0.98, blue: 0.42)
     static let muted = Color(red: 0.60, green: 0.64, blue: 0.66)
+    /// Translucent card fills over the paywall sky; they replace live blur, which re-renders every sky frame.
+    static let veil = Color.white.opacity(0.075)
+    static let veilSelected = Color.white.opacity(0.13)
+    /// Secondary text over the paywall sky, brighter than `muted`.
+    static let softText = Color.white.opacity(0.85)
     static let radius: CGFloat = 26
     static let padding: CGFloat = 22
     static let gap: CGFloat = 16

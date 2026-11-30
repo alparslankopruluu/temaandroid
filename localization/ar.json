@@ -281,5 +281,12 @@
   "setup.step.2": "اضغط على «مشاركة» ثم «استخدام كخلفية».",
   "setup.step.3": "اضغط على «إضافة». ستتحرك عند إيقاظ iPhone.",
   "setup.openPhotos": "فتح الصور",
-  "setup.fullGuide": "عرض الدليل الكامل"
+  "setup.fullGuide": "عرض الدليل الكامل",
+  "pro.price.lifetimeNote": "%@ مرة واحدة. بلا اشتراك.",
+  "pro.timeline.reminder": "قبل انتهائها بيوم",
+  "pro.timeline.reminderDetail": "يصلك إشعار بأن التجربة تنتهي غدًا.",
+  "trial.reminder.title": "تنتهي تجربة ScreenMotion غدًا",
+  "trial.reminder.body": "لإدارتها، افتح «الإعدادات» واضغط على اسمك ثم «الاشتراكات».",
+  "pro.bestValue": "أفضل قيمة",
+  "pro.trial.switch": "تفضّل التجربة أولًا؟ %d أيام مجانًا مع الخطة السنوية"
 }

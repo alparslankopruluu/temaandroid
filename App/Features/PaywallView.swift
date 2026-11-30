@@ -1,5 +1,6 @@
 import SwiftUI
 import RevenueCat
+import UserNotifications
 
 struct ProPaywallView: View {
     var source: PaywallSource = .settings
@@ -15,7 +16,9 @@ struct ProPaywallView: View {
     @State private var loading = true
     @State private var requestID = UUID()
 
-    var body: some View {
+    var body: some View { screen.sceneLayer() }
+
+    @ViewBuilder private var screen: some View {
         Group {
             if loading {
                 ZStack {
@@ -110,6 +113,10 @@ private struct NativePaywallView: View {
     @State private var armed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selected: Package?
+    @State private var notifications: UNAuthorizationStatus = .notDetermined
+    /// Height of the visible scroll area, so the phone fan shrinks on short screens.
+    @State private var viewportHeight: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// Yearly first (the default), then monthly, then lifetime; anything unknown keeps a stable order at the end.
     private var packages: [Package] {
@@ -146,8 +153,8 @@ private struct NativePaywallView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                PaywallShowcase(hero: theme, sides: showcase, appeared: appeared)
-                    .padding(.top, 40)
+                PaywallShowcase(hero: theme, sides: showcase, appeared: appeared,
+                                height: PaywallLayout.showcaseHeight(viewport: viewportHeight, accessibilityText: typeSize.isAccessibilitySize))
                 VStack(spacing: 8) {
                     Text("pro.title").font(.system(.largeTitle, design: .serif, weight: .semibold))
                         .fixedSize(horizontal: false, vertical: true)
@@ -161,7 +168,7 @@ private struct NativePaywallView: View {
                     benefit("pro.benefit.exports", symbol: "arrow.down.circle", order: 3)
                 }
                 .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-                .background(.ultraThinMaterial.opacity(0.6), in: RoundedRectangle(cornerRadius: 20))
+                .background(Design.veil, in: RoundedRectangle(cornerRadius: 20))
                 ForEach(packages) { package in planCard(package) }
                 if let selectedTrial, let selected { timeline(trial: selectedTrial, package: selected) }
                 if let onPreview {
@@ -176,7 +183,8 @@ private struct NativePaywallView: View {
                 }
                 Text(selected?.packageType == .lifetime ? "pro.terms.lifetime" : "pro.terms").font(.caption).foregroundStyle(Design.muted)
                     .multilineTextAlignment(.center).frame(maxWidth: .infinity)
-                HStack(spacing: 14) {
+                let footer = stacked ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 14))
+                footer {
                     Button("purchase.restore") { Task { await purchases.restore() } }.disabled(purchases.busy)
                     if let url = URL(string: "https://screenmotion-legal.kprl884.workers.dev/terms") { Link("legal.terms", destination: url) }
                     if let url = URL(string: "https://screenmotion-legal.kprl884.workers.dev/privacy") { Link("legal.privacy", destination: url) }
@@ -190,6 +198,7 @@ private struct NativePaywallView: View {
             .padding(.bottom, 24)
         }
         .scrollIndicators(.hidden)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
         .background { PaywallAmbience().ignoresSafeArea() }
         .preferredColorScheme(.dark)
         // The call to action and what it costs stay on screen while the plans scroll.
@@ -199,15 +208,31 @@ private struct NativePaywallView: View {
                               symbol: "sparkles") { Task { await purchase() } }
                     .disabled(busy || selected == nil)
                     .overlay { if !reduceMotion && !busy { ShineSweep().clipShape(RoundedRectangle(cornerRadius: 18)).allowsHitTesting(false) } }
-                if let selectedTrial, let selected {
-                    Text(String(format: L("pro.trial.then"), trialDays(selectedTrial), selected.storeProduct.localizedPriceString))
+                // The billed amount always sits next to the button, trial or not (App Review 3.1.2).
+                if let priceLine {
+                    Text(priceLine)
                         .font(.footnote.weight(.medium)).foregroundStyle(Design.accent).multilineTextAlignment(.center)
-                } else if selected?.packageType == .lifetime {
-                    Text("pro.lifetime.note").font(.footnote.weight(.medium)).foregroundStyle(Design.accent)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("pro.priceLine")
+                }
+                // Lifetime opens selected, so the free trial stays one tap away instead of below the fold.
+                if selectedTrial == nil, let yearly = packages.first(where: { $0.packageType == .annual }), let yearlyTrial = trial(for: yearly) {
+                    Button {
+                        selected = yearly
+                        AppTelemetry.log(.proPlanSelected, ["source": source.rawValue, "plan": "pro.yearly", "via": "trial_line"])
+                    } label: {
+                        Text(String(format: L("pro.trial.switch"), trialDays(yearlyTrial)))
+                            .font(.footnote.weight(.semibold)).underline().foregroundStyle(Design.softText)
+                            .multilineTextAlignment(.center).frame(minHeight: 44)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("pro.trialSwitch")
                 }
             }
             .padding(.horizontal, Design.padding).padding(.top, 12).padding(.bottom, 8)
             .frame(maxWidth: .infinity)
+            // Large but capped, so at the biggest text sizes the pinned area leaves room for the scrolling plans.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             // The sky keeps showing through a soft fade instead of a hard bar.
             .background {
                 LinearGradient(colors: [.clear, AmbientSky.deepest.opacity(0.92), AmbientSky.deepest],
@@ -215,27 +240,52 @@ private struct NativePaywallView: View {
                     .ignoresSafeArea(edges: .bottom)
             }
         }
-        .overlay(alignment: .topTrailing) {
-            Button {
-                AppTelemetry.log(.proPaywallClosed, ["source": source.rawValue])
-                dismiss()
-            } label: {
-                Image(systemName: "xmark").font(.headline).frame(width: 44, height: 44)
-                    .background(.black.opacity(0.45), in: Circle())
+        // The close button sits in its own top band, so plan cards scroll under a soft fade instead of under the button.
+        .safeAreaInset(edge: .top, spacing: 0) {
+            HStack {
+                Spacer()
+                Button {
+                    AppTelemetry.log(.proPaywallClosed, ["source": source.rawValue])
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark").font(.headline).dynamicTypeSize(...DynamicTypeSize.xxxLarge).frame(width: 44, height: 44)
+                        .background(.black.opacity(0.45), in: Circle())
+                }
+                .accessibilityLabel(Text("action.close"))
+                .accessibilityIdentifier("action.close")
             }
-            .padding(.trailing, 16).padding(.top, 8)
-            .accessibilityLabel(Text("action.close"))
-            .accessibilityIdentifier("action.close")
+            .padding(.trailing, 16).padding(.top, 8).padding(.bottom, 4)
+            .background {
+                LinearGradient(stops: [.init(color: AmbientSky.deepest, location: 0), .init(color: AmbientSky.deepest.opacity(0.92), location: 0.7),
+                                       .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea(edges: .top)
+            }
         }
         .onAppear {
             if selected == nil {
-                selected = packages.first { $0.packageType == .annual } ?? packages.first
+                // Lifetime opens selected unless the offering's `default_plan` metadata names another plan.
+                let available = packages.compactMap { PaywallPlan($0.packageType) }
+                let chosen = PaywallPlan.preselected(requested: offering.metadata[PaywallPlan.metadataKey] as? String, available: available)
+                selected = packages.first { PaywallPlan($0.packageType) == chosen } ?? packages.first
             }
             if reduceMotion { appeared = true } else { withAnimation(.spring(duration: 0.6)) { appeared = true } }
         }
         .task {
             try? await Task.sleep(for: .milliseconds(Self.armDelayMilliseconds))
             armed = true
+        }
+        .task { notifications = await TrialReminderService.shared.authorizationStatus() }
+    }
+
+    /// Trial: what happens and when. Otherwise the billed amount in the plan card's own format.
+    private var priceLine: String? {
+        guard let selected else { return nil }
+        let price = selected.storeProduct.localizedPriceString
+        if let selectedTrial { return String(format: L("pro.trial.then"), trialDays(selectedTrial), price) }
+        switch selected.packageType {
+        case .annual: return String(format: L("pro.price.yearly"), price)
+        case .lifetime: return String(format: L("pro.price.lifetimeNote"), price)
+        default: return String(format: L("pro.price.monthly"), price)
         }
     }
 
@@ -254,7 +304,9 @@ private struct NativePaywallView: View {
         } label: {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 8) {
+                    // At accessibility text sizes badges and the savings column stack instead of widening the card.
+                    let titleRow = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 8))
+                    titleRow {
                         Text(LocalizedStringKey(plan.title)).font(.headline)
                         if let trial = trial(for: package) {
                             Text(String(format: L("pro.trial.badge"), trialDays(trial)))
@@ -264,33 +316,29 @@ private struct NativePaywallView: View {
                             Text("pro.mostPopular").font(.caption.bold()).padding(.horizontal, 8).padding(.vertical, 4)
                                 .foregroundStyle(.black).background(Design.accent, in: Capsule())
                         }
+                        if package.packageType == .lifetime {
+                            Text("pro.bestValue").font(.caption.bold()).lineLimit(1)
+                                .padding(.horizontal, 8).padding(.vertical, 4)
+                                .overlay(Capsule().stroke(Design.accent, lineWidth: 1)).foregroundStyle(Design.accent)
+                                .accessibilityIdentifier("pro.bestValue")
+                        }
                     }
                     // The billed amount is the most prominent price on the card (App Review 3.1.2).
                     Text(String(format: L(plan.price), product.localizedPriceString))
                         .font(.subheadline.weight(.semibold))
+                    if annual && stacked { savingsColumn(product, alignment: .leading) }
                 }
                 Spacer()
-                if annual {
+                if annual && !stacked {
                     // Savings and the weekly figure share the trailing column so neither is squeezed out by long plan names.
-                    VStack(alignment: .trailing, spacing: 6) {
-                        if let yearlySavings {
-                            Text(String(format: L("pro.save"), yearlySavings)).font(.caption.bold()).lineLimit(1)
-                                .padding(.horizontal, 8).padding(.vertical, 4)
-                                .overlay(Capsule().stroke(Design.accent, lineWidth: 1)).foregroundStyle(Design.accent)
-                        }
-                        if let weekly = product.localizedPricePerWeek {
-                            Text(String(format: L("pro.price.perWeek"), weekly)).font(.caption).foregroundStyle(Design.muted)
-                                .multilineTextAlignment(.trailing)
-                        }
-                    }
-                    .fixedSize()
+                    savingsColumn(product, alignment: .trailing).fixedSize()
                 }
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(isSelected ? Design.accent : Design.muted)
                     .contentTransition(.symbolEffect(.replace))
             }
             .padding(16)
-            .background(.ultraThinMaterial.opacity(isSelected ? 0.95 : 0.6), in: RoundedRectangle(cornerRadius: 20))
+            .background(isSelected ? Design.veilSelected : Design.veil, in: RoundedRectangle(cornerRadius: 20))
             .overlay { RoundedRectangle(cornerRadius: 20).stroke(isSelected ? Design.accent : .white.opacity(0.08), lineWidth: isSelected ? 2 : 1) }
             .scaleEffect(isSelected || reduceMotion ? 1 : 0.97)
             .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
@@ -300,20 +348,39 @@ private struct NativePaywallView: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
+    private var stacked: Bool { typeSize.isAccessibilitySize }
+
+    private func savingsColumn(_ product: StoreProduct, alignment: HorizontalAlignment) -> some View {
+        VStack(alignment: alignment, spacing: 6) {
+            if let yearlySavings {
+                Text(String(format: L("pro.save"), yearlySavings)).font(.caption.bold()).lineLimit(1)
+                    .padding(.horizontal, 8).padding(.vertical, 4)
+                    .overlay(Capsule().stroke(Design.accent, lineWidth: 1)).foregroundStyle(Design.accent)
+            }
+            if let weekly = product.localizedPricePerWeek {
+                Text(String(format: L("pro.price.perWeek"), weekly)).font(.caption).foregroundStyle(Design.muted)
+                    .multilineTextAlignment(alignment == .leading ? .leading : .trailing)
+            }
+        }
+    }
+
     private func timeline(trial: StoreProductDiscount, package: Package) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             step("lock.open.fill", title: "pro.timeline.today", detail: "pro.timeline.todayDetail")
+            if TrialReminder.showsStep(authorization: notifications, trialDays: trialDays(trial)) {
+                step("bell.fill", title: "pro.timeline.reminder", detail: "pro.timeline.reminderDetail")
+            }
             step("calendar.badge.clock", title: "pro.timeline.charge",
                  detail: String(format: L("pro.timeline.chargeDetail"), package.storeProduct.localizedPriceString))
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.ultraThinMaterial.opacity(0.6), in: RoundedRectangle(cornerRadius: 20))
+        .background(Design.veil, in: RoundedRectangle(cornerRadius: 20))
     }
 
     private func step(_ symbol: String, title: String, detail: String) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: symbol).foregroundStyle(Design.accent).frame(width: 24)
+            Image(systemName: symbol).foregroundStyle(Design.accent).frame(minWidth: 24)
             VStack(alignment: .leading, spacing: 2) {
                 Text(LocalizedStringKey(title)).font(.subheadline.weight(.semibold))
                 Text(LocalizedStringKey(detail)).font(.caption).foregroundStyle(Design.muted)
@@ -339,8 +406,13 @@ private struct NativePaywallView: View {
         guard armed, let selected, !busy else { return }
         busy = true
         defer { busy = false }
+        // Read before the purchase: once it succeeds the user is no longer trial-eligible.
+        let startsTrial = selectedTrial.map(trialDays)
         do {
-            if try await purchases.purchase(selected, source: source) { dismiss() }
+            if try await purchases.purchase(selected, source: source) {
+                if let startsTrial { await TrialReminderService.shared.scheduleAfterTrialPurchase(trialDays: startsTrial) }
+                dismiss()
+            }
         } catch {
             AppTelemetry.log(.proPurchaseFailed, ["source": source.rawValue])
             AppTelemetry.record(.purchase, underlying: error)
@@ -352,8 +424,10 @@ private struct NativePaywallView: View {
 /// A soft band of light that crosses the call to action every few seconds to draw the eye without moving the layout.
 private struct ShineSweep: View {
     private static let period = 2.8
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30)) { context in
+        TimelineView(.animation(minimumInterval: AmbientSky.frameInterval(lowPower: lowPower), paused: scenePhase != .active)) { context in
             GeometryReader { proxy in
                 let phase = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: Self.period) / Self.period
                 // The band crosses during the first 40 % of each period, then rests.
@@ -366,18 +440,21 @@ private struct ShineSweep: View {
             }
         }
         .accessibilityHidden(true)
+        .task {
+            for await _ in NotificationCenter.default.notifications(named: .NSProcessInfoPowerStateDidChange) {
+                lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+            }
+        }
     }
 }
 
-enum PaywallMath {
-    /// Yearly savings against twelve months of the monthly plan, rounded down so the claim is never overstated;
-    /// nil below 10 %, where a badge would read as noise.
-    static func yearlySavingsPercent(yearly: Decimal, monthly: Decimal) -> Int? {
-        guard monthly > 0, yearly > 0 else { return nil }
-        var ratio = (1 - yearly / (monthly * 12)) * 100
-        var floored = Decimal()
-        NSDecimalRound(&floored, &ratio, 0, .down)
-        let percent = NSDecimalNumber(decimal: floored).intValue
-        return percent >= 10 ? percent : nil
+extension PaywallPlan {
+    init?(_ type: PackageType) {
+        switch type {
+        case .annual: self = .yearly
+        case .monthly: self = .monthly
+        case .lifetime: self = .lifetime
+        default: return nil
+        }
     }
 }
