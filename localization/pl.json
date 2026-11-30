@@ -281,5 +281,12 @@
   "setup.step.2": "Stuknij Udostępnij, a potem Użyj jako tapety.",
   "setup.step.3": "Stuknij Dodaj. Animacja odtworzy się po wybudzeniu iPhone’a.",
   "setup.openPhotos": "Otwórz Zdjęcia",
-  "setup.fullGuide": "Zobacz pełny przewodnik"
+  "setup.fullGuide": "Zobacz pełny przewodnik",
+  "pro.price.lifetimeNote": "%@ jednorazowo. Bez subskrypcji.",
+  "pro.timeline.reminder": "Dzień przed końcem",
+  "pro.timeline.reminderDetail": "Dostaniesz powiadomienie, że okres próbny kończy się jutro.",
+  "trial.reminder.title": "Okres próbny ScreenMotion kończy się jutro",
+  "trial.reminder.body": "Aby nim zarządzać, otwórz Ustawienia, stuknij swoje imię i nazwisko, a potem Subskrypcje.",
+  "pro.bestValue": "Najkorzystniej",
+  "pro.trial.switch": "Wolisz najpierw wypróbować? %d dni za darmo w planie Rocznie"
 }

@@ -281,5 +281,12 @@
   "setup.step.2": "「共有」をタップし、「壁紙に設定」を選びます。",
   "setup.step.3": "「追加」をタップ。iPhoneをスリープ解除すると動きます。",
   "setup.openPhotos": "「写真」を開く",
-  "setup.fullGuide": "くわしい手順を見る"
+  "setup.fullGuide": "くわしい手順を見る",
+  "pro.price.lifetimeNote": "%@（1回のみ）。サブスクリプションなし。",
+  "pro.timeline.reminder": "終了の前日",
+  "pro.timeline.reminderDetail": "トライアルが明日終わることを通知でお知らせします。",
+  "trial.reminder.title": "ScreenMotionのトライアルは明日終了します",
+  "trial.reminder.body": "管理するには「設定」を開き、自分の名前をタップしてから「サブスクリプション」を選びます。",
+  "pro.bestValue": "いちばんお得",
+  "pro.trial.switch": "まず試したい方は、年額プランで%d日間無料"
 }

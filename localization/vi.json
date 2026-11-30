@@ -281,5 +281,12 @@
   "setup.step.2": "Chạm Chia sẻ, rồi chọn Dùng làm hình nền.",
   "setup.step.3": "Chạm Thêm. Hình sẽ chuyển động khi bạn đánh thức iPhone.",
   "setup.openPhotos": "Mở Ảnh",
-  "setup.fullGuide": "Xem hướng dẫn đầy đủ"
+  "setup.fullGuide": "Xem hướng dẫn đầy đủ",
+  "pro.price.lifetimeNote": "%@ một lần. Không đăng ký.",
+  "pro.timeline.reminder": "Một ngày trước khi kết thúc",
+  "pro.timeline.reminderDetail": "Bạn sẽ nhận thông báo rằng thời gian dùng thử kết thúc vào ngày mai.",
+  "trial.reminder.title": "Thời gian dùng thử ScreenMotion kết thúc vào ngày mai",
+  "trial.reminder.body": "Để quản lý, hãy mở Cài đặt, chạm vào tên của bạn, rồi chọn Gói đăng ký.",
+  "pro.bestValue": "Tiết kiệm nhất",
+  "pro.trial.switch": "Muốn dùng thử trước? Miễn phí %d ngày với gói Hàng năm"
 }

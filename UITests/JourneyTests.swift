@@ -122,7 +122,10 @@ final class JourneyTests: XCTestCase {
         XCTAssertTrue(app.buttons["Restore purchases"].waitForExistence(timeout: 12))
         XCTAssertTrue(app.staticTexts["Yearly"].exists)
         XCTAssertTrue(app.staticTexts["Monthly"].exists)
-        XCTAssertTrue(app.staticTexts["Subscription renews automatically for the selected period until canceled in App Store settings."].exists)
+        // Lifetime opens selected, so the one-time terms show; Yearly brings back the renewal terms.
+        XCTAssertTrue(app.staticTexts["One-time purchase. Restore it anytime on devices signed in with the same Apple Account."].exists)
+        app.staticTexts["Yearly"].tap()
+        XCTAssertTrue(app.staticTexts["Subscription renews automatically for the selected period until canceled in App Store settings."].waitForExistence(timeout: 3))
         XCTAssertFalse(app.staticTexts["No Paywall configured"].exists)
         XCTAssertFalse(app.progressIndicators.firstMatch.exists)
         capture("paywall-en")
@@ -173,16 +176,29 @@ final class JourneyTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Monthly"].exists)
         XCTAssertTrue(app.staticTexts["Lifetime"].exists)
         XCTAssertTrue(app.staticTexts["$29.99 per year"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Best value"].exists)
         XCTAssertTrue(app.staticTexts["Save 64%"].exists)
-        // Trial eligibility follows StoreKit history on this simulator; when offered, its price line must be exact.
-        if app.buttons["pro.startTrial"].exists {
-            XCTAssertTrue(app.staticTexts["No payment now. 3 days free, then $29.99 per year."].exists)
-        } else {
-            XCTAssertTrue(app.buttons["pro.continue"].exists)
-        }
+        // Lifetime opens selected (owner decision 1.0.5): its billed amount sits under the button.
+        let priceLine = app.staticTexts["pro.priceLine"]
+        XCTAssertTrue(app.buttons["pro.continue"].exists)
+        XCTAssertEqual(priceLine.label, "$59.99 once. No subscription.")
         capture("paywall-onboarding")
+        // Trial eligibility follows StoreKit history on this simulator; when offered, one tap switches to Yearly.
+        let trialSwitch = app.buttons["pro.trialSwitch"]
+        if trialSwitch.exists {
+            XCTAssertEqual(trialSwitch.label, "Prefer to try first? 3 days free with Yearly")
+            trialSwitch.tap()
+            XCTAssertTrue(app.buttons["pro.startTrial"].waitForExistence(timeout: 3))
+            XCTAssertEqual(priceLine.label, "No payment now. 3 days free, then $29.99 per year.")
+            XCTAssertFalse(trialSwitch.exists)
+        } else {
+            app.staticTexts["Yearly"].tap()
+            XCTAssertTrue(app.buttons["pro.continue"].waitForExistence(timeout: 3))
+            XCTAssertEqual(priceLine.label, "$29.99 per year")
+        }
+        capture("paywall-yearly")
         app.staticTexts["Lifetime"].tap()
-        XCTAssertTrue(app.staticTexts["One payment. No subscription."].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["$59.99 once. No subscription."].waitForExistence(timeout: 3))
         capture("paywall-lifetime")
         app.buttons["action.close"].tap()
         XCTAssertTrue(app.buttons["featuredTheme"].waitForExistence(timeout: 5))

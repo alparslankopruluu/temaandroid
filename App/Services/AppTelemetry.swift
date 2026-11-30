@@ -52,6 +52,7 @@ enum AppTelemetry {
         case pushOpened = "push_opened"
         case chargingGuideViewed = "charging_guide_viewed"
         case tiltGuideViewed = "tilt_guide_viewed"
+        case trialReminderScheduled = "trial_reminder_scheduled"
     }
 
     enum Operation: Int {
@@ -61,6 +62,7 @@ enum AppTelemetry {
         case debugVerification = 4
         case purchase = 5
         case videoImport = 6
+        case trialReminder = 7
     }
 }
 

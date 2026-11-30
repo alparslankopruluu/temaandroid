@@ -281,5 +281,12 @@
   "setup.step.2": "轻点“共享”，然后选择“用作墙纸”。",
   "setup.step.3": "轻点“添加”。唤醒 iPhone 时它就会动起来。",
   "setup.openPhotos": "打开“照片”",
-  "setup.fullGuide": "查看完整指南"
+  "setup.fullGuide": "查看完整指南",
+  "pro.price.lifetimeNote": "一次性 %@，无需订阅。",
+  "pro.timeline.reminder": "结束前一天",
+  "pro.timeline.reminderDetail": "你会收到试用明天结束的通知。",
+  "trial.reminder.title": "你的 ScreenMotion 试用明天结束",
+  "trial.reminder.body": "如需管理，请打开“设置”，轻点你的姓名，然后轻点“订阅”。",
+  "pro.bestValue": "最划算",
+  "pro.trial.switch": "想先试用？选择按年方案可免费 %d 天"
 }

@@ -281,5 +281,12 @@
   "setup.step.2": "Tryk på Del og derefter Brug som baggrund.",
   "setup.step.3": "Tryk på Tilføj. Den afspilles, når du vækker din iPhone.",
   "setup.openPhotos": "Åbn Fotos",
-  "setup.fullGuide": "Se hele guiden"
+  "setup.fullGuide": "Se hele guiden",
+  "pro.price.lifetimeNote": "%@ én gang. Intet abonnement.",
+  "pro.timeline.reminder": "Dagen før den slutter",
+  "pro.timeline.reminderDetail": "Du får en notifikation om, at prøveperioden slutter i morgen.",
+  "trial.reminder.title": "Din prøveperiode med ScreenMotion slutter i morgen",
+  "trial.reminder.body": "Du kan administrere den i Indstillinger: tryk på dit navn og derefter Abonnementer.",
+  "pro.bestValue": "Bedste værdi",
+  "pro.trial.switch": "Vil du hellere prøve først? %d dage gratis med Årligt"
 }

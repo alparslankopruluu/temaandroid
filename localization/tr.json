@@ -281,5 +281,12 @@
   "setup.step.2": "Paylaş’a, ardından Duvar Kâğıdı Olarak Kullan’a dokun.",
   "setup.step.3": "Ekle’ye dokun. iPhone’unu uyandırdığında oynar.",
   "setup.openPhotos": "Fotoğraflar’ı aç",
-  "setup.fullGuide": "Tüm rehberi gör"
+  "setup.fullGuide": "Tüm rehberi gör",
+  "pro.price.lifetimeNote": "Tek seferlik %@. Abonelik yok.",
+  "pro.timeline.reminder": "Bitmeden bir gün önce",
+  "pro.timeline.reminderDetail": "Denemenin yarın biteceğini bildiren bir bildirim alırsın.",
+  "trial.reminder.title": "ScreenMotion denemen yarın bitiyor",
+  "trial.reminder.body": "Yönetmek için Ayarlar’ı aç, adına ve ardından Abonelikler’e dokun.",
+  "pro.bestValue": "En avantajlı",
+  "pro.trial.switch": "Önce denemek mi istersin? Yıllık ile %d gün ücretsiz"
 }

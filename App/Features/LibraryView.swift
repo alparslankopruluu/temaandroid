@@ -82,7 +82,7 @@ struct SettingsView: View {
     @ViewBuilder private var notificationsRow: some View {
         let status = PushService.shared.authorization
         Button {
-            if status == .notDetermined { Task { await PushService.shared.requestPermission(source: "settings") } }
+            if PushService.canAskForFullAuthorization(status) { Task { await PushService.shared.requestPermission(source: "settings") } }
             else if let url = URL(string: UIApplication.openNotificationSettingsURLString) { openURL(url) }
         } label: {
             LabeledContent("settings.notifications") {

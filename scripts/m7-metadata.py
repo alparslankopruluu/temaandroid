@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create metadata/version/1.0.5 from 1.0.4: new What's New and a promotional text without the Halloween season.
+"""Create metadata/version/1.0.5 from 1.0.4: new What's New (paywall, trial reminder, setup steps) and a promotional text without the Halloween season.
 
     python3 scripts/m7-metadata.py
 
@@ -60,14 +60,40 @@ T = {
   "全新的 Pro 頁面，背景是一片靈動的夜空。", "三個清楚的步驟，把場景設為鎖定畫面，並可一鍵前往「照片」。"),
 }
 
+# Reminder bullet: the trial reminder the day before a free trial ends.
+R = {
+"en-US": "If you start a free trial, you get a reminder the day before it ends.",
+"ar-SA": "إذا بدأت تجربة مجانية، يصلك تذكير قبل انتهائها بيوم.",
+"da": "Starter du en gratis prøveperiode, får du en påmindelse dagen før, den slutter.",
+"de-DE": "Startest du eine kostenlose Testphase, erinnern wir dich einen Tag vor dem Ende.",
+"es-ES": "Si empiezas una prueba gratuita, recibes un recordatorio el día antes de que termine.",
+"fr-FR": "Si tu commences un essai gratuit, tu reçois un rappel la veille de sa fin.",
+"hi": "मुफ़्त ट्रायल शुरू करने पर, उसके खत्म होने से एक दिन पहले आपको रिमाइंडर मिलता है।",
+"id": "Jika Anda memulai uji coba gratis, Anda mendapat pengingat sehari sebelum berakhir.",
+"it": "Se inizi una prova gratuita, ricevi un promemoria il giorno prima della fine.",
+"ja": "無料トライアルを始めると、終了の前日にリマインダーが届きます。",
+"ko": "무료 체험을 시작하면 끝나기 하루 전에 알림을 받습니다.",
+"nl-NL": "Start je een gratis proefperiode, dan krijg je de dag voordat die eindigt een herinnering.",
+"no": "Starter du en gratis prøveperiode, får du en påminnelse dagen før den slutter.",
+"pl": "Jeśli rozpoczniesz bezpłatny okres próbny, dzień przed jego końcem dostaniesz przypomnienie.",
+"pt-BR": "Se você começar um teste gratuito, recebe um lembrete um dia antes de ele terminar.",
+"ru": "Если вы начнёте бесплатный пробный период, за день до его окончания придёт напоминание.",
+"sv": "Startar du en gratis provperiod får du en påminnelse dagen innan den tar slut.",
+"th": "หากคุณเริ่มช่วงทดลองใช้ฟรี คุณจะได้รับการเตือนหนึ่งวันก่อนสิ้นสุด",
+"tr": "Ücretsiz deneme başlatırsan, bitmeden bir gün önce bir hatırlatma alırsın.",
+"vi": "Nếu bạn bắt đầu dùng thử miễn phí, bạn sẽ nhận lời nhắc một ngày trước khi kết thúc.",
+"zh-Hans": "开始免费试用后，你会在试用结束前一天收到提醒。",
+"zh-Hant": "開始免費試用後，你會在試用結束前一天收到提醒。",
+}
+
 files = {p.stem: p for p in source.glob("*.json")}
-assert set(files) == set(T), set(files) ^ set(T)
+assert set(files) == set(T) == set(R), set(files) ^ set(T) ^ set(R)
 target.mkdir(exist_ok=True)
 for locale, (promo, paywall, setup) in T.items():
     assert len(promo) <= 170, (locale, len(promo))
     data = json.loads(files[locale].read_text())
     fixes = data["whatsNew"].split("\n")[-1]
-    data["whatsNew"] = "\n".join([f"• {paywall}", f"• {setup}", fixes])
+    data["whatsNew"] = "\n".join([f"• {paywall}", f"• {R[locale]}", f"• {setup}", fixes])
     data["promotionalText"] = promo
     (target / f"{locale}.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 print("prepared", len(T), "locales in", target.relative_to(base.parent.parent))

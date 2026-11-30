@@ -42,6 +42,8 @@ record user/IP/device abuse controls and privacy-safe detection. Upload surfaces
 size, MIME/content verification, extension, executable-content, storage owner, and public
 access policy.
 
+Notifications: a purchase that starts a free trial asks for provisional (quiet) authorization and schedules one local notification the day before the trial ends; it is removed once entitlements load without Pro (lapsed or refunded trial). Provisional status covers only that local reminder: `PushService.allowsRemoteRegistration` lets only full `.authorized` status register for remote notifications or subscribe FCM campaign topics, so starting a trial never opts anyone into remote pushes. The full question is still asked after the second save or from Settings.
+
 ## Incident and review readiness
 
 - **Credential rotation route:** RevenueCat public SDK key is injected through release configuration and rotated in RevenueCat; no secret/provider key may enter the app or repository. Current production key is not configured.

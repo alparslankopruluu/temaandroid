@@ -22,7 +22,9 @@ struct WelcomeView: View {
         return pool.first { !$0.isFree && $0.loopResource != nil } ?? pool.first { !$0.isFree } ?? ThemeCatalog.offer(in: themes)
     }
 
-    var body: some View {
+    var body: some View { screen.sceneLayer() }
+
+    @ViewBuilder private var screen: some View {
         Group {
             if showOffer {
                 ProPaywallView(source: .welcome, theme: offerTheme)
@@ -56,7 +58,7 @@ struct WelcomeView: View {
     }
 
     private var heroPage: some View {
-        scenePage(theme: heroTheme, interactive: true, lockScreen: false) {
+        scenePage(theme: heroTheme, interactive: true, lockScreen: false, visible: page == 0) {
             Label("welcome.interact", systemImage: "hand.draw").font(.subheadline)
                 .padding(.horizontal, 15).padding(.vertical, 10).background(.ultraThinMaterial, in: Capsule())
             Text("welcome.title").font(.system(size: titleSize, weight: .bold, design: .rounded))
@@ -67,7 +69,7 @@ struct WelcomeView: View {
     }
 
     private var videoPage: some View {
-        scenePage(theme: videoTheme, interactive: false, lockScreen: true) {
+        scenePage(theme: videoTheme, interactive: false, lockScreen: true, visible: page == 1) {
             Label("onboarding.video.badge", systemImage: "livephoto").font(.subheadline.weight(.semibold)).foregroundStyle(.black)
                 .padding(.horizontal, 15).padding(.vertical, 10).background(Design.accent, in: Capsule())
             Text("onboarding.video.title").font(.system(size: titleSize * 0.85, weight: .bold, design: .rounded))
@@ -118,12 +120,14 @@ struct WelcomeView: View {
     }
 
     /// A full-bleed living scene under the page copy; only the first page reacts to touch.
-    private func scenePage<Content: View>(theme: Theme?, interactive: Bool, lockScreen: Bool, @ViewBuilder content: () -> Content) -> some View {
+    /// Only the page in view decodes; the paged TabView keeps its neighbour alive.
+    private func scenePage<Content: View>(theme: Theme?, interactive: Bool, lockScreen: Bool, visible: Bool,
+                                          @ViewBuilder content: () -> Content) -> some View {
         let copy = content()
         return GeometryReader { proxy in
             ZStack(alignment: .bottom) {
                 if let theme {
-                    ScenePreview(theme: theme, configuration: SceneConfiguration())
+                    ScenePreview(theme: theme, configuration: SceneConfiguration(), isActive: visible)
                         .allowsHitTesting(interactive)
                         .ignoresSafeArea()
                 }

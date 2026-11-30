@@ -281,5 +281,12 @@
   "setup.step.2": "Toca Compartir y luego Usar como fondo de pantalla.",
   "setup.step.3": "Toca Añadir. Se anima al activar tu iPhone.",
   "setup.openPhotos": "Abrir Fotos",
-  "setup.fullGuide": "Ver la guía completa"
+  "setup.fullGuide": "Ver la guía completa",
+  "pro.price.lifetimeNote": "%@ un solo pago. Sin suscripción.",
+  "pro.timeline.reminder": "El día antes de que termine",
+  "pro.timeline.reminderDetail": "Recibes una notificación de que la prueba termina mañana.",
+  "trial.reminder.title": "Tu prueba de ScreenMotion termina mañana",
+  "trial.reminder.body": "Para gestionarla, abre Ajustes, toca tu nombre y luego Suscripciones.",
+  "pro.bestValue": "Mejor valor",
+  "pro.trial.switch": "¿Prefieres probar primero? %d días gratis con Anual"
 }

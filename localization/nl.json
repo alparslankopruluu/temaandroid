@@ -281,5 +281,12 @@
   "setup.step.2": "Tik op Deel en kies Gebruik als achtergrond.",
   "setup.step.3": "Tik op Voeg toe. Hij beweegt als je je iPhone wekt.",
   "setup.openPhotos": "Open Foto’s",
-  "setup.fullGuide": "Bekijk de volledige uitleg"
+  "setup.fullGuide": "Bekijk de volledige uitleg",
+  "pro.price.lifetimeNote": "Eenmalig %@. Geen abonnement.",
+  "pro.timeline.reminder": "De dag voordat hij eindigt",
+  "pro.timeline.reminderDetail": "Je krijgt een melding dat je proefperiode morgen eindigt.",
+  "trial.reminder.title": "Je ScreenMotion-proefperiode eindigt morgen",
+  "trial.reminder.body": "Beheer het via Instellingen: tik op je naam en dan op Abonnementen.",
+  "pro.bestValue": "Beste koop",
+  "pro.trial.switch": "Liever eerst proberen? %d dagen gratis met Jaarlijks"
 }

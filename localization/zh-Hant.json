@@ -281,5 +281,12 @@
   "setup.step.2": "點一下「分享」，然後選擇「作為背景圖片」。",
   "setup.step.3": "點一下「加入」。喚醒 iPhone 時它就會動起來。",
   "setup.openPhotos": "打開「照片」",
-  "setup.fullGuide": "查看完整指南"
+  "setup.fullGuide": "查看完整指南",
+  "pro.price.lifetimeNote": "一次性 %@，無需訂閱。",
+  "pro.timeline.reminder": "結束前一天",
+  "pro.timeline.reminderDetail": "你會收到試用明天結束的通知。",
+  "trial.reminder.title": "你的 ScreenMotion 試用明天結束",
+  "trial.reminder.body": "如需管理，請打開「設定」，點一下你的名稱，然後點一下「訂閱」。",
+  "pro.bestValue": "最划算",
+  "pro.trial.switch": "想先試用？選擇每年方案可免費 %d 天"
 }

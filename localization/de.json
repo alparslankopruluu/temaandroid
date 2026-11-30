@@ -281,5 +281,12 @@
   "setup.step.2": "Tippe auf „Teilen“ und dann auf „Als Hintergrundbild verwenden“.",
   "setup.step.3": "Tippe auf „Hinzufügen“. Es bewegt sich, wenn du dein iPhone aufweckst.",
   "setup.openPhotos": "Fotos öffnen",
-  "setup.fullGuide": "Ganze Anleitung ansehen"
+  "setup.fullGuide": "Ganze Anleitung ansehen",
+  "pro.price.lifetimeNote": "Einmalig %@. Kein Abo.",
+  "pro.timeline.reminder": "Einen Tag vor dem Ende",
+  "pro.timeline.reminderDetail": "Du bekommst eine Mitteilung, dass deine Testphase morgen endet.",
+  "trial.reminder.title": "Deine ScreenMotion-Testphase endet morgen",
+  "trial.reminder.body": "Verwalten kannst du sie in „Einstellungen“: Tippe auf deinen Namen und dann auf „Abonnements“.",
+  "pro.bestValue": "Bestes Angebot",
+  "pro.trial.switch": "Lieber erst testen? %d Tage gratis mit Jährlich"
 }

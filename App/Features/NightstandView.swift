@@ -14,7 +14,9 @@ struct NightstandView: View {
     @State private var lockedTheme: Theme?
     @State private var hideTask: Task<Void, Never>?
 
-    var body: some View {
+    var body: some View { screen.sceneLayer() }
+
+    @ViewBuilder private var screen: some View {
         ZStack {
             Color.black.ignoresSafeArea()
             if let theme {

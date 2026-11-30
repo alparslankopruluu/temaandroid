@@ -281,5 +281,12 @@
   "setup.step.2": "Tocca Condividi, poi Usa come sfondo.",
   "setup.step.3": "Tocca Aggiungi. Si anima quando riattivi l’iPhone.",
   "setup.openPhotos": "Apri Foto",
-  "setup.fullGuide": "Vedi la guida completa"
+  "setup.fullGuide": "Vedi la guida completa",
+  "pro.price.lifetimeNote": "%@ una tantum. Nessun abbonamento.",
+  "pro.timeline.reminder": "Il giorno prima della fine",
+  "pro.timeline.reminderDetail": "Ricevi una notifica che la prova termina domani.",
+  "trial.reminder.title": "La tua prova di ScreenMotion termina domani",
+  "trial.reminder.body": "Per gestirla, apri Impostazioni, tocca il tuo nome e poi Abbonamenti.",
+  "pro.bestValue": "Più conveniente",
+  "pro.trial.switch": "Preferisci provare prima? %d giorni gratis con Annuale"
 }

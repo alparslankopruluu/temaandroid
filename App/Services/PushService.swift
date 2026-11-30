@@ -16,16 +16,31 @@ import UserNotifications
     private init() {}
 
     func refreshAuthorization() async {
+        let previous = authorization
         authorization = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
-        if authorization == .authorized || authorization == .provisional {
-            UIApplication.shared.registerForRemoteNotifications()
+        guard Self.allowsRemoteRegistration(authorization) else { return }
+        UIApplication.shared.registerForRemoteNotifications()
+        // An existing FCM token does not fire a new callback, so a fresh opt-in still reaches topic sync.
+        if previous != authorization, Messaging.messaging().fcmToken != nil {
+            NotificationCenter.default.post(name: .pushTokenReady, object: nil)
         }
+    }
+
+    /// Only a full "Allow" opts into remote pushes and campaign topics. Provisional authorization comes from the
+    /// trial reminder and covers that one local notification; it never registers for remote pushes.
+    nonisolated static func allowsRemoteRegistration(_ status: UNAuthorizationStatus) -> Bool {
+        status == .authorized
+    }
+
+    /// Quiet (provisional) delivery from the trial reminder still leaves the full question to ask.
+    nonisolated static func canAskForFullAuthorization(_ status: UNAuthorizationStatus) -> Bool {
+        status == .notDetermined || status == .provisional
     }
 
     /// Asked after a value moment (a second successful save or the Settings row), never at launch.
     func requestPermission(source: String) async {
         await refreshAuthorization()
-        guard authorization == .notDetermined else { return }
+        guard Self.canAskForFullAuthorization(authorization) else { return }
         let granted = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
         AppTelemetry.log(.pushPermission, ["granted": granted ? "1" : "0", "source": source])
         await refreshAuthorization()
@@ -33,7 +48,7 @@ import UserNotifications
 
     /// Topics let a campaign reach everyone, only free users (offers) or only Pro users (new scenes), per language.
     func syncTopics(isPro: Bool) {
-        guard Messaging.messaging().fcmToken != nil, subscribedPro != isPro else { return }
+        guard Self.allowsRemoteRegistration(authorization), Messaging.messaging().fcmToken != nil, subscribedPro != isPro else { return }
         subscribedPro = isPro
         let messaging = Messaging.messaging()
         messaging.subscribe(toTopic: "all")
@@ -54,6 +69,16 @@ final class PushAppDelegate: NSObject, UIApplicationDelegate, UNUserNotification
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         UNUserNotificationCenter.current().delegate = self
         Messaging.messaging().delegate = self
+#if DEBUG
+        // Simulator check: start from the quiet authorization a trial purchase grants, without buying.
+        if UserDefaults.standard.bool(forKey: "debug-provisional-notifications") {
+            Task {
+                _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge, .provisional])
+                await PushService.shared.refreshAuthorization()
+            }
+            return true
+        }
+#endif
         Task { await PushService.shared.refreshAuthorization() }
         return true
     }

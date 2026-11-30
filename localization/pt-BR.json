@@ -281,5 +281,12 @@
   "setup.step.2": "Toque em Compartilhar e depois em Usar como Imagem de Fundo.",
   "setup.step.3": "Toque em Adicionar. Ela se move quando você desperta o iPhone.",
   "setup.openPhotos": "Abrir Fotos",
-  "setup.fullGuide": "Ver o guia completo"
+  "setup.fullGuide": "Ver o guia completo",
+  "pro.price.lifetimeNote": "%@ uma única vez. Sem assinatura.",
+  "pro.timeline.reminder": "Um dia antes de terminar",
+  "pro.timeline.reminderDetail": "Você recebe uma notificação de que o teste termina amanhã.",
+  "trial.reminder.title": "Seu teste do ScreenMotion termina amanhã",
+  "trial.reminder.body": "Para gerenciar, abra Ajustes, toque no seu nome e depois em Assinaturas.",
+  "pro.bestValue": "Melhor custo-benefício",
+  "pro.trial.switch": "Prefere testar antes? %d dias grátis com o Anual"
 }
