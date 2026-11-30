@@ -37,6 +37,10 @@ struct WallpaperDetailView: View {
                 .padding(.top, 70)
                 .allowsHitTesting(false)
             if showChrome {
+                // A full-height scrim keeps the controls legible on light wallpapers without a visible edge.
+                LinearGradient(stops: [.init(color: .clear, location: 0.6), .init(color: .black.opacity(0.65), location: 1)],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea().allowsHitTesting(false).transition(.opacity)
                 chrome.transition(.opacity)
             }
         }
@@ -95,10 +99,6 @@ struct WallpaperDetailView: View {
                 primaryAction
             }
             .padding(.horizontal, Design.padding).padding(.bottom, 14)
-            .background(alignment: .bottom) {
-                LinearGradient(colors: [.clear, .black.opacity(0.7)], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 260).ignoresSafeArea().allowsHitTesting(false)
-            }
         }
     }
 
