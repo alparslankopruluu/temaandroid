@@ -24,7 +24,7 @@ setup and RevenueCat service credentials remain release gates.
 
 ## iOS 1.0.5 (M7, release candidate)
 
-- 4K wallpaper library: a new wallpaper every day (free for everyone on its day), categories, colour filter, a Depth collection, favourites, one-tap Save to Photos. Images are 1789×3876 HEIC (9:19.5) with 540×1170 JPEG thumbnails, served by a Cloudflare Workers static-assets site (`content-worker/`, built by `scripts/wallpapers/`, QA in `docs/qa/wallpaper-content-pipeline.md`).
+- 4K wallpaper library: a new wallpaper every day (free for everyone on its day), categories, colour filter, a Depth collection, favourites, one-tap Save to Photos. Images are 1788×3876 HEIC (9:19.5) with 540×1170 JPEG thumbnails, served by a Cloudflare Workers static-assets site (`content-worker/`, built by `scripts/wallpapers/`, QA in `docs/qa/wallpaper-content-pipeline.md`).
 - AI Studio (Pro, 20 wallpapers a month): subject, style and mood picks only, no free text; the Worker lives in `ai-worker/`.
 - Dynamic Island art: accessories drawn around the island at this iPhone's exact pixel size, from Discover, a library wallpaper or an AI result.
 - Live Photos use a new camera-style format; after a save the app asks "Did your wallpaper move?" and re-saves a compatibility version if not. The manifest's `livePhotoRecipe` sets the default recipe remotely.

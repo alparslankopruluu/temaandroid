@@ -55,7 +55,7 @@ Relative paths resolve against the manifest URL.
 }
 ```
 
-- `thumb` is a 540×1170 JPEG, `full` a 1789×3876 HEIC (9:19.5). Screens assume no fixed pixel size: the
+- `thumb` is a 540×1170 JPEG, `full` a 1788×3876 HEIC (9:19.5). Screens assume no fixed pixel size: the
   grid and detail fill a 9:19.5 frame and decode to the size on screen, Island Art scales any base image
   to the device's own pixel size. `color` is the dominant colour (placeholder and
   colour filter). `collections` is optional; the only known value is `depth` (subject composed so the Lock
