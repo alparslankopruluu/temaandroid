@@ -1,0 +1,303 @@
+import XCTest
+@testable import ScreenMotion
+
+/// Serves fixed bytes per URL; anything else fails like a network error.
+final class FixtureWallpaperLoader: WallpaperDataLoading, @unchecked Sendable {
+    // Invariant: `responses` is written only before the loader is handed to an actor, then only read.
+    var responses: [URL: (Data, String?)] = [:]
+    private let lock = NSLock()
+    private var _requests: [URL] = []
+    var requests: [URL] { lock.withLock { _requests } }
+
+    func data(from url: URL) async throws -> (Data, String?) {
+        lock.withLock { _requests.append(url) }
+        guard let response = responses[url] else { throw URLError(.notConnectedToInternet) }
+        return response
+    }
+}
+
+struct RecordingPhotoSaver: WallpaperPhotoSaving {
+    func saveStill(at file: URL) async throws {}
+}
+
+enum WallpaperFixtures {
+    static let manifestURL = URL(string: "https://screenmotion-dev.web.app/wallpapers/v1/manifest.json")!
+
+    static func item(_ id: String, category: String = "space", date: String = "2026-11-20", pro: Bool = false,
+                     color: String = "#101828", collections: [String] = []) -> [String: Any] {
+        ["id": id, "category": category, "tags": ["dark"], "collections": collections, "color": color,
+         "thumb": "t/\(id).jpg", "full": "f/\(id).jpg", "pro": pro, "date": date]
+    }
+
+    static func data(items: [Any], extra: [String: Any] = [:]) -> Data {
+        var root: [String: Any] = [
+            "version": 1, "generatedAt": "2026-12-01T00:00:00Z",
+            "features": ["aiStudio": true, "island": false],
+            "livePhotoRecipe": "compat-a",
+            "categories": WallpaperCategory.knownIDs.map { ["id": $0, "titleKey": "wall.category.\($0)"] },
+            "items": items,
+        ]
+        root.merge(extra) { $1 }
+        return (try? JSONSerialization.data(withJSONObject: root)) ?? Data()
+    }
+
+    static func parse(_ items: [Any], extra: [String: Any] = [:]) throws -> WallpaperManifest {
+        try WallpaperManifestParser.parse(data(items: items, extra: extra), manifestURL: manifestURL)
+    }
+}
+
+final class WallpapersTests: XCTestCase {
+    private let today = WallpaperDay("2026-12-01")!
+
+    // MARK: Parsing
+
+    func testParsesManifestAndResolvesRelativePathsAgainstManifestFolder() throws {
+        let manifest = try WallpaperFixtures.parse([WallpaperFixtures.item("w0001", pro: true, collections: ["depth"])])
+        XCTAssertEqual(manifest.items.count, 1)
+        let item = try XCTUnwrap(manifest.items.first)
+        XCTAssertEqual(item.thumb.absoluteString, "https://screenmotion-dev.web.app/wallpapers/v1/t/w0001.jpg")
+        XCTAssertEqual(item.full.absoluteString, "https://screenmotion-dev.web.app/wallpapers/v1/f/w0001.jpg")
+        XCTAssertTrue(item.isPro)
+        XCTAssertTrue(item.isDepth)
+        XCTAssertEqual(item.color, "#101828")
+        XCTAssertEqual(manifest.livePhotoRecipe, "compat-a")
+        XCTAssertTrue(manifest.features.aiStudio)
+        XCTAssertFalse(manifest.features.island)
+        XCTAssertTrue(manifest.features.iconThemes, "A missing feature key means on")
+        XCTAssertEqual(manifest.categories.count, 10)
+    }
+
+    func testMalformedItemsAreSkippedNotTheManifest() throws {
+        var badDate = WallpaperFixtures.item("bad1"); badDate["date"] = "2026-13-01"
+        var noThumb = WallpaperFixtures.item("bad2"); noThumb.removeValue(forKey: "thumb")
+        var climbing = WallpaperFixtures.item("bad3"); climbing["full"] = "../../secret.jpg"
+        var absolute = WallpaperFixtures.item("bad4"); absolute["thumb"] = "/t/x.jpg"
+        var badID = WallpaperFixtures.item("bad5"); badID["id"] = "../x"
+        var stringPro = WallpaperFixtures.item("bad6"); stringPro["pro"] = "yes"
+        let duplicate = WallpaperFixtures.item("ok1")
+        var unknownKeys = WallpaperFixtures.item("ok2"); unknownKeys["sparkle"] = ["x": 1]
+        var badColor = WallpaperFixtures.item("ok3"); badColor["color"] = "teal"
+        let manifest = try WallpaperFixtures.parse([
+            WallpaperFixtures.item("ok1"), badDate, noThumb, climbing, absolute, badID, stringPro, duplicate,
+            unknownKeys, badColor, "not an object",
+        ], extra: ["unknownTopLevel": true])
+        XCTAssertEqual(manifest.items.map(\.id), ["ok1", "ok2", "ok3"])
+        XCTAssertEqual(manifest.skippedItemCount, 8) // six malformed, one duplicate, one non-object
+        XCTAssertNil(manifest.items.last?.color, "An invalid colour drops the colour, not the item")
+    }
+
+    func testMissingProFlagStaysLocked() throws {
+        var item = WallpaperFixtures.item("w1"); item.removeValue(forKey: "pro")
+        XCTAssertEqual(try WallpaperFixtures.parse([item]).items.first?.isPro, true)
+    }
+
+    func testEnvelopeErrorsRejectTheDocument() {
+        let url = WallpaperFixtures.manifestURL
+        XCTAssertThrowsError(try WallpaperManifestParser.parse(Data("[]".utf8), manifestURL: url)) {
+            XCTAssertEqual($0 as? WallpaperManifestError, .notJSON)
+        }
+        XCTAssertThrowsError(try WallpaperManifestParser.parse(Data("{\"version\":2}".utf8), manifestURL: url)) {
+            XCTAssertEqual($0 as? WallpaperManifestError, .unsupportedVersion(2))
+        }
+        XCTAssertThrowsError(try WallpaperManifestParser.parse(Data("{\"version\":true}".utf8), manifestURL: url))
+        XCTAssertThrowsError(try WallpaperManifestParser.parse(Data("not json".utf8), manifestURL: url))
+        XCTAssertThrowsError(try WallpaperManifestParser.parse(WallpaperFixtures.data(items: []),
+                                                               manifestURL: URL(string: "http://example.com/m.json")!))
+    }
+
+    func testMissingOptionalsFallBackToDefaults() throws {
+        let data = Data("{\"version\":1,\"items\":[]}".utf8)
+        let manifest = try WallpaperManifestParser.parse(data, manifestURL: WallpaperFixtures.manifestURL)
+        XCTAssertEqual(manifest.livePhotoRecipe, WallpaperManifest.defaultRecipe)
+        XCTAssertTrue(manifest.features.aiStudio && manifest.features.iconThemes && manifest.features.island)
+        XCTAssertTrue(manifest.categories.isEmpty)
+        let blankRecipe = try WallpaperFixtures.parse([], extra: ["livePhotoRecipe": "  "])
+        XCTAssertEqual(blankRecipe.livePhotoRecipe, WallpaperManifest.defaultRecipe)
+    }
+
+    func testManifestURLKeepsHostAndReplacesPath() {
+        let content = URL(string: "https://screenmotion-prod.web.app/v2/manifest.json")!
+        XCTAssertEqual(WallpaperManifestParser.manifestURL(fromContentManifest: content)?.absoluteString,
+                       "https://screenmotion-prod.web.app/wallpapers/v1/manifest.json")
+        XCTAssertNil(WallpaperManifestParser.manifestURL(fromContentManifest: URL(string: "http://x.com/a.json")!))
+    }
+
+    func testDayParsingAndOrdering() {
+        XCTAssertNil(WallpaperDay("2026-02-30"))
+        XCTAssertNil(WallpaperDay("2026-1-01"))
+        XCTAssertNil(WallpaperDay("tomorrow"))
+        XCTAssertLessThan(WallpaperDay("2026-11-30")!, WallpaperDay("2026-12-01")!)
+        XCTAssertEqual(WallpaperDay("2026-12-01")?.text, "2026-12-01")
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Pacific/Auckland")!
+        let instant = Date(timeIntervalSince1970: 1_796_083_200) // 2026-12-01 00:00 UTC
+        XCTAssertEqual(WallpaperDay(date: instant, calendar: calendar).text, "2026-12-01")
+        calendar.timeZone = TimeZone(identifier: "America/Los_Angeles")!
+        XCTAssertEqual(WallpaperDay(date: instant, calendar: calendar).text, "2026-11-30")
+    }
+
+    // MARK: Scheduling, Today, gating
+
+    func testFutureItemsAreHiddenAndNewestComeFirst() throws {
+        let manifest = try WallpaperFixtures.parse([
+            WallpaperFixtures.item("old", date: "2026-11-01"),
+            WallpaperFixtures.item("today", date: "2026-12-01"),
+            WallpaperFixtures.item("tomorrow", date: "2026-12-02"),
+            WallpaperFixtures.item("mid", date: "2026-11-15"),
+        ])
+        XCTAssertEqual(WallpaperRules.visible(manifest.items, on: today).map(\.id), ["today", "mid", "old"])
+        XCTAssertEqual(WallpaperRules.visible(manifest.items, on: WallpaperDay("2026-12-02")!).first?.id, "tomorrow")
+    }
+
+    func testTodaysWallpaperIsTheFirstDatedTodayAndFreeOnlyOnItsDay() throws {
+        let manifest = try WallpaperFixtures.parse([
+            WallpaperFixtures.item("a", date: "2026-11-30", pro: true),
+            WallpaperFixtures.item("b", date: "2026-12-01", pro: true),
+            WallpaperFixtures.item("c", date: "2026-12-01", pro: true),
+        ])
+        let todays = try XCTUnwrap(WallpaperRules.todays(manifest.items, on: today))
+        XCTAssertEqual(todays.id, "b")
+        XCTAssertFalse(WallpaperRules.isLocked(todays, isPro: false, on: today))
+        XCTAssertTrue(WallpaperRules.isLocked(todays, isPro: false, on: WallpaperDay("2026-12-02")!))
+        XCTAssertNil(WallpaperRules.todays(manifest.items, on: WallpaperDay("2026-12-05")!))
+    }
+
+    func testProGating() throws {
+        let manifest = try WallpaperFixtures.parse([
+            WallpaperFixtures.item("free", pro: false), WallpaperFixtures.item("pro", pro: true),
+        ])
+        let free = manifest.items[0], pro = manifest.items[1]
+        XCTAssertFalse(WallpaperRules.isLocked(free, isPro: false, on: today))
+        XCTAssertTrue(WallpaperRules.isLocked(pro, isPro: false, on: today))
+        XCTAssertFalse(WallpaperRules.isLocked(pro, isPro: true, on: today))
+    }
+
+    // MARK: Filtering
+
+    func testCategoryChipsShowOnlyKnownCategoriesWithItems() throws {
+        let manifest = try WallpaperFixtures.parse([
+            WallpaperFixtures.item("a", category: "ocean"), WallpaperFixtures.item("b", category: "space"),
+            WallpaperFixtures.item("c", category: "dinosaurs"),
+        ], extra: ["categories": [["id": "space"], ["id": "ocean"], ["id": "dinosaurs"], ["id": "neon"]]])
+        let visible = WallpaperRules.visible(manifest.items, on: today)
+        XCTAssertEqual(WallpaperRules.filters(categories: manifest.categories, visible: visible, favorites: []),
+                       [.all, .category("space"), .category("ocean")])
+        XCTAssertEqual(WallpaperRules.filters(categories: manifest.categories, visible: visible, favorites: ["a"]).prefix(2),
+                       [.all, .favorites])
+        XCTAssertEqual(WallpaperRules.apply(.all, color: nil, to: visible, favorites: []).count, 3,
+                       "Unknown categories still appear under All")
+        XCTAssertEqual(WallpaperRules.apply(.category("ocean"), color: nil, to: visible, favorites: []).map(\.id), ["a"])
+        XCTAssertEqual(WallpaperRules.apply(.favorites, color: nil, to: visible, favorites: ["c"]).map(\.id), ["c"])
+    }
+
+    func testColourBucketsAndFilter() throws {
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#101828"), .dark)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#F4F4F0"), .light)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#777777"), .dark)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#E53935"), .red)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#FB8C00"), .orange)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#FDD835"), .yellow)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#43A047"), .green)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#00ACC1"), .teal)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#1E88E5"), .blue)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#8E24AA"), .purple)
+        XCTAssertEqual(WallpaperColor.bucket(forHex: "#EC407A"), .pink)
+        XCTAssertNil(WallpaperColor.bucket(forHex: nil))
+        XCTAssertNil(WallpaperColor.bucket(forHex: "#12345"))
+        let manifest = try WallpaperFixtures.parse([
+            WallpaperFixtures.item("blue", color: "#1E88E5"), WallpaperFixtures.item("red", category: "cars", color: "#E53935"),
+            WallpaperFixtures.item("blue2", category: "cars", color: "#1565C0"),
+        ])
+        XCTAssertEqual(WallpaperRules.colors(in: manifest.items), [.red, .blue])
+        XCTAssertEqual(WallpaperRules.apply(.category("cars"), color: .blue, to: manifest.items, favorites: []).map(\.id), ["blue2"])
+    }
+
+    // MARK: Cache eviction
+
+    func testEvictionRemovesLeastRecentlyUsedUntilUnderCap() {
+        let base = Date(timeIntervalSince1970: 0)
+        let files = [
+            CachedFileInfo(name: "a", bytes: 40, lastAccess: base.addingTimeInterval(3)),
+            CachedFileInfo(name: "b", bytes: 40, lastAccess: base.addingTimeInterval(1)),
+            CachedFileInfo(name: "c", bytes: 40, lastAccess: base.addingTimeInterval(2)),
+            CachedFileInfo(name: "new", bytes: 40, lastAccess: base),
+        ]
+        XCTAssertEqual(WallpaperCacheRules.evictions(files, capacity: 200), [])
+        XCTAssertEqual(WallpaperCacheRules.evictions(files, capacity: 80, protected: ["new"]), ["b", "c"])
+        XCTAssertEqual(WallpaperCacheRules.evictions(files, capacity: 0, protected: ["new"]), ["b", "c", "a"])
+    }
+
+    func testImageCacheStoresOnceAndEvictsOverCap() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "wl-cache-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let loader = FixtureWallpaperLoader()
+        let urls = (0..<3).map { URL(string: "https://screenmotion-dev.web.app/wallpapers/v1/t/\($0).png")! }
+        let png = try XCTUnwrap(UIGraphicsImageRenderer(size: CGSize(width: 40, height: 80)).image { context in
+            UIColor.systemTeal.setFill(); context.fill(CGRect(x: 0, y: 0, width: 40, height: 80))
+        }.pngData())
+        for url in urls { loader.responses[url] = (png, "image/png") }
+        loader.responses[URL(string: "https://screenmotion-dev.web.app/wallpapers/v1/t/bad.png")!] = (Data("nope".utf8), "image/png")
+        let cache = WallpaperImageCache(directory: folder, loader: loader, capacities: [.thumbnail: png.count * 2])
+        let first = await cache.file(for: urls[0], kind: .thumbnail)
+        XCTAssertNotNil(first)
+        _ = await cache.file(for: urls[0], kind: .thumbnail)
+        XCTAssertEqual(loader.requests.count, 1, "A cached file is not downloaded again")
+        _ = await cache.file(for: urls[1], kind: .thumbnail)
+        try await Task.sleep(for: .milliseconds(1100)) // modification dates have one-second resolution on some volumes
+        _ = await cache.file(for: urls[1], kind: .thumbnail)
+        _ = await cache.file(for: urls[2], kind: .thumbnail)
+        let remaining = try FileManager.default.contentsOfDirectory(atPath: folder.appending(path: "thumbnail").path)
+        XCTAssertEqual(remaining.count, 2)
+        XCTAssertFalse(remaining.contains(WallpaperImageCache.fileName(for: urls[0])), "The least recently used file goes")
+        let bad = await cache.file(for: URL(string: "https://screenmotion-dev.web.app/wallpapers/v1/t/bad.png")!, kind: .thumbnail)
+        XCTAssertNil(bad, "Bytes that are not an image are never cached")
+        let image = await cache.image(for: urls[2], kind: .thumbnail, maxPixel: 20)
+        XCTAssertEqual(image.map { max($0.size.width, $0.size.height) }, 20)
+    }
+
+    // MARK: Store: offline, empty, favourites
+
+    @MainActor func testStoreFallsBackToLastGoodCopyOffline() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "wl-manifest-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let loader = FixtureWallpaperLoader()
+        loader.responses[WallpaperFixtures.manifestURL] = (WallpaperFixtures.data(items: [WallpaperFixtures.item("w1")]), "application/json")
+        let cacheURL = folder.appending(path: "manifest.json")
+        let online = WallpaperManifestClient(manifestURL: WallpaperFixtures.manifestURL, loader: loader, cacheURL: cacheURL)
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "wl-\(UUID().uuidString)"))
+        let clock = { Date(timeIntervalSince1970: 1_796_100_000) }
+        let first = WallpaperStore(provider: online, saver: RecordingPhotoSaver(), defaults: defaults, now: clock)
+        await first.refresh()
+        XCTAssertEqual(first.phase, .loaded)
+        XCTAssertFalse(first.isOffline)
+
+        let offline = WallpaperManifestClient(manifestURL: WallpaperFixtures.manifestURL, loader: FixtureWallpaperLoader(), cacheURL: cacheURL)
+        let second = WallpaperStore(provider: offline, saver: RecordingPhotoSaver(), defaults: defaults, now: clock)
+        await second.refresh()
+        XCTAssertEqual(second.phase, .loaded)
+        XCTAssertTrue(second.isOffline)
+        XCTAssertEqual(second.visibleItems.map(\.id), ["w1"])
+        XCTAssertEqual(second.livePhotoRecipe, "compat-a")
+        XCTAssertFalse(second.features.island)
+
+        let empty = WallpaperManifestClient(manifestURL: WallpaperFixtures.manifestURL, loader: FixtureWallpaperLoader(),
+                                            cacheURL: folder.appending(path: "none.json"))
+        let third = WallpaperStore(provider: empty, saver: RecordingPhotoSaver(), defaults: defaults, now: clock)
+        await third.refresh()
+        XCTAssertEqual(third.phase, .failed)
+        XCTAssertTrue(third.features.aiStudio, "With no manifest every feature stays on")
+        XCTAssertEqual(third.livePhotoRecipe, WallpaperManifest.defaultRecipe)
+    }
+
+    @MainActor func testManifestWithNothingVisibleIsEmptyAndFavouritesPersist() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "wl-\(UUID().uuidString)"))
+        let store = WallpaperStore(provider: nil, saver: RecordingPhotoSaver(), defaults: defaults,
+                                   now: { Date(timeIntervalSince1970: 1_796_100_000) })
+        store.install(try WallpaperFixtures.parse([WallpaperFixtures.item("later", date: "2027-01-01")]))
+        XCTAssertEqual(store.phase, .empty)
+        store.toggleFavorite("later")
+        XCTAssertEqual(WallpaperStore(provider: nil, defaults: defaults).favorites, ["later"])
+        store.toggleFavorite("later")
+        XCTAssertTrue(WallpaperStore(provider: nil, defaults: defaults).favorites.isEmpty)
+    }
+}
