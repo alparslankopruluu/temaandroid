@@ -1,0 +1,33 @@
+# Free items for 1.0.5 (overrides the pro flags in prompts.json: listed = free, every other id = Pro).
+# Exactly 3 per category, all in the back catalogue, good but not each category's strongest, with a
+# Depth or AMOLED item where the category has one. Daily drops stay Pro (free for all on their own day).
+w0006 space depth
+w0010 space
+w0014 space
+w0054 nature depth
+w0058 nature
+w0062 nature
+w0098 ocean depth
+w0106 ocean
+w0122 ocean
+w0150 city depth
+w0154 city
+w0162 city
+w0198 cars depth
+w0196 cars
+w0206 cars
+w0246 animals depth
+w0250 animals
+w0266 animals
+w0294 abstract depth
+w0298 abstract
+w0306 abstract
+w0338 minimal depth
+w0346 minimal
+w0350 minimal
+w0390 neon depth
+w0394 neon
+w0402 neon
+w0438 anime depth
+w0446 anime
+w0434 anime

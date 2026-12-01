@@ -15,6 +15,7 @@ USD 25 cap. Nothing in `scripts/wallpapers/` uploads or deploys.
 | `scripts/wallpapers/selected-1.0.5.txt` | the 150 ids generated for 1.0.5 |
 | `scripts/wallpapers/excluded-1.0.5.tsv` | ids rejected by human review, with the reason |
 | `scripts/wallpapers/daily-1.0.5.txt` | the one-a-day release order from 2026-12-01 |
+| `scripts/wallpapers/free-1.0.5.txt` | the free ids (3 per category, back catalogue); all others Pro |
 
 Tools: Python 3 standard library, `ffmpeg`/`ffprobe` (Homebrew), `sips` (macOS), Pillow (only for
 the labels on contact sheets), `wrangler` (already installed) for the deploy.
@@ -46,6 +47,7 @@ Pick a work folder outside the repo, e.g. `WC=~/wallpaper-work`. `OUT` below is
    python3 scripts/wallpapers/pipeline.py --src $WC/real --work $WC/run \
        --out content-worker/public/wallpapers/v1 --ids scripts/wallpapers/selected-1.0.5.txt \
        --exclude scripts/wallpapers/excluded-1.0.5.tsv --daily-order scripts/wallpapers/daily-1.0.5.txt \
+       --free scripts/wallpapers/free-1.0.5.txt \
        --daily-from 2026-12-01 --visible 100
    ```
    Unchanged ids are skipped on re-runs; dates already in the manifest are kept (pass
@@ -159,10 +161,11 @@ ids mostly black, plus four planted faults). Output went to a scratch folder, ne
 
 150 real sources -> **142 items** (8 excluded by review: 5 cars with emblems or a real model's
 design, a cafe with menu lettering and a person, two split frames). 100 dated 2026-08-23..11-30
-(visible on release), 42 daily drops 2026-12-01..2027-01-11. Free 50/142 (35%, above the 20-32%
-target; flags come from `prompts.json`). 44 Depth, 10 AMOLED after QA. Publish folder 67.2 MB
+(visible on release), 42 daily drops 2026-12-01..2027-01-11. Free 30/142 (21%): exactly 3 per
+category, all in the back catalogue (`free-1.0.5.txt` overrides the `prompts.json` flags); every
+daily drop is Pro and free for everyone on its own day. 44 Depth, 10 AMOLED after QA. Publish folder 67.2 MB
 (HEIC 60.4 MB, 0.43 MB average, largest 1.07 MB; thumbnails 6.9 MB). `validate.py`: 0 errors,
-1 warning (free share). `wrangler dev` (compatibility date 2026-09-20 works as is): manifest 200
+0 warnings. `wrangler dev` (compatibility date 2026-09-20 works as is): manifest 200
 `no-store` + CORS, `f/*.heic` 200 `image/heic` immutable, `t/*.jpg` 200 `image/jpeg` immutable,
 `_headers` 404. Evidence (sheets, `qa.csv`, `report.md`) stays in the lead's scratch folder.
 

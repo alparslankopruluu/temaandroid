@@ -507,6 +507,8 @@ def main() -> int:
     parser.add_argument("--ids", type=Path, help="only these ids (one per line); default every id with a source")
     parser.add_argument("--exclude", type=Path, help="TSV id<TAB>reason of images rejected by human review")
     parser.add_argument("--daily-order", type=Path, help="ids for the one-a-day tail, in release order")
+    parser.add_argument("--free", type=Path, help="ids that are free (one per line); every other id becomes Pro, "
+                        "overriding the pro flags in prompts.json")
     parser.add_argument("--daily-from", type=dt.date.fromisoformat, required=True,
                         help="first day of the one-a-day tail; the back catalogue is dated before it")
     parser.add_argument("--visible", type=int, default=100, help="back-catalogue size, visible before --daily-from")
@@ -530,6 +532,13 @@ def main() -> int:
     if wanted:
         prompts = [p for p in prompts if p["id"] in wanted]
     exclusions = read_exclusions(args.exclude)
+    if args.free:
+        free = set(read_list(args.free))
+        unknown_free = free - {p["id"] for p in prompts}
+        if unknown_free:
+            print(f"--free lists ids that are not selected: {sorted(unknown_free)}", file=sys.stderr)
+            return 2
+        prompts = [{**p, "pro": p["id"] not in free} for p in prompts]
     features = json.loads(args.features)
     args.work.mkdir(parents=True, exist_ok=True)
     for sub in ("f", "t"):

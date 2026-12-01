@@ -35,3 +35,5 @@ ai-worker/.wrangler/
 content-worker/public/wallpapers/v1/f/
 content-worker/public/wallpapers/v1/t/
 content-worker/.wrangler/
+# wrangler dev cache when run from the repository root
+.wrangler/
