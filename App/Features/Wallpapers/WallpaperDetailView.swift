@@ -18,6 +18,7 @@ struct WallpaperDetailView: View {
     @State private var islandBase: IslandBaseImage?
     @State private var preparingIsland = false
     @State private var islandFailed = false
+    @Environment(\.displayScale) private var displayScale
 
     enum SaveState: Equatable {
         case idle, saving, saved, failed
@@ -63,7 +64,7 @@ struct WallpaperDetailView: View {
             ZStack {
                 WallpaperImageView(item: item, kind: .thumbnail, maxPixel: 1200, store: store)
                 WallpaperImageView(item: item, kind: .full,
-                                   maxPixel: max(proxy.size.width, proxy.size.height) * UIScreen.main.scale, store: store)
+                                   maxPixel: max(proxy.size.width, proxy.size.height) * displayScale, store: store)
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
         }
@@ -77,38 +78,40 @@ struct WallpaperDetailView: View {
                 if !isLocked, let shareURL {
                     ShareLink(item: shareURL) {
                         Image(systemName: "square.and.arrow.up").font(.headline).foregroundStyle(.white)
-                            .frame(width: 44, height: 44).background(.black.opacity(0.45), in: Circle())
+                            .frame(width: 44, height: 44).background(Design.scrim, in: Circle())
                     }
                     .simultaneousGesture(TapGesture().onEnded { AppTelemetry.log(WallpaperEvent.shared, ["wallpaper": item.id]) })
                     .accessibilityLabel(Text("wall.share"))
                 }
                 circleButton(symbol: isFavorite ? "heart.fill" : "heart",
                              label: isFavorite ? "wall.unfavorite" : "wall.favorite") { store.toggleFavorite(item.id) }
-                    .foregroundStyle(isFavorite ? Color.pink : .white)
+                    .foregroundStyle(isFavorite ? Design.favorite : .white)
             }
-            .padding(.horizontal, 18).padding(.top, 8)
+            .padding(.horizontal, Design.gap).padding(.top, Design.gapTight)
             Spacer()
-            VStack(spacing: 12) {
+            VStack(spacing: Design.gapSmall) {
                 if saveState == .saved { WallpaperSetupSteps(variant: .still, confirmation: "wall.saved.title") }
                 if saveState == .failed {
-                    Text("wall.saveFailed").font(.footnote.weight(.medium)).foregroundStyle(.white)
-                        .padding(12).frame(maxWidth: .infinity)
-                        .background(.red.opacity(0.55), in: RoundedRectangle(cornerRadius: 14))
+                    notice("wall.saveFailed")
                 }
-                if item.isPro, !purchases.isPro, item.day == store.today {
+                if item.isPro, !purchases.isPro, item.id == store.todaysItem?.id {
                     Label("wall.today.free", systemImage: "gift").font(.caption.bold()).foregroundStyle(.black)
-                        .padding(.horizontal, 12).padding(.vertical, 6).background(Design.accent, in: Capsule())
+                        .padding(.horizontal, Design.gapSmall).padding(.vertical, Design.gapTight).background(Design.accent, in: Capsule())
                 }
                 if islandFailed {
-                    Text("wall.empty.detail").font(.footnote.weight(.medium)).foregroundStyle(.white)
-                        .padding(12).frame(maxWidth: .infinity)
-                        .background(.red.opacity(0.55), in: RoundedRectangle(cornerRadius: 14))
+                    notice("wall.empty.detail")
                 }
                 if !isLocked, IslandBaseImage.isOffered { islandAction }
                 primaryAction
             }
-            .padding(.horizontal, Design.padding).padding(.bottom, 14)
+            .padding(.horizontal, Design.padding).padding(.bottom, Design.gapSmall)
         }
+    }
+
+    private func notice(_ key: String) -> some View {
+        Text(LocalizedStringKey(key)).font(.footnote.weight(.medium)).foregroundStyle(.white)
+            .padding(Design.gapSmall).frame(maxWidth: .infinity)
+            .background(Design.danger.opacity(0.85), in: RoundedRectangle(cornerRadius: Design.radiusSmall))
     }
 
     @ViewBuilder private var primaryAction: some View {
@@ -153,7 +156,7 @@ struct WallpaperDetailView: View {
     private func circleButton(symbol: String, label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: symbol).font(.headline)
-                .frame(width: 44, height: 44).background(.black.opacity(0.45), in: Circle())
+                .frame(width: 44, height: 44).background(Design.scrim, in: Circle())
         }
         .buttonStyle(.plain).foregroundStyle(.white)
         .accessibilityLabel(Text(LocalizedStringKey(label)))
@@ -172,7 +175,7 @@ struct WallpaperDetailView: View {
             saveState = .saved
             WallpaperMotionStore.shared.noteStillSaved()
             AppTelemetry.log(WallpaperEvent.saved, ["wallpaper": item.id, "pro": item.isPro ? "1" : "0",
-                                      "today": item.day == store.today ? "1" : "0"])
+                                      "today": item.id == store.todaysItem?.id ? "1" : "0"])
         } catch {
             saveState = .failed
             AppTelemetry.log(WallpaperEvent.saveFailed, ["wallpaper": item.id, "reason": ExportFailure.reason(error)])

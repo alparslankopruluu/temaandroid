@@ -1,4 +1,3 @@
-import Photos
 import SwiftUI
 import UIKit
 
@@ -80,15 +79,11 @@ protocol IslandPhotoSaving: Sendable {
     func save(_ image: CGImage) async throws
 }
 
-/// `ExportService` only writes theme frames and Live Photos, so stills from this module go through this small saver.
+/// Encodes the still losslessly and saves it through the shared add-only writer.
 struct IslandPhotoLibrarySaver: IslandPhotoSaving {
     func save(_ image: CGImage) async throws {
-        let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
-        guard status == .authorized || status == .limited else { throw ExportFailure.permission }
         guard let data = UIImage(cgImage: image).pngData() else { throw ExportFailure.encoding }
-        try await PHPhotoLibrary.shared().performChanges {
-            PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)
-        }
+        try await StillPhotoLibrary.save(.data(data))
     }
 }
 

@@ -10,9 +10,19 @@ enum Design {
     static let veilSelected = Color.white.opacity(0.13)
     /// Secondary text over the paywall sky, brighter than `muted`.
     static let softText = Color.white.opacity(0.85)
+    /// Errors and failed saves, on dark surfaces and over wallpapers.
+    static let danger = Color(red: 0.86, green: 0.22, blue: 0.24)
+    /// Recoverable problems (a retry or a setting fixes them).
+    static let warning = Color(red: 1, green: 0.66, blue: 0.3)
+    static let favorite = Color(red: 0.95, green: 0.42, blue: 0.70)
+    /// Round controls and badges over photos.
+    static let scrim = Color.black.opacity(0.45)
     static let radius: CGFloat = 26
+    static let radiusSmall: CGFloat = 14
     static let padding: CGFloat = 22
     static let gap: CGFloat = 16
+    static let gapSmall: CGFloat = 12
+    static let gapTight: CGFloat = 8
     static func tint(_ collection: ThemeCollection) -> Color {
         switch collection { case .vehicles: Color(red: 1, green: 0.66, blue: 0.39); case .ocean: .cyan; case .cosmos: .purple; case .nature: accent }
     }

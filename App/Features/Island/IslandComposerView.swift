@@ -77,8 +77,9 @@ struct IslandComposerScreen: View {
                 section("island.background") { bases }
                 fitRow
                 saveArea
-                // Once saved, the same steps sit under the save button with the Open Photos handoff.
-                if model.state != .saved { howTo }
+                // The steps stay visible; Open Photos joins them once the still is saved.
+                WallpaperSetupSteps(variant: .island, confirmation: model.state == .saved ? "island.saved" : nil,
+                                    opensPhotos: model.state == .saved)
             }
             .padding(Design.padding)
         }
@@ -191,27 +192,10 @@ struct IslandComposerScreen: View {
             switch model.state {
             case .idle: EmptyView()
             case .saving: ProgressView().frame(maxWidth: .infinity)
-            case .saved: WallpaperSetupSteps(variant: .island, confirmation: "island.saved")
+            case .saved: EmptyView()
             case .failed(let message): Text(message).font(.subheadline).foregroundStyle(.orange)
             }
         }
-    }
-
-    private var howTo: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("island.howto.title").font(.headline)
-            ForEach(1...3, id: \.self) { step in
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text("\(step)").font(.subheadline.weight(.bold)).foregroundStyle(.black)
-                        .frame(width: 24, height: 24).background(Design.accent, in: Circle())
-                        .accessibilityHidden(true)
-                    Text(L("island.howto.\(step)")).font(.subheadline)
-                }
-            }
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Design.surface, in: RoundedRectangle(cornerRadius: 20))
     }
 
     private func load(_ item: PhotosPickerItem?) async {
