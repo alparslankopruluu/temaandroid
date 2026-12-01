@@ -15,6 +15,15 @@ struct IslandDevice: Equatable, Sendable {
     let island: CGRect
     /// True when no public measurement exists yet and the frame is derived from the safe area.
     let estimated: Bool
+    /// Portrait top safe-area inset in points (status bar plus margin).
+    let topSafeArea: CGFloat
+
+    /// Where the Lock Screen puts the date and the clock. Accessories must stay out of it so the time stays readable.
+    /// Estimate: the date line starts just under the status bar, so the area begins `keepOutMargin` below the top
+    /// safe area and runs the full width for 170 pt, which covers the date and the tallest standard clock.
+    var lockScreenKeepOut: CGRect {
+        CGRect(x: 0, y: topSafeArea + IslandGeometry.keepOutMargin, width: pointSize.width, height: 170)
+    }
 
     var pointSize: CGSize { CGSize(width: CGFloat(pixelWidth) / scale, height: CGFloat(pixelHeight) / scale) }
     var pixelSize: CGSize { CGSize(width: pixelWidth, height: pixelHeight) }
@@ -56,18 +65,20 @@ enum IslandGeometry {
     /// thinner bezels (125 x 37 pt, 14 pt from the top). The Air is estimated from its larger 68 pt safe area.
     static let devices: [IslandDevice] = [
         make(models: ["iPhone 14 Pro", "iPhone 15", "iPhone 15 Pro", "iPhone 16"], 1179, 2556,
-             width: 126, height: 37.33, top: 11.33),
+             width: 126, height: 37.33, top: 11.33, safeArea: 59),
         make(models: ["iPhone 14 Pro Max", "iPhone 15 Plus", "iPhone 15 Pro Max", "iPhone 16 Plus"], 1290, 2796,
-             width: 126, height: 37.33, top: 11.33),
+             width: 126, height: 37.33, top: 11.33, safeArea: 59),
         make(models: ["iPhone 16 Pro", "iPhone 17", "iPhone 17 Pro"], 1206, 2622,
-             width: 125, height: 37, top: 14),
+             width: 125, height: 37, top: 14, safeArea: 62),
         make(models: ["iPhone 16 Pro Max", "iPhone 17 Pro Max"], 1320, 2868,
-             width: 125, height: 37, top: 14),
-        make(models: ["iPhone Air"], 1260, 2736, width: 125, height: 37, top: 17, estimated: true),
+             width: 125, height: 37, top: 14, safeArea: 62),
+        make(models: ["iPhone Air"], 1260, 2736, width: 125, height: 37, top: 17, safeArea: 68, estimated: true),
     ]
 
     /// Island phones have a top safe area of 59 pt or more; notch phones 44-50, home-button phones and iPads 20-24.
     static let minimumTopSafeArea: CGFloat = 44
+    /// Gap between the top safe-area inset and the first pixel of the date line. Not published by Apple; see the QA doc.
+    static let keepOutMargin: CGFloat = 8
 
     /// The island class for a screen, or nil when the screen has no Dynamic Island and the feature is hidden.
     /// - Parameters:
@@ -86,11 +97,11 @@ enum IslandGeometry {
     }
 
     private static func make(models: [String], _ pixelWidth: Int, _ pixelHeight: Int, width: CGFloat, height: CGFloat,
-                             top: CGFloat, estimated: Bool = false) -> IslandDevice {
+                             top: CGFloat, safeArea: CGFloat, estimated: Bool = false) -> IslandDevice {
         let scale: CGFloat = 3
         let screenWidth = CGFloat(pixelWidth) / scale
         return IslandDevice(id: "\(pixelWidth)x\(pixelHeight)", models: models, pixelWidth: pixelWidth, pixelHeight: pixelHeight,
                             scale: scale, island: CGRect(x: (screenWidth - width) / 2, y: top, width: width, height: height),
-                            estimated: estimated)
+                            estimated: estimated, topSafeArea: safeArea)
     }
 }

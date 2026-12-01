@@ -25,6 +25,16 @@ and screens this table does not know, such as the iPhone Duo. Xcode 27 lists iPh
 simulators at 1206 × 2622 and 1320 × 2868; they resolve to the 16 Pro rows, but a smaller 18 Pro island
 has been reported and is unverified, so the nudge matters there.
 
+## Lock Screen keep-out
+
+Accessories must not draw where the Lock Screen puts the date and clock (`IslandDevice.lockScreenKeepOut`).
+Apple does not publish that frame. The rule derives it from the top safe-area inset in the screen-size
+sources below (59 pt for 393/430-wide, 62 pt for 402/440-wide, 68 pt for the Air): the status bar fills
+the safe area and the date line starts just below it. So the area runs the full width from the inset plus
+8 pt, for 170 pt, which covers the date and a standard clock. The 8 pt margin is an estimate; check it on
+a phone. `IslandKeepOutTests` renders every accessory in every colour on every screen in the table and
+fails if a pixel inside the area is more than 10 % opaque. Glow tails below that level are allowed.
+
 ## Sources
 
 - Screen points, pixels and safe areas: Use Your Loaf, "iPhone 17 Screen Sizes"

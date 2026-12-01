@@ -230,7 +230,7 @@ struct IslandPreview: View {
                             .offset(x: model.islandFrame.minX, y: model.islandFrame.minY)
                         LockScreenClock(compact: false)
                             .frame(width: size.width)
-                            .offset(y: model.device.island.maxY + 26)
+                            .offset(y: model.device.lockScreenKeepOut.minY)
                     }
                     .frame(width: size.width, height: size.height, alignment: .topLeading)
                     .scaleEffect(scale, anchor: .topLeading)

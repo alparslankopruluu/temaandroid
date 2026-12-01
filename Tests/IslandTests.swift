@@ -87,6 +87,69 @@ final class IslandAccessTests: XCTestCase {
     }
 }
 
+/// No accessory may draw over the Lock Screen date and clock. Blur tails up to 10 % opacity are tolerated.
+@MainActor final class IslandKeepOutTests: XCTestCase {
+    func testKeepOutSitsBelowTheIslandAndStatusBar() {
+        for device in IslandGeometry.devices {
+            let keepOut = device.lockScreenKeepOut
+            XCTAssertGreaterThan(keepOut.minY, device.island.maxY + 10, device.id)
+            XCTAssertEqual(keepOut.minY, device.topSafeArea + IslandGeometry.keepOutMargin)
+            XCTAssertEqual(keepOut.width, device.pointSize.width)
+        }
+    }
+
+    func testNoAccessoryDrawsIntoTheDateAndClock() throws {
+        var failures: [String] = []
+        for device in IslandGeometry.devices {
+            for accessory in IslandAccessory.allCases {
+                for (index, palette) in accessory.palettes.enumerated() {
+                    let alpha = try maximumAlpha(accessory, palette, device)
+                    if alpha.value > 0.1 {
+                        failures.append("\(accessory.rawValue)#\(index) on \(device.id): alpha \(alpha.value) at y \(alpha.y) (keep-out from \(device.lockScreenKeepOut.minY))")
+                    }
+                }
+            }
+        }
+        XCTAssertTrue(failures.isEmpty, failures.prefix(12).joined(separator: "\n"))
+    }
+
+    /// Guards against a check that can never fail: art pushed down into the area must be detected.
+    func testCheckDetectsArtInsideTheArea() throws {
+        let device = IslandGeometry.devices[0]
+        let lowered = device.island.offsetBy(dx: 0, dy: 40)
+        let alpha = try maximumAlpha(.halo, IslandAccessory.halo.palettes[0], device, island: lowered)
+        XCTAssertGreaterThan(alpha.value, 0.5)
+    }
+
+    /// Renders the accessory alone on a transparent canvas at 1x and returns the strongest pixel inside the keep-out area.
+    private func maximumAlpha(_ accessory: IslandAccessory, _ palette: IslandPalette, _ device: IslandDevice,
+                              island: CGRect? = nil) throws -> (value: Double, y: Int) {
+        let size = device.pointSize
+        let frame = island ?? device.island
+        let view = Canvas { context, _ in IslandArt.draw(accessory, palette: palette, island: frame, in: &context) }
+            .frame(width: size.width, height: size.height)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        renderer.isOpaque = false
+        let image = try XCTUnwrap(renderer.cgImage)
+        let width = image.width, height = image.height
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let context = try XCTUnwrap(CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                              space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        let keepOut = device.lockScreenKeepOut
+        var best = (value: 0.0, y: -1)
+        // Bitmap memory is top-down, so row index equals the point y at 1x.
+        for y in Int(keepOut.minY.rounded(.up))..<min(height, Int(keepOut.maxY)) {
+            for x in 0..<width {
+                let value = Double(pixels[(y * width + x) * 4 + 3]) / 255
+                if value > best.value { best = (value, y) }
+            }
+        }
+        return best
+    }
+}
+
 actor FakeIslandSaver: IslandPhotoSaving {
     private(set) var saved: [CGSize] = []
     var failure: Error?
@@ -251,7 +314,7 @@ final class MemoryNudgeStore: IslandNudgeStoring {
             Image(decorative: wallpaper, scale: device.scale)
             Capsule().fill(.black).frame(width: device.island.width, height: device.island.height)
                 .offset(x: device.island.minX, y: device.island.minY)
-            LockScreenClock(compact: false).frame(width: size.width).offset(y: device.island.maxY + 26)
+            LockScreenClock(compact: false).frame(width: size.width).offset(y: device.lockScreenKeepOut.minY)
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .clipShape(RoundedRectangle(cornerRadius: 55))
