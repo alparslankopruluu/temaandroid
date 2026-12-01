@@ -1,0 +1,12 @@
+/wallpapers/v1/manifest.json
+  Cache-Control: no-store, max-age=0
+  Access-Control-Allow-Origin: *
+
+/wallpapers/v1/t/*
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/wallpapers/v1/f/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: image/heic
+  X-Content-Type-Options: nosniff

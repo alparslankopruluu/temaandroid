@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "screenmotion-content",
+  "compatibility_date": "2026-09-20",
+  "workers_dev": true,
+  // Static assets only: no script runs. public/_headers sets the cache policy.
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "none"
+  }
+}
