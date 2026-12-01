@@ -84,6 +84,34 @@ export async function runWorkersAI(ai, prompt, seed) {
   return result?.image;
 }
 
+/** Expands an IPv6 address into eight 16-bit groups, or returns null. */
+export function ipv6Groups(address) {
+  if (typeof address !== "string" || !address.includes(":")) return null;
+  let text = address.split("%")[0].toLowerCase();
+  const v4 = text.match(/(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
+  if (v4) {
+    const [a, b, c, d] = v4.slice(1).map(Number);
+    if ([a, b, c, d].some((n) => n > 255)) return null;
+    text = text.slice(0, -v4[0].length) + `${((a << 8) | b).toString(16)}:${((c << 8) | d).toString(16)}`;
+  }
+  const halves = text.split("::");
+  if (halves.length > 2) return null;
+  const head = halves[0] ? halves[0].split(":") : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+  const missing = 8 - head.length - tail.length;
+  if (halves.length === 1 ? missing !== 0 : missing < 1) return null;
+  const groups = [...head, ...Array(halves.length === 2 ? missing : 0).fill("0"), ...tail];
+  if (groups.some((group) => !/^[0-9a-f]{1,4}$/.test(group))) return null;
+  return groups.map((group) => group.padStart(4, "0"));
+}
+
+/** Rate-limit key: the full IPv4 address, or the /64 network of an IPv6 address. */
+export function rateLimitKey(address) {
+  const groups = ipv6Groups(address);
+  if (groups) return `${groups.slice(0, 4).join(":")}::/64`;
+  return typeof address === "string" && address.length > 0 && address.length <= 64 ? address : "unknown";
+}
+
 /** The app sends `?refresh=1` when its own purchase state says Pro, so a fresh buyer is not held back by a cached "no". */
 function wantsRefresh(request) {
   return new URL(request.url).searchParams.get("refresh") === "1";
@@ -105,7 +133,7 @@ export function createHandler(deps = {}) {
   async function withinRateLimit(request, env) {
     if (deps.rateLimit) return deps.rateLimit(request);
     if (!env.IP_LIMIT) return false; // unconfigured: closed
-    const key = request.headers.get("cf-connecting-ip") ?? "unknown";
+    const key = rateLimitKey(request.headers.get("cf-connecting-ip"));
     const { success } = await env.IP_LIMIT.limit({ key });
     return success;
   }
@@ -175,6 +203,7 @@ export function createHandler(deps = {}) {
     const reservation = await user.reserve({ requestId, limit: PRO_MONTHLY, nowMs: now() });
     if (reservation.status === "finished") return success(reservation, await user.usage({ limit: PRO_MONTHLY, nowMs: now() }));
     if (reservation.status === "in_progress") return errorResponse(409, "in_progress");
+    if (reservation.status === "retry_limit") return errorResponse(422, "retry_limit");
     if (reservation.status === "quota") return errorResponse(429, "quota_exceeded", { quota: reservation.quota });
 
     const slot = await dailyCap(env).reserve({ day: dayKey(new Date(now())), cap: parsePositive(env.DAILY_CAP) });

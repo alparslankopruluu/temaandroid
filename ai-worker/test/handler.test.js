@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createHandler, parseGenerateBody } from "../src/handler.js";
+import { createHandler, ipv6Groups, parseGenerateBody, rateLimitKey } from "../src/handler.js";
 import { claims, makeSigner, objectNamespace } from "./helpers.js";
 
 const NOW = Date.parse("2026-12-01T12:00:00Z");
@@ -160,6 +160,42 @@ test("a failed generation refunds the allowance", async () => {
     const quota = await request(handler, env, { path: "/v1/quota", method: "GET" });
     assert.equal(quota.json.remaining, 20);
   }
+});
+
+test("the per-IP limit keys IPv6 on its /64 network and IPv4 on the full address", async () => {
+  assert.equal(rateLimitKey("2001:db8:abcd:12:1:2:3:4"), "2001:0db8:abcd:0012::/64");
+  assert.equal(rateLimitKey("2001:db8:abcd:12::99"), "2001:0db8:abcd:0012::/64");
+  assert.equal(rateLimitKey("2001:DB8:ABCD:12:ffff::1%en0"), "2001:0db8:abcd:0012::/64");
+  assert.equal(rateLimitKey("::ffff:192.0.2.1"), "0000:0000:0000:0000::/64");
+  assert.equal(rateLimitKey("203.0.113.7"), "203.0.113.7");
+  assert.equal(rateLimitKey(null), "unknown");
+  assert.equal(ipv6Groups("1::2::3"), null);
+  assert.equal(ipv6Groups("1:2:3:4:5:6:7:8:9"), null);
+  assert.equal(ipv6Groups("::1").join(":"), "0000:0000:0000:0000:0000:0000:0000:0001");
+
+  const keys = [];
+  const handler = createHandler({ getKey: signer.getKey, now: () => NOW });
+  const env = { IP_LIMIT: { limit: async ({ key }) => { keys.push(key); return { success: false }; } } };
+  const response = await handler(new Request("https://ai.example/v1/quota", { headers: { "cf-connecting-ip": "2001:db8:1:2:aaaa::1" } }), env);
+  assert.equal(response.status, 429);
+  assert.deepEqual(keys, ["2001:0db8:0001:0002::/64"]);
+});
+
+test("a request id past its run limit gets a clear error and no model run", async () => {
+  let runs = 0;
+  const handler = createHandler({
+    getKey: signer.getKey,
+    now: () => NOW,
+    userState: () => ({ result: async () => null, cachedPro: async () => true, reserve: async () => ({ status: "retry_limit" }) }),
+    dailyCap: () => ({}),
+    rateLimit: async () => true,
+    lookupPro: async () => true,
+    runModel: async () => { runs += 1; return JPEG; },
+  });
+  const response = await request(handler, { FIREBASE_PROJECTS: "screenmotion-dev", DAILY_CAP: "60" }, { body: pick() });
+  assert.equal(response.status, 422);
+  assert.equal(response.json.error, "retry_limit");
+  assert.equal(runs, 0);
 });
 
 test("request id validation", () => {

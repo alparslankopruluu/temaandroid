@@ -21,6 +21,20 @@ export class MemoryStorage {
     await tick();
     return this.map.delete(key);
   }
+  async list({ prefix = "" } = {}) {
+    await tick();
+    const keys = [...this.map.keys()].filter((key) => key.startsWith(prefix)).sort();
+    return new Map(keys.map((key) => [key, structuredClone(this.map.get(key))]));
+  }
+  async deleteAll() {
+    this.map.clear();
+  }
+  async getAlarm() {
+    return this.alarmAt ?? null;
+  }
+  async setAlarm(time) {
+    this.alarmAt = time;
+  }
 }
 
 /**

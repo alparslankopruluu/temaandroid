@@ -114,7 +114,8 @@ enum AIStudioResponseRules {
         case (429, "quota_exceeded"): return .quotaReached(parsed?.quota)
         case (409, _): return .inProgress
         case (429, _), (503, _): return .busy
-        case (502, _), (500, _), (504, _): return .generationFailed
+        // 422 retry_limit: this request id already ran twice and was refunded; a new attempt needs a new id.
+        case (502, _), (500, _), (504, _), (422, _): return .generationFailed
         default: return .invalidResponse
         }
     }

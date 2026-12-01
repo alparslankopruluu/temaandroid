@@ -59,7 +59,12 @@ fresh buyer is not held back. A cached "Pro" is always trusted for its 10 minute
 - **Idempotent retries:** the finished image is kept in the user's object for 15 minutes under its request
   id (chunked under the 2 MB value limit) and returned again without a charge. A refund only reverses the
   charge recorded for its own request id, once. A retry after a crashed attempt re-takes the expired lock
-  without charging again.
+  without charging again, but one charge runs the model at most twice; a third attempt is refunded and
+  answered `retry_limit` (422).
+- **Timely deletion:** every change schedules a Durable Object alarm for the next expiry. The alarm deletes
+  images after 15 minutes, charge records after an hour, an expired lock or Pro cache and past months'
+  usage, and deletes the object's storage once nothing is left.
+- **Per-IP limit key:** the full IPv4 address, or the /64 network of an IPv6 address.
 - **Global daily cap:** `DAILY_CAP` (60) generations per UTC day across all users. A missing or invalid
   value keeps the service closed. A slot is not returned when the model fails.
 - **Privacy:** no `console` output, Workers observability off, prompts are never stored and images only

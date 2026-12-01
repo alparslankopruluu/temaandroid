@@ -57,6 +57,7 @@ final class AIStudioTests: XCTestCase {
         XCTAssertEqual(AIStudioResponseRules.failure(status: 409, body: Data()), .inProgress)
         XCTAssertEqual(AIStudioResponseRules.failure(status: 401, body: Data()), .unauthorized)
         XCTAssertEqual(AIStudioResponseRules.failure(status: 502, body: Data()), .generationFailed)
+        XCTAssertEqual(AIStudioResponseRules.failure(status: 422, body: Data(#"{"error":"retry_limit"}"#.utf8)), .generationFailed)
         XCTAssertEqual(AIStudioResponseRules.failure(status: 400, body: Data()), .invalidResponse)
         XCTAssertEqual(AIStudioResponseRules.failure(for: URLError(.notConnectedToInternet)), .offline)
         XCTAssertEqual(AIStudioResponseRules.failure(for: URLError(.timedOut)), .busy)

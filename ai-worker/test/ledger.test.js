@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CHUNK_CHARS, DailyLedger, LOCK_MS, NOT_PRO_CACHE_MS, PRO_CACHE_MS, RESULT_TTL_MS, UserLedger } from "../src/ledger.js";
+import {
+  CHARGE_TTL_MS, CHUNK_CHARS, DailyLedger, LOCK_MS, MAX_RUNS_PER_CHARGE, NOT_PRO_CACHE_MS, PRO_CACHE_MS, RESULT_TTL_MS, UserLedger,
+  UserObject,
+} from "../src/ledger.js";
 import { MemoryStorage, objectStub } from "./helpers.js";
 
 const NOW = Date.parse("2026-12-10T12:00:00Z");
@@ -94,4 +97,49 @@ test("the global daily cap admits exactly the cap under parallel load and fails 
   assert.equal(await daily.reserve({ day: "2026-12-11", cap: 60 }), true);
   assert.equal(await daily.reserve({ day: "2026-12-11", cap: 0 }), false);
   assert.equal(await daily.open({ day: "2026-12-12", cap: 0 }), false);
+});
+
+test("an alarm deletes a stored image when its fifteen minutes are over, then empties the object", async () => {
+  const storage = new MemoryStorage();
+  const core = new UserObject(storage);
+  await core.run("storePro", [true, NOW], NOW);
+  await core.run("reserve", [{ requestId: rid(1), limit: 20, nowMs: NOW }], NOW);
+  await core.run("complete", [{ requestId: rid(1), image: "/9j/" + "Z".repeat(CHUNK_CHARS + 5), contentType: "image/jpeg", nowMs: NOW }], NOW);
+  assert.equal(await storage.getAlarm(), NOW + LOCK_MS, "set at reserve time for the lock; an early wake only reschedules");
+  await core.alarm(NOW + LOCK_MS);
+  assert.equal(await storage.getAlarm(), NOW + PRO_CACHE_MS);
+  await core.alarm(NOW + PRO_CACHE_MS);
+  assert.equal(await storage.getAlarm(), NOW + RESULT_TTL_MS);
+  await core.alarm(NOW + RESULT_TTL_MS);
+  assert.equal([...storage.map.keys()].some((key) => key.startsWith("result")), false, "image chunks deleted on time");
+  assert.equal(storage.map.get("used:2026-12"), 1, "this month's usage is kept");
+  const monthEnd = Date.parse("2027-01-01T00:00:00Z");
+  assert.equal(await storage.getAlarm(), monthEnd);
+  await core.alarm(monthEnd);
+  assert.equal(storage.map.size, 0, "nothing left: storage deleted");
+});
+
+test("stale charge records are pruned after an hour", async () => {
+  const storage = new MemoryStorage();
+  const core = new UserObject(storage);
+  await core.run("reserve", [{ requestId: rid(1), limit: 20, nowMs: NOW }], NOW);
+  await core.alarm(NOW + LOCK_MS + 1);
+  assert.ok(storage.map.has(`charge:${rid(1)}`));
+  assert.equal(storage.map.has("lock"), false, "expired lock removed");
+  await core.alarm(NOW + CHARGE_TTL_MS);
+  assert.equal(storage.map.has(`charge:${rid(1)}`), false);
+  assert.equal(storage.map.get("used:2026-12"), 1, "the charge itself stands");
+});
+
+test("one charge runs the model at most twice, then refunds and stops", async () => {
+  const { stub } = user();
+  assert.equal((await stub.reserve({ requestId: rid(1), limit: 20, nowMs: NOW })).status, "reserved");
+  const second = NOW + LOCK_MS + 1;
+  assert.equal((await stub.reserve({ requestId: rid(1), limit: 20, nowMs: second })).status, "reserved");
+  assert.equal((await stub.usage({ limit: 20, nowMs: NOW })).used, 1);
+  const third = await stub.reserve({ requestId: rid(1), limit: 20, nowMs: second + LOCK_MS + 1 });
+  assert.equal(third.status, "retry_limit");
+  assert.equal(MAX_RUNS_PER_CHARGE, 2);
+  assert.equal((await stub.usage({ limit: 20, nowMs: NOW })).used, 0, "charge refunded");
+  assert.equal((await stub.reserve({ requestId: rid(2), limit: 20, nowMs: second + LOCK_MS + 2 })).status, "reserved", "lock released");
 });
