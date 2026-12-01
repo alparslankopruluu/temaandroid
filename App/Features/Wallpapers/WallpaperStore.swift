@@ -26,14 +26,19 @@ import UIKit
     @ObservationIgnored let saver: any WallpaperPhotoSaving
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: () -> Date
+    /// Receives `livePhotoRecipe` after every successful load (disk or network); the live store hands it to
+    /// `WallpaperMotionStore`, whose `defaultRecipe` every Live Photo export reads.
+    @ObservationIgnored private let onRecipe: (@MainActor (String) -> Void)?
     @ObservationIgnored private var lastFetch: Date?
     @ObservationIgnored private var didLoadCache = false
     static let favoritesKey = "wallpaper-favorites"
 
     init(provider: (any WallpaperManifestProviding)?, images: WallpaperImageCache = .shared,
          saver: any WallpaperPhotoSaving = WallpaperPhotoSaver(), defaults: UserDefaults = .standard,
-         now: @escaping () -> Date = { LockScreenClock.displayDate(.now) }) {
+         now: @escaping () -> Date = { LockScreenClock.displayDate(.now) },
+         onRecipe: (@MainActor (String) -> Void)? = nil) {
         self.provider = provider
+        self.onRecipe = onRecipe
         self.images = images
         self.saver = saver
         self.defaults = defaults
@@ -41,7 +46,10 @@ import UIKit
         favorites = Set(defaults.stringArray(forKey: Self.favoritesKey) ?? [])
     }
 
-    static func live() -> WallpaperStore { WallpaperStore(provider: WallpaperManifestClient.live()) }
+    static func live() -> WallpaperStore {
+        WallpaperStore(provider: WallpaperManifestClient.live(),
+                       onRecipe: { WallpaperMotionStore.shared.setRemoteRecipe($0) })
+    }
 
     var today: WallpaperDay { WallpaperDay(date: now()) }
     var visibleItems: [WallpaperItem] { WallpaperRules.visible(manifest?.items ?? [], on: today) }
@@ -74,7 +82,7 @@ import UIKit
         } catch {
             isOffline = manifest != nil
             if manifest == nil { phase = .failed }
-            AppTelemetry.log(.manifestFailed, ["cached": manifest == nil ? "0" : "1"])
+            AppTelemetry.log(WallpaperEvent.manifestFailed, ["cached": manifest == nil ? "0" : "1"])
         }
     }
 
@@ -84,7 +92,7 @@ import UIKit
     func toggleFavorite(_ id: String) {
         if favorites.remove(id) == nil {
             favorites.insert(id)
-            AppTelemetry.log(.favorited, ["wallpaper": id])
+            AppTelemetry.log(WallpaperEvent.favorited, ["wallpaper": id])
         }
         defaults.set(favorites.sorted(), forKey: Self.favoritesKey)
     }
@@ -97,6 +105,7 @@ import UIKit
 
     private func apply(_ manifest: WallpaperManifest) {
         self.manifest = manifest
+        onRecipe?(manifest.livePhotoRecipe)
         phase = WallpaperRules.visible(manifest.items, on: today).isEmpty ? .empty : .loaded
     }
 }

@@ -452,5 +452,12 @@
   "island.howto.1": "In Foto apri l’immagine, tocca Condividi, poi Usa come sfondo.",
   "island.howto.2": "Non pizzicare né trascinare nell’editor. Lascialo esattamente com’è.",
   "island.howto.3": "Se Zoom prospettico o Effetto profondità sono attivi, disattivali e tocca Aggiungi.",
-  "island.unavailable": "L’arte per l’isola richiede un iPhone con Dynamic Island."
+  "island.unavailable": "L’arte per l’isola richiede un iPhone con Dynamic Island.",
+  "discover.tile.wallpapers": "Sfondi 4K",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Aggiungi accessorio per la Dynamic Island",
+  "setup.still.step.1": "Apri la foto che hai appena salvato.",
+  "setup.still.step.3": "Tocca Aggiungi. La nuova schermata di blocco è pronta.",
+  "pro.benefit.library": "Tutta la libreria 4K, con nuovi sfondi ogni giorno",
+  "pro.benefit.aiStudio": "AI Studio: 20 sfondi al mese"
 }

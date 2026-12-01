@@ -4,6 +4,7 @@ import SwiftUI
 struct AIStudioResultView: View {
     let model: AIStudioModel
     var onUpgrade: () -> Void
+    @State private var islandBase: IslandBaseImage?
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -14,6 +15,7 @@ struct AIStudioResultView: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { controls }
         .accessibilityElement(children: .contain)
+        .sheet(item: $islandBase) { IslandComposerView(baseImage: $0.image) }
     }
 
     private var artwork: some View {
@@ -46,6 +48,10 @@ struct AIStudioResultView: View {
                     .opacity(model.primaryAction == .generate ? 1 : 0.45)
                 secondary(title: "ai.change", symbol: "slider.horizontal.3") { model.backToPicks() }
             }
+            if IslandBaseImage.isOffered, let image = model.resultImage {
+                secondary(title: "wall.island.add", symbol: "capsule.portrait") { islandBase = IslandBaseImage(image: image) }
+                    .accessibilityIdentifier("ai.island")
+            }
             if let allowance = model.allowanceText {
                 Text(allowance).font(.footnote.weight(.medium)).foregroundStyle(.white.opacity(0.8))
             }
@@ -60,9 +66,7 @@ struct AIStudioResultView: View {
     @ViewBuilder private var saveButton: some View {
         switch model.saveState {
         case .saved:
-            Label(L("ai.saved"), systemImage: "checkmark.circle.fill")
-                .font(.headline).foregroundStyle(Design.accent)
-                .frame(maxWidth: .infinity, minHeight: 56)
+            WallpaperSetupSteps(variant: .still, confirmation: "ai.saved")
         case .saving:
             ProgressView().tint(.white).frame(maxWidth: .infinity, minHeight: 56)
         case .failed(let reason):
@@ -71,11 +75,16 @@ struct AIStudioResultView: View {
                     Text(L("ai.error.photos")).font(.footnote).foregroundStyle(.white.opacity(0.85))
                         .multilineTextAlignment(.center)
                 }
-                PrimaryButton(title: "ai.save", symbol: "square.and.arrow.down") { Task { await model.save() } }
+                PrimaryButton(title: "ai.save", symbol: "square.and.arrow.down") { Task { await save() } }
             }
         case .idle:
-            PrimaryButton(title: "ai.save", symbol: "square.and.arrow.down") { Task { await model.save() } }
+            PrimaryButton(title: "ai.save", symbol: "square.and.arrow.down") { Task { await save() } }
         }
+    }
+
+    private func save() async {
+        await model.save()
+        if model.saveState == .saved { WallpaperMotionStore.shared.noteStillSaved() }
     }
 
     private func secondary(title: String, symbol: String, action: @escaping () -> Void) -> some View {

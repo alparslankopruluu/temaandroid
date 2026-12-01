@@ -452,5 +452,12 @@
   "island.howto.1": "사진 앱에서 이미지를 열고 공유를 탭한 다음 배경화면으로 사용을 선택합니다.",
   "island.howto.2": "편집기에서 확대하거나 옮기지 말고 저장된 그대로 두세요.",
   "island.howto.3": "원근 확대/축소나 심도 효과가 켜져 있으면 끈 다음 추가를 탭하세요.",
-  "island.unavailable": "아일랜드 아트는 Dynamic Island가 있는 iPhone에서 사용할 수 있습니다."
+  "island.unavailable": "아일랜드 아트는 Dynamic Island가 있는 iPhone에서 사용할 수 있습니다.",
+  "discover.tile.wallpapers": "4K 배경화면",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Dynamic Island 액세서리 추가",
+  "setup.still.step.1": "방금 저장한 사진을 엽니다.",
+  "setup.still.step.3": "추가를 탭합니다. 새 잠금 화면이 완성됩니다.",
+  "pro.benefit.library": "4K 라이브러리 전체, 매일 새 배경화면",
+  "pro.benefit.aiStudio": "AI Studio: 매월 배경화면 20개"
 }

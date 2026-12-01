@@ -452,5 +452,12 @@
   "island.howto.1": "В «Фото» откройте изображение, нажмите «Поделиться», затем «Сделать обоями».",
   "island.howto.2": "Не масштабируйте и не сдвигайте в редакторе — оставьте как есть.",
   "island.howto.3": "Если включены «Перспектива» или «Эффект глубины», выключите их и нажмите «Добавить».",
-  "island.unavailable": "Для арта нужен iPhone с Dynamic Island."
+  "island.unavailable": "Для арта нужен iPhone с Dynamic Island.",
+  "discover.tile.wallpapers": "Обои 4K",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Добавить украшение для Dynamic Island",
+  "setup.still.step.1": "Откройте фото, которое вы только что сохранили.",
+  "setup.still.step.3": "Нажмите «Добавить». Новый экран блокировки готов.",
+  "pro.benefit.library": "Вся библиотека 4K, новые обои каждый день",
+  "pro.benefit.aiStudio": "AI Studio: 20 обоев в месяц"
 }

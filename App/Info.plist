@@ -41,6 +41,8 @@
 	<string>$(REMOTE_CONTENT_MANIFEST_URL)</string>
 	<key>RevenueCatAPIKey</key>
 	<string>$(REVENUECAT_API_KEY)</string>
+	<key>WallpaperManifestURL</key>
+	<string>$(WALLPAPER_MANIFEST_URL)</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UIRequiresFullScreen</key>

@@ -452,5 +452,12 @@
   "island.howto.1": "En Fotos, abre la imagen, toca Compartir y luego Usar como fondo de pantalla.",
   "island.howto.2": "No pellizques ni arrastres en el editor. Déjalo tal como se guardó.",
   "island.howto.3": "Si el zoom de perspectiva o el efecto de profundidad están activos, desactívalos y toca Añadir.",
-  "island.unavailable": "El arte para la isla necesita un iPhone con Dynamic Island."
+  "island.unavailable": "El arte para la isla necesita un iPhone con Dynamic Island.",
+  "discover.tile.wallpapers": "Fondos 4K",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Añadir accesorio para la Dynamic Island",
+  "setup.still.step.1": "Abre la foto que acabas de guardar.",
+  "setup.still.step.3": "Toca Añadir. Tu nueva pantalla bloqueada está lista.",
+  "pro.benefit.library": "Toda la biblioteca 4K, con fondos nuevos cada día",
+  "pro.benefit.aiStudio": "AI Studio: 20 fondos al mes"
 }

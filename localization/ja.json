@@ -452,5 +452,12 @@
   "island.howto.1": "「写真」で画像を開き、「共有」→「壁紙に設定」をタップします。",
   "island.howto.2": "編集画面ではピンチやドラッグをせず、保存したままにしてください。",
   "island.howto.3": "「視差効果」や「深度エフェクト」がオンならオフにして、「追加」をタップします。",
-  "island.unavailable": "アイランドアートにはDynamic Island搭載のiPhoneが必要です。"
+  "island.unavailable": "アイランドアートにはDynamic Island搭載のiPhoneが必要です。",
+  "discover.tile.wallpapers": "4K壁紙",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Dynamic Islandアクセサリを追加",
+  "setup.still.step.1": "保存した写真を開きます。",
+  "setup.still.step.3": "「追加」をタップ。新しいロック画面の完成です。",
+  "pro.benefit.library": "4Kライブラリすべて。毎日新しい壁紙",
+  "pro.benefit.aiStudio": "AI Studio：毎月20枚の壁紙"
 }

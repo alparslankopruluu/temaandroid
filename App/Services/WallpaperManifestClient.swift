@@ -51,11 +51,11 @@ actor WallpaperManifestClient: WallpaperManifestProviding {
         self.cacheURL = cacheURL
     }
 
-    /// The live client for this build, derived from `RemoteContentManifestURL` in Info.plist.
+    /// The live client for this build, from `WallpaperManifestURL` in Info.plist (the `WALLPAPER_MANIFEST_URL`
+    /// build setting). The library is served by a Cloudflare Workers static-assets site, not the scene host.
     static func live(bundle: Bundle = .main) -> WallpaperManifestClient? {
-        guard let configured = bundle.object(forInfoDictionaryKey: "RemoteContentManifestURL") as? String,
-              let contentURL = URL(string: configured),
-              let url = WallpaperManifestParser.manifestURL(fromContentManifest: contentURL) else { return nil }
+        guard let configured = bundle.object(forInfoDictionaryKey: "WallpaperManifestURL") as? String,
+              let url = WallpaperManifestParser.manifestURL(configured: configured) else { return nil }
         let cache = URL.cachesDirectory.appending(path: "wallpapers/manifest-v1.json")
         return WallpaperManifestClient(manifestURL: url, cacheURL: cache)
     }

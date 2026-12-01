@@ -452,5 +452,12 @@
   "island.howto.1": "Åbn billedet i Fotos, tryk på Del og derefter Brug som baggrund.",
   "island.howto.2": "Undlad at knibe eller trække i editoren. Behold den præcis som gemt.",
   "island.howto.3": "Slå Perspektivzoom eller Dybdeeffekt fra, hvis de er slået til, og tryk på Tilføj.",
-  "island.unavailable": "Ø-kunst kræver en iPhone med Dynamic Island."
+  "island.unavailable": "Ø-kunst kræver en iPhone med Dynamic Island.",
+  "discover.tile.wallpapers": "4K-baggrunde",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Tilføj Dynamic Island-pynt",
+  "setup.still.step.1": "Åbn det billede, du lige har gemt.",
+  "setup.still.step.3": "Tryk på Tilføj. Din nye låseskærm er klar.",
+  "pro.benefit.library": "Hele 4K-biblioteket med nye baggrunde hver dag",
+  "pro.benefit.aiStudio": "AI Studio: 20 baggrunde om måneden"
 }

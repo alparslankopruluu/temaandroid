@@ -452,5 +452,12 @@
   "island.howto.1": "In Photos, open the image, tap Share, then Use as Wallpaper.",
   "island.howto.2": "Don’t pinch or drag it in the editor. Keep it exactly as saved.",
   "island.howto.3": "If Perspective Zoom or Depth Effect is on, turn it off, then tap Add.",
-  "island.unavailable": "Island Art needs an iPhone with the Dynamic Island."
+  "island.unavailable": "Island Art needs an iPhone with the Dynamic Island.",
+  "discover.tile.wallpapers": "4K Wallpapers",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Add Dynamic Island accessory",
+  "setup.still.step.1": "Open the photo you just saved.",
+  "setup.still.step.3": "Tap Add. Your new Lock Screen is ready.",
+  "pro.benefit.library": "The full 4K library, new wallpapers every day",
+  "pro.benefit.aiStudio": "AI Studio: 20 wallpapers a month"
 }

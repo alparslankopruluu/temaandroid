@@ -12,6 +12,7 @@ enum WallpaperMotionRules {
     }
 
     /// Ask once per save, and only after the user left the app (to Photos) and came back.
+    /// Stills never register a check, so they can never be asked about.
     static func shouldAsk(_ check: WallpaperMotionCheck?) -> Bool {
         guard let check else { return false }
         return check.leftApp && !check.answered
@@ -71,6 +72,14 @@ extension LivePhotoCompatibility: Codable {}
 
     func registerSave(_ source: WallpaperMotionCheck.Source, recipe: LivePhotoCompatibility, kind: String, save: Int) {
         check = WallpaperMotionCheck(source: source, recipe: recipe, kind: kind, save: save)
+        persist()
+    }
+
+    /// A still photo was saved (library, AI Studio, Island Art). A Live Photo question the user has not yet
+    /// taken to Photos is dropped, so the trip to set the still never asks whether it moved.
+    func noteStillSaved() {
+        guard let current = check, !current.leftApp else { return }
+        check = nil
         persist()
     }
 

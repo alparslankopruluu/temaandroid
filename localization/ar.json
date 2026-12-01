@@ -452,5 +452,12 @@
   "island.howto.1": "في الصور، افتح الصورة واضغط «مشاركة» ثم «استخدام كخلفية».",
   "island.howto.2": "لا تقرّبها أو تسحبها في المحرر. اتركها كما حُفظت تمامًا.",
   "island.howto.3": "إذا كان «تكبير المنظور» أو «تأثير العمق» قيد التشغيل فأوقفه، ثم اضغط «إضافة».",
-  "island.unavailable": "يتطلب فن الجزيرة iPhone مزودًا بـ Dynamic Island."
+  "island.unavailable": "يتطلب فن الجزيرة iPhone مزودًا بـ Dynamic Island.",
+  "discover.tile.wallpapers": "خلفيات 4K",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "إضافة زينة حول Dynamic Island",
+  "setup.still.step.1": "افتح الصورة التي حفظتها للتو.",
+  "setup.still.step.3": "اضغط على «إضافة». شاشة القفل الجديدة جاهزة.",
+  "pro.benefit.library": "مكتبة 4K كاملة، وخلفيات جديدة كل يوم",
+  "pro.benefit.aiStudio": "AI Studio: ‏20 خلفية شهريًا"
 }

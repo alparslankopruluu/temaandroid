@@ -183,10 +183,12 @@ enum WallpaperManifestParser {
     }
 
     /// The wallpaper manifest lives next to the scene catalog on the same host: only the path changes.
-    static func manifestURL(fromContentManifest url: URL) -> URL? {
-        guard ValidatedRemoteContent.isSafeHTTPSBaseURL(url),
-              var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
-        components.path = "/wallpapers/v1/manifest.json"
-        return components.url
+    /// The configured manifest URL when it is a safe https URL ending in a `.json` file.
+    static func manifestURL(configured: String) -> URL? {
+        let text = configured.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let url = URL(string: text), url.pathExtension == "json",
+              ValidatedRemoteContent.isSafeHTTPSBaseURL(url) else { return nil }
+        return url
     }
+
 }

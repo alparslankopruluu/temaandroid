@@ -452,5 +452,12 @@
   "island.howto.1": "ในแอปรูปภาพ เปิดภาพ แตะ แชร์ แล้วเลือก ใช้เป็นภาพพื้นหลัง",
   "island.howto.2": "อย่าบีบหรือลากในหน้าแก้ไข ให้คงไว้ตามที่บันทึก",
   "island.howto.3": "หากเปิดการซูมแบบเปอร์สเปคทีฟหรือเอฟเฟกต์ความลึกอยู่ ให้ปิด แล้วแตะ เพิ่ม",
-  "island.unavailable": "ศิลปะไอแลนด์ต้องใช้ iPhone ที่มี Dynamic Island"
+  "island.unavailable": "ศิลปะไอแลนด์ต้องใช้ iPhone ที่มี Dynamic Island",
+  "discover.tile.wallpapers": "ภาพพื้นหลัง 4K",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "เพิ่มของตกแต่ง Dynamic Island",
+  "setup.still.step.1": "เปิดรูปภาพที่เพิ่งบันทึก",
+  "setup.still.step.3": "แตะ เพิ่ม หน้าจอล็อคใหม่ของคุณพร้อมแล้ว",
+  "pro.benefit.library": "คลังภาพ 4K ทั้งหมด มีภาพใหม่ทุกวัน",
+  "pro.benefit.aiStudio": "AI Studio: 20 ภาพต่อเดือน"
 }

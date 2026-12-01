@@ -9,13 +9,15 @@ struct WallpaperDetailView: View {
     var initialSaveState: SaveState = .idle
     @Environment(PurchasesService.self) private var purchases
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.openURL) private var openURL
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var saveState: SaveState = .idle
     @State private var shareURL: URL?
     @State private var showChrome = true
     @State private var showPro = false
     @State private var didApplyInitialState = false
+    @State private var islandBase: IslandBaseImage?
+    @State private var preparingIsland = false
+    @State private var islandFailed = false
 
     enum SaveState: Equatable {
         case idle, saving, saved, failed
@@ -53,6 +55,7 @@ struct WallpaperDetailView: View {
             saveState = initialSaveState
         }
         .sheet(isPresented: $showPro) { ProPaywallView(source: .discover) }
+        .sheet(item: $islandBase) { IslandComposerView(baseImage: $0.image) }
     }
 
     private var preview: some View {
@@ -76,7 +79,7 @@ struct WallpaperDetailView: View {
                         Image(systemName: "square.and.arrow.up").font(.headline).foregroundStyle(.white)
                             .frame(width: 44, height: 44).background(.black.opacity(0.45), in: Circle())
                     }
-                    .simultaneousGesture(TapGesture().onEnded { AppTelemetry.log(.shared, ["wallpaper": item.id]) })
+                    .simultaneousGesture(TapGesture().onEnded { AppTelemetry.log(WallpaperEvent.shared, ["wallpaper": item.id]) })
                     .accessibilityLabel(Text("wall.share"))
                 }
                 circleButton(symbol: isFavorite ? "heart.fill" : "heart",
@@ -86,7 +89,7 @@ struct WallpaperDetailView: View {
             .padding(.horizontal, 18).padding(.top, 8)
             Spacer()
             VStack(spacing: 12) {
-                if saveState == .saved { savedCard }
+                if saveState == .saved { WallpaperSetupSteps(variant: .still, confirmation: "wall.saved.title") }
                 if saveState == .failed {
                     Text("wall.saveFailed").font(.footnote.weight(.medium)).foregroundStyle(.white)
                         .padding(12).frame(maxWidth: .infinity)
@@ -96,6 +99,12 @@ struct WallpaperDetailView: View {
                     Label("wall.today.free", systemImage: "gift").font(.caption.bold()).foregroundStyle(.black)
                         .padding(.horizontal, 12).padding(.vertical, 6).background(Design.accent, in: Capsule())
                 }
+                if islandFailed {
+                    Text("wall.empty.detail").font(.footnote.weight(.medium)).foregroundStyle(.white)
+                        .padding(12).frame(maxWidth: .infinity)
+                        .background(.red.opacity(0.55), in: RoundedRectangle(cornerRadius: 14))
+                }
+                if !isLocked, IslandBaseImage.isOffered { islandAction }
                 primaryAction
             }
             .padding(.horizontal, Design.padding).padding(.bottom, 14)
@@ -105,7 +114,7 @@ struct WallpaperDetailView: View {
     @ViewBuilder private var primaryAction: some View {
         if isLocked {
             PrimaryButton(title: "wall.unlock", symbol: "lock.open.fill") {
-                AppTelemetry.log(.lockedTapped, ["wallpaper": item.id])
+                AppTelemetry.log(WallpaperEvent.lockedTapped, ["wallpaper": item.id])
                 showPro = true
             }
         } else if saveState == .saving {
@@ -124,21 +133,21 @@ struct WallpaperDetailView: View {
         }
     }
 
-    private var savedCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("wall.saved.title", systemImage: "checkmark.circle.fill").font(.headline).foregroundStyle(Design.accent)
-            Text("wall.saved.detail").font(.subheadline).foregroundStyle(.white)
-                .fixedSize(horizontal: false, vertical: true)
-            Button { openPhotos() } label: {
-                Label("setup.openPhotos", systemImage: "photo.on.rectangle").font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 12))
-                    .foregroundStyle(.white)
+    /// Opens Island Art with this wallpaper as the background, decoded at the device's full screen size.
+    private var islandAction: some View {
+        Button { Task { await openIsland() } } label: {
+            HStack(spacing: 10) {
+                if preparingIsland { ProgressView().tint(.white) } else { Image(systemName: "capsule.portrait") }
+                Text("wall.island.add").font(.subheadline.weight(.semibold))
+                    .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.center)
             }
-            .buttonStyle(.plain)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background(.white.opacity(0.14), in: RoundedRectangle(cornerRadius: 16))
+            .foregroundStyle(.white)
         }
-        .padding(16)
-        .background(Design.surface.opacity(0.94), in: RoundedRectangle(cornerRadius: 20))
+        .buttonStyle(.plain)
+        .disabled(preparingIsland)
+        .accessibilityIdentifier("wall.island")
     }
 
     private func circleButton(symbol: String, label: String, action: @escaping () -> Void) -> some View {
@@ -155,17 +164,18 @@ struct WallpaperDetailView: View {
         saveState = .saving
         guard let file = await store.images.file(for: item.full, kind: .full) else {
             saveState = .failed
-            AppTelemetry.log(.saveFailed, ["wallpaper": item.id, "reason": "download"])
+            AppTelemetry.log(WallpaperEvent.saveFailed, ["wallpaper": item.id, "reason": "download"])
             return
         }
         do {
             try await store.saver.saveStill(at: file)
             saveState = .saved
-            AppTelemetry.log(.saved, ["wallpaper": item.id, "pro": item.isPro ? "1" : "0",
+            WallpaperMotionStore.shared.noteStillSaved()
+            AppTelemetry.log(WallpaperEvent.saved, ["wallpaper": item.id, "pro": item.isPro ? "1" : "0",
                                       "today": item.day == store.today ? "1" : "0"])
         } catch {
             saveState = .failed
-            AppTelemetry.log(.saveFailed, ["wallpaper": item.id, "reason": ExportFailure.reason(error)])
+            AppTelemetry.log(WallpaperEvent.saveFailed, ["wallpaper": item.id, "reason": ExportFailure.reason(error)])
         }
     }
 
@@ -181,8 +191,16 @@ struct WallpaperDetailView: View {
         if copied { shareURL = target }
     }
 
-    private func openPhotos() {
-        guard let url = URL(string: "photos-redirect://") else { return }
-        openURL(url)
+    private func openIsland() async {
+        guard !preparingIsland, let device = IslandComposerView.currentDevice() else { return }
+        preparingIsland = true
+        defer { preparingIsland = false }
+        let side = max(device.pixelSize.width, device.pixelSize.height)
+        islandFailed = false
+        guard let image = await store.images.image(for: item.full, kind: .full, maxPixel: side) else {
+            islandFailed = true
+            return
+        }
+        islandBase = IslandBaseImage(image: image)
     }
 }

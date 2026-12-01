@@ -452,5 +452,12 @@
   "island.howto.1": "Em Fotos, abra a imagem, toque em Compartilhar e depois em Usar como Imagem de Fundo.",
   "island.howto.2": "Não amplie nem arraste no editor. Mantenha exatamente como foi salvo.",
   "island.howto.3": "Se o Zoom em Perspectiva ou o Efeito de Profundidade estiver ativo, desative e toque em Adicionar.",
-  "island.unavailable": "A Arte da Ilha precisa de um iPhone com Dynamic Island."
+  "island.unavailable": "A Arte da Ilha precisa de um iPhone com Dynamic Island.",
+  "discover.tile.wallpapers": "Fundos 4K",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Adicionar acessório da Dynamic Island",
+  "setup.still.step.1": "Abra a foto que você acabou de salvar.",
+  "setup.still.step.3": "Toque em Adicionar. Sua nova Tela Bloqueada está pronta.",
+  "pro.benefit.library": "Toda a biblioteca 4K, com fundos novos todo dia",
+  "pro.benefit.aiStudio": "AI Studio: 20 fundos por mês"
 }

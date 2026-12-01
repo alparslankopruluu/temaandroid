@@ -452,5 +452,12 @@
   "island.howto.1": "W Zdjęciach otwórz obraz, stuknij Udostępnij, a potem Użyj jako tapety.",
   "island.howto.2": "Nie przybliżaj ani nie przesuwaj w edytorze. Zostaw tak, jak zapisano.",
   "island.howto.3": "Jeśli włączony jest zoom perspektywy lub efekt głębi, wyłącz go i stuknij Dodaj.",
-  "island.unavailable": "Grafika wyspy wymaga iPhone’a z Dynamic Island."
+  "island.unavailable": "Grafika wyspy wymaga iPhone’a z Dynamic Island.",
+  "discover.tile.wallpapers": "Tapety 4K",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Dodaj ozdobę Dynamic Island",
+  "setup.still.step.1": "Otwórz zapisane przed chwilą zdjęcie.",
+  "setup.still.step.3": "Stuknij Dodaj. Nowy ekran blokady jest gotowy.",
+  "pro.benefit.library": "Cała biblioteka 4K, nowe tapety codziennie",
+  "pro.benefit.aiStudio": "AI Studio: 20 tapet miesięcznie"
 }

@@ -25,6 +25,15 @@ struct IslandComposerView: View {
         return IslandGeometry.device(nativePixels: scene.screen.nativeBounds.size, topSafeArea: topInset)
     }
 
+    /// A picked photo decoded no larger than `device` needs to cover its screen.
+    static func preparedBase(from data: Data, device: IslandDevice) async -> UIImage? {
+        guard let image = UIImage(data: data) else { return nil }
+        let target = device.pixelSize
+        let factor = min(1, max(target.width / max(image.size.width, 1), target.height / max(image.size.height, 1)))
+        let size = CGSize(width: (image.size.width * factor).rounded(), height: (image.size.height * factor).rounded())
+        return await image.byPreparingThumbnail(ofSize: size) ?? image
+    }
+
     var body: some View {
         Group {
             if let model {
@@ -42,7 +51,7 @@ struct IslandComposerView: View {
             guard !resolved else { return }
             if let device = Self.currentDevice() { model = IslandComposerModel(device: device, baseImage: baseImage) }
             resolved = true
-            AppTelemetry.log(.opened, ["available": model == nil ? "0" : "1"])
+            AppTelemetry.log(IslandEvent.opened, ["available": model == nil ? "0" : "1"])
         }
     }
 }
@@ -68,7 +77,8 @@ struct IslandComposerScreen: View {
                 section("island.background") { bases }
                 fitRow
                 saveArea
-                howTo
+                // Once saved, the same steps sit under the save button with the Open Photos handoff.
+                if model.state != .saved { howTo }
             }
             .padding(Design.padding)
         }
@@ -170,14 +180,18 @@ struct IslandComposerScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             PrimaryButton(title: canSave ? "island.save" : "island.unlock", symbol: canSave ? "square.and.arrow.down" : "lock.open") {
                 Task {
-                    if await model.save(isPro: isPro) == .needsPro { onPro() }
+                    switch await model.save(isPro: isPro) {
+                    case .needsPro: onPro()
+                    case .saved: WallpaperMotionStore.shared.noteStillSaved()
+                    case .failed: break
+                    }
                 }
             }
             .disabled(model.state == .saving)
             switch model.state {
             case .idle: EmptyView()
             case .saving: ProgressView().frame(maxWidth: .infinity)
-            case .saved: Label("island.saved", systemImage: "checkmark.circle.fill").font(.headline).foregroundStyle(Design.accent)
+            case .saved: WallpaperSetupSteps(variant: .island, confirmation: "island.saved")
             case .failed(let message): Text(message).font(.subheadline).foregroundStyle(.orange)
             }
         }
@@ -201,11 +215,8 @@ struct IslandComposerScreen: View {
     }
 
     private func load(_ item: PhotosPickerItem?) async {
-        guard let item, let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else { return }
-        let target = model.device.pixelSize
-        let factor = min(1, max(target.width / max(image.size.width, 1), target.height / max(image.size.height, 1)))
-        let size = CGSize(width: (image.size.width * factor).rounded(), height: (image.size.height * factor).rounded())
-        let prepared = await image.byPreparingThumbnail(ofSize: size) ?? image
+        guard let item, let data = try? await item.loadTransferable(type: Data.self),
+              let prepared = await IslandComposerView.preparedBase(from: data, device: model.device) else { return }
         pickedImage = prepared
         model.choose(base: .image(prepared))
     }

@@ -18,7 +18,9 @@ settings:
     DEVELOPMENT_TEAM: UYDAF6RY67
     REVENUECAT_API_KEY: appl_TmvNHRdUtFCFHyWJpURYkkAyCQe
     # AI Studio Worker origin (https, no path). Empty keeps the feature off and reports it unavailable.
-    AI_STUDIO_BASE_URL: ''
+    AI_STUDIO_BASE_URL: https://screenmotion-ai.kprl884.workers.dev
+    # Wallpaper library manifest (Cloudflare Workers static assets); the same host for Debug and Release.
+    WALLPAPER_MANIFEST_URL: https://screenmotion-content.kprl884.workers.dev/wallpapers/v1/manifest.json
     MARKETING_VERSION: '1.0.5'
     CURRENT_PROJECT_VERSION: '12'
   configs:

@@ -23,6 +23,7 @@
 		161C75C819EC41DB5B75C6AF /* loop-spaceship.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = A2D694A5B0FD65AAF0ED523A /* loop-spaceship.mp4 */; };
 		1D23BFCAD6B2AF6AE1BC6B56 /* loop-halloween-ghosts.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = C5435AD08D0D7C222E46E012 /* loop-halloween-ghosts.mp4 */; };
 		1E483AC508AF5CCC9CC843AE /* loop-helicopter.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 15E983256D7B9798D3CB5087 /* loop-helicopter.mp4 */; };
+		23ED2C2721F561B82110B4A2 /* DiscoverStudioEntries.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F1C1EFDC6783D98B65C740F /* DiscoverStudioEntries.swift */; };
 		250CFB1042982A4C19A68CB5 /* WallpaperRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A5CCA5DD14AFE58748C039B /* WallpaperRenderTests.swift */; };
 		26DC1AFF2D0FCD99BAC74609 /* InteractiveSceneBehavior.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19752DBB56C413E8FD247797 /* InteractiveSceneBehavior.swift */; };
 		26FD05C61A0765FAE37A9C2B /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7103AAFE81A1F1E47B5F55B9 /* EditorView.swift */; };
@@ -57,6 +58,7 @@
 		629367ED6914C3CCAAAC4F28 /* remote-content.json in Resources */ = {isa = PBXBuildFile; fileRef = 394BB379DD969B7A7A25E8AE /* remote-content.json */; };
 		6360AECB291DE34EC24C158B /* Products.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 8C9D54D5A973D1E4E3A244CE /* Products.storekit */; };
 		661D31D156DC015849857072 /* ThemeAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CFD6E8B170693C49FB027EB /* ThemeAudioPlayer.swift */; };
+		6BD9D612A7914481569030E8 /* IslandEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BAD0943E09848237DEEF5AE /* IslandEntry.swift */; };
 		6C8CA79372AB7353991D2F72 /* PushService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E177C5FF07AC15565D741A /* PushService.swift */; };
 		6E517778E5F16D8D97D5B1DB /* PaywallAmbience.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB359E0768BC76CE93D029B8 /* PaywallAmbience.swift */; };
 		6EC7246D876C6F65F0DE627C /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61437F2B73DF86498B6FC4D1 /* LibraryView.swift */; };
@@ -204,12 +206,14 @@
 		369195A1794526DCD166E074 /* loop-aurora.mp4 */ = {isa = PBXFileReference; path = "loop-aurora.mp4"; sourceTree = "<group>"; };
 		394BB379DD969B7A7A25E8AE /* remote-content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "remote-content.json"; sourceTree = "<group>"; };
 		3986316FA98F91C08E1ABF58 /* SpatialGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialGuideView.swift; sourceTree = "<group>"; };
+		3BAD0943E09848237DEEF5AE /* IslandEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandEntry.swift; sourceTree = "<group>"; };
 		3CFD6E8B170693C49FB027EB /* ThemeAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeAudioPlayer.swift; sourceTree = "<group>"; };
 		40E874A4892920679633A3BA /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		40EDD2CFDF320E5E97AAFD52 /* loop-jellyfish.mp4 */ = {isa = PBXFileReference; path = "loop-jellyfish.mp4"; sourceTree = "<group>"; };
 		424C9EF8DE50033CB3CAF34D /* LibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryTests.swift; sourceTree = "<group>"; };
 		445F311976714B8602F340DB /* WallpaperImageCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperImageCache.swift; sourceTree = "<group>"; };
 		45531723F5EAC95F9E5D4C44 /* AIStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIStudioView.swift; sourceTree = "<group>"; };
+		4F1C1EFDC6783D98B65C740F /* DiscoverStudioEntries.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoverStudioEntries.swift; sourceTree = "<group>"; };
 		541BB5E3C1391ED9B755BFD5 /* WallpaperSetupSteps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperSetupSteps.swift; sourceTree = "<group>"; };
 		555592B9899E6DC4642E66F8 /* DynamicContentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicContentService.swift; sourceTree = "<group>"; };
 		5932FE0B31D6BD236F9FDFF8 /* AIStudioResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIStudioResultView.swift; sourceTree = "<group>"; };
@@ -349,6 +353,7 @@
 				899E5CEB38D92CA3736621B5 /* IslandArt.swift */,
 				875515FAAE1F01BA816873CC /* IslandComposerModel.swift */,
 				636E8BF726AA4AC2B2662416 /* IslandComposerView.swift */,
+				3BAD0943E09848237DEEF5AE /* IslandEntry.swift */,
 				ED0F71489F582C18F9D610D2 /* IslandGeometry.swift */,
 				D2C2F8C1250A4B4B47DCCFB5 /* IslandTelemetry.swift */,
 				AD9D4759A5DE318CE7B6E5F3 /* IslandWallpaper.swift */,
@@ -423,6 +428,7 @@
 		8FD61522A07B6B08AA19299A /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				4F1C1EFDC6783D98B65C740F /* DiscoverStudioEntries.swift */,
 				7C01D29DA6B191FCA4CD8ACA /* DiscoverView.swift */,
 				7103AAFE81A1F1E47B5F55B9 /* EditorView.swift */,
 				1E48466FB1F6F6234F0D3D80 /* ExportView.swift */,
@@ -867,6 +873,7 @@
 				D459D35558F316911AA1E679 /* AuthenticationService.swift in Sources */,
 				DBE79F960F59E702624178E1 /* ContentStore.swift in Sources */,
 				7FDD7661B2145EDF7716F7E6 /* DesignTokens.swift in Sources */,
+				23ED2C2721F561B82110B4A2 /* DiscoverStudioEntries.swift in Sources */,
 				5CD9390B1E99FD0FD46CCB6B /* DiscoverView.swift in Sources */,
 				B31E4AEECA58FB799641DD6B /* DynamicContentService.swift in Sources */,
 				26FD05C61A0765FAE37A9C2B /* EditorView.swift in Sources */,
@@ -879,6 +886,7 @@
 				BF8AAD4FF5D0838C312DD317 /* IslandArt.swift in Sources */,
 				8D717366AAE559A713697E7F /* IslandComposerModel.swift in Sources */,
 				43A66F826AE765D606279DB4 /* IslandComposerView.swift in Sources */,
+				6BD9D612A7914481569030E8 /* IslandEntry.swift in Sources */,
 				3AA158AB8F308D6D190AB871 /* IslandGeometry.swift in Sources */,
 				BE607AC9A3A6904EDBFC0C90 /* IslandTelemetry.swift in Sources */,
 				B6EA7B7C4C464395080B41DA /* IslandWallpaper.swift in Sources */,
@@ -1018,7 +1026,7 @@
 		58F38E45679C995A382108C9 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				AI_STUDIO_BASE_URL = "";
+				AI_STUDIO_BASE_URL = "https://screenmotion-ai.kprl884.workers.dev";
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -1077,6 +1085,7 @@
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				WALLPAPER_MANIFEST_URL = "https://screenmotion-content.kprl884.workers.dev/wallpapers/v1/manifest.json";
 			};
 			name = Release;
 		};
@@ -1136,7 +1145,7 @@
 		A8A409E9E1617DD800B96A38 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				AI_STUDIO_BASE_URL = "";
+				AI_STUDIO_BASE_URL = "https://screenmotion-ai.kprl884.workers.dev";
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
@@ -1202,6 +1211,7 @@
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+				WALLPAPER_MANIFEST_URL = "https://screenmotion-content.kprl884.workers.dev/wallpapers/v1/manifest.json";
 			};
 			name = Debug;
 		};

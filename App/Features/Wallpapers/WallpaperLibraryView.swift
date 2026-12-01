@@ -38,7 +38,7 @@ struct WallpaperLibraryView: View {
         .scrollIndicators(.hidden)
         .refreshable { await store.refresh() }
         .task {
-            AppTelemetry.log(.libraryViewed)
+            AppTelemetry.log(WallpaperEvent.libraryViewed)
             await store.refreshIfStale()
         }
         .onAppear {
@@ -140,7 +140,7 @@ struct WallpaperLibraryView: View {
                                                favorites: store.favorites)) { item in
                     Button {
                         filter = item
-                        AppTelemetry.log(.filterChanged, ["filter": item.id])
+                        AppTelemetry.log(WallpaperEvent.filterChanged, ["filter": item.id])
                     } label: {
                         Text(LocalizedStringKey(item.titleKey)).font(.subheadline.weight(.semibold))
                             .padding(.horizontal, 18).frame(minHeight: 44)
@@ -219,7 +219,7 @@ struct WallpaperLibraryView: View {
     }
 
     private func open(_ item: WallpaperItem) {
-        AppTelemetry.log(.opened, ["wallpaper": item.id, "locked": store.isLocked(item, isPro: purchases.isPro) ? "1" : "0"])
+        AppTelemetry.log(WallpaperEvent.opened, ["wallpaper": item.id, "locked": store.isLocked(item, isPro: purchases.isPro) ? "1" : "0"])
         selected = item
     }
 }

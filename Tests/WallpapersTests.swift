@@ -115,11 +115,30 @@ final class WallpapersTests: XCTestCase {
         XCTAssertEqual(blankRecipe.livePhotoRecipe, WallpaperManifest.defaultRecipe)
     }
 
-    func testManifestURLKeepsHostAndReplacesPath() {
-        let content = URL(string: "https://screenmotion-prod.web.app/v2/manifest.json")!
-        XCTAssertEqual(WallpaperManifestParser.manifestURL(fromContentManifest: content)?.absoluteString,
-                       "https://screenmotion-prod.web.app/wallpapers/v1/manifest.json")
-        XCTAssertNil(WallpaperManifestParser.manifestURL(fromContentManifest: URL(string: "http://x.com/a.json")!))
+    func testConfiguredManifestURLMustBeHTTPSJSON() {
+        let live = "https://screenmotion-content.kprl884.workers.dev/wallpapers/v1/manifest.json"
+        XCTAssertEqual(WallpaperManifestParser.manifestURL(configured: " \(live) ")?.absoluteString, live)
+        XCTAssertNil(WallpaperManifestParser.manifestURL(configured: "http://x.com/a.json"))
+        XCTAssertNil(WallpaperManifestParser.manifestURL(configured: ""))
+        XCTAssertNil(WallpaperManifestParser.manifestURL(configured: "https://x.com/a.json?token=1"))
+    }
+
+    @MainActor func testBundledManifestURLIsTheWorkersHost() {
+        let configured = Bundle.main.object(forInfoDictionaryKey: "WallpaperManifestURL") as? String
+        XCTAssertEqual(configured, "https://screenmotion-content.kprl884.workers.dev/wallpapers/v1/manifest.json")
+        XCTAssertEqual(AIStudioConfiguration.bundledBaseURL?.absoluteString, "https://screenmotion-ai.kprl884.workers.dev")
+    }
+
+    @MainActor func testEveryLoadHandsTheRecipeToTheMotionStore() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "recipe-\(UUID().uuidString)"))
+        var received: [String] = []
+        let store = WallpaperStore(provider: nil, saver: RecordingPhotoSaver(), defaults: defaults,
+                                   onRecipe: { received.append($0) })
+        store.install(try WallpaperFixtures.parse([], extra: ["livePhotoRecipe": "short"]))
+        XCTAssertEqual(received, ["short"])
+        let motion = WallpaperMotionStore(defaults: defaults)
+        motion.setRemoteRecipe(received.last)
+        XCTAssertEqual(motion.defaultRecipe, .short, "the scene export reads this recipe")
     }
 
     func testDayParsingAndOrdering() {

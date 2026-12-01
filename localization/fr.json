@@ -452,5 +452,12 @@
   "island.howto.1": "Dans Photos, ouvre l’image, touche Partager, puis Utiliser en fond d’écran.",
   "island.howto.2": "Ne pince pas et ne déplace pas l’image dans l’éditeur. Garde-la telle quelle.",
   "island.howto.3": "Si le zoom de perspective ou l’effet de profondeur est activé, désactive-le, puis touche Ajouter.",
-  "island.unavailable": "L’art de l’île nécessite un iPhone avec Dynamic Island."
+  "island.unavailable": "L’art de l’île nécessite un iPhone avec Dynamic Island.",
+  "discover.tile.wallpapers": "Fonds d’écran 4K",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Ajouter un accessoire Dynamic Island",
+  "setup.still.step.1": "Ouvre la photo que tu viens d’enregistrer.",
+  "setup.still.step.3": "Touche Ajouter. Ton nouvel écran verrouillé est prêt.",
+  "pro.benefit.library": "Toute la bibliothèque 4K, de nouveaux fonds chaque jour",
+  "pro.benefit.aiStudio": "AI Studio : 20 fonds d’écran par mois"
 }

@@ -452,5 +452,12 @@
   "island.howto.1": "Öppna bilden i Bilder, tryck på Dela och välj Använd som bakgrundsbild.",
   "island.howto.2": "Nyp eller dra inte i redigeraren. Behåll den precis som sparad.",
   "island.howto.3": "Stäng av Perspektivzoom eller Djupeffekt om de är på och tryck på Lägg till.",
-  "island.unavailable": "Ö-konst kräver en iPhone med Dynamic Island."
+  "island.unavailable": "Ö-konst kräver en iPhone med Dynamic Island.",
+  "discover.tile.wallpapers": "4K-bakgrunder",
+  "discover.tile.island": "Dynamic Island",
+  "wall.island.add": "Lägg till Dynamic Island-dekor",
+  "setup.still.step.1": "Öppna bilden du just sparade.",
+  "setup.still.step.3": "Tryck på Lägg till. Din nya låsskärm är klar.",
+  "pro.benefit.library": "Hela 4K-biblioteket, nya bakgrunder varje dag",
+  "pro.benefit.aiStudio": "AI Studio: 20 bakgrunder i månaden"
 }

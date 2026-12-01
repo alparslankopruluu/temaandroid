@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 
 struct ArtworkView: View {
@@ -86,6 +87,13 @@ struct DiscoverView: View {
     @State private var showVideo = false
     @State private var showNightstand = false
     @State private var editorTheme: Theme?
+    @State private var wallpapers = WallpaperStore.shared
+    @State private var todayDetail: WallpaperItem?
+    @State private var showLibrary = false
+    @State private var showAIStudio = false
+    @State private var showIslandPicker = false
+    @State private var islandPick: PhotosPickerItem?
+    @State private var islandBase: IslandBaseImage?
     /// The hero scene decodes only while it is on screen in the visible tab.
     @State private var heroInView = true
     @State private var onScreen = false
@@ -111,6 +119,10 @@ struct DiscoverView: View {
                     if showSearch { TextField("search.placeholder", text: $query).textFieldStyle(.roundedBorder).accessibilityIdentifier("themeSearch") }
                     if query.isEmpty, filter == .all {
                         if let theme = ThemeCatalog.featured(in: filtered) { hero(theme) }
+                        DiscoverStudioEntries(store: wallpapers, today: wallpapers.todaysItem,
+                                              showsAIStudio: wallpapers.features.aiStudio, showsIsland: IslandBaseImage.isOffered,
+                                              onToday: openToday, onLibrary: { showLibrary = true },
+                                              onAIStudio: { showAIStudio = true }, onIsland: { showIslandPicker = true })
                         shortcuts
                     }
                     filters
@@ -143,6 +155,14 @@ struct DiscoverView: View {
                 .onAppear { onScreen = true }
                 .onDisappear { onScreen = false }
                 .navigationDestination(item: $editorTheme) { EditorView(theme: $0) }
+                .navigationDestination(isPresented: $showLibrary) { WallpaperLibraryView(store: .shared) }
+                .fullScreenCover(item: $todayDetail) { WallpaperDetailView(item: $0, store: wallpapers) }
+                .sheet(isPresented: $showAIStudio) { AIStudioView(showsClose: true) }
+                .sheet(item: $islandBase) { IslandComposerView(baseImage: $0.image) }
+                .photosPicker(isPresented: $showIslandPicker, selection: $islandPick, matching: .images)
+                .onChange(of: islandPick) { _, item in Task { await openIsland(with: item) } }
+                // The manifest feeds the Today card and the Live Photo recipe; a failed load just hides the card.
+                .task { await wallpapers.refreshIfStale() }
                 .sheet(isPresented: $showPro) { ProPaywallView(source: .discover) }
                 .sheet(isPresented: $showVideo) { NavigationStack { VideoLiveView() } }
                 .fullScreenCover(isPresented: $showNightstand) { NightstandView(theme: catalog.nightstandTheme(library.nightstandThemeID)) }
@@ -159,6 +179,20 @@ struct DiscoverView: View {
         AppTelemetry.log(.sceneOpened, ["scene": theme.id, "locked": theme.isFree || purchases.isPro ? "0" : "1"])
         editorTheme = theme
     }
+    private func openToday(_ item: WallpaperItem) {
+        AppTelemetry.log(WallpaperEvent.opened, ["wallpaper": item.id, "source": "discover_today", "locked": "0"])
+        todayDetail = item
+    }
+
+    private func openIsland(with item: PhotosPickerItem?) async {
+        guard let item else { return }
+        islandPick = nil
+        guard let device = IslandComposerView.currentDevice(),
+              let data = try? await item.loadTransferable(type: Data.self),
+              let image = await IslandComposerView.preparedBase(from: data, device: device) else { return }
+        islandBase = IslandBaseImage(image: image)
+    }
+
     private var header: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: 6) {
@@ -177,7 +211,8 @@ struct DiscoverView: View {
         Button { open(theme) } label: {
             ZStack(alignment: .bottomLeading) {
                 ScenePreview(theme: theme, configuration: SceneConfiguration(),
-                             isActive: onScreen && heroInView && editorTheme == nil && !showPro && !showVideo && !showNightstand)
+                             isActive: onScreen && heroInView && editorTheme == nil && !showPro && !showVideo && !showNightstand
+                                       && !showLibrary && todayDetail == nil && !showAIStudio && islandBase == nil)
                     .frame(height: 380).allowsHitTesting(false)
                 LockScreenClock(compact: false).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top).padding(.top, 28)
                 LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)

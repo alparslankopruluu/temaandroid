@@ -452,5 +452,12 @@
   "island.howto.1": "在「照片」中打開影像，點一下「分享」，然後選擇「作為背景圖片」。",
   "island.howto.2": "在編輯器中不要縮放或拖移，保持儲存時的樣子。",
   "island.howto.3": "如果「透視縮放」或「景深效果」已開啟，請將其關閉，然後點一下「加入」。",
-  "island.unavailable": "動態島藝術需要配備動態島的 iPhone。"
+  "island.unavailable": "動態島藝術需要配備動態島的 iPhone。",
+  "discover.tile.wallpapers": "4K 背景圖片",
+  "discover.tile.island": "動態島",
+  "wall.island.add": "加入動態島裝飾",
+  "setup.still.step.1": "打開剛剛儲存的照片。",
+  "setup.still.step.3": "點一下「加入」，新的鎖定畫面就設定好了。",
+  "pro.benefit.library": "完整 4K 背景圖片庫，每天上新",
+  "pro.benefit.aiStudio": "AI Studio：每月 20 張背景圖片"
 }
