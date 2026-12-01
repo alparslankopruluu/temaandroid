@@ -60,7 +60,7 @@ AMOLED_MIN_BLACK = 0.50                # keep the amoled tag only when at least 
 DEPTH_MAX_BUSY = 0.06                  # share of upper-third pixels with a visible edge (calibrated by eye)
 BORDER_MIN_LINES = 3                   # uniform lines (sample px, ~1.1%) at an edge that count as a band
 CATEGORY_ORDER = ["space", "nature", "ocean", "city", "cars", "animals", "abstract", "minimal", "neon", "anime"]
-DEFAULT_FEATURES = {"aiStudio": True, "iconThemes": False, "island": True}
+DEFAULT_FEATURES = {"aiStudio": True, "iconThemes": True, "island": True}
 # LivePhotoCompatibility.standard is the app's built-in default (WallpaperMotionRules.defaultRecipe).
 DEFAULT_RECIPE = "standard"
 

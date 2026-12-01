@@ -95,7 +95,7 @@ So every item gets its own day: the `--daily-order` ids (then any surplus) drop 
 day backwards from the day before. Re-running keeps existing dates; new ids take the next free
 day after the last one.
 
-Manifest: `features` = `{"aiStudio": true, "iconThemes": false, "island": true}`;
+Manifest: `features` = `{"aiStudio": true, "iconThemes": true, "island": true}`;
 `livePhotoRecipe` = `"standard"`, the name of `LivePhotoCompatibility.standard`, which
 `WallpaperMotionRules.defaultRecipe` falls back to (a missing or unknown name maps there too).
 
