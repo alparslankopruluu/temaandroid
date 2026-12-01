@@ -36,7 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PIPELINE_VERSION = 2   # bump to force every id to re-encode after a processing change
+PIPELINE_VERSION = 3   # bump to force every id to re-encode after a processing change
 FULL_W, FULL_H = 2160, 4680
 THUMB_W, THUMB_H = 540, 1170
 SAMPLE_W, SAMPLE_H = 135, 292          # analysis sample (1/16 of full)
@@ -46,7 +46,9 @@ MIN_SHORT_SIDE = 1000
 ASPECT_RANGE = (0.40, 0.60)            # source width / height; target is 9/19.5 = 0.4615
 MIN_SOURCE_BYTES = 20_000
 MAX_FULL_BYTES = 8_000_000
-MAX_THUMB_BYTES = 400_000
+MAX_THUMB_BYTES = 150_000
+THUMB_TARGET_BYTES = 55_000            # aim near 50 KB; the scale stops at q 24 for very busy images
+THUMB_QSCALES = (3, 5, 7, 9, 12, 15, 19, 24)
 CATEGORY_ORDER = ["space", "nature", "ocean", "city", "cars", "animals", "abstract", "minimal", "neon", "anime"]
 DEFAULT_FEATURES = {"aiStudio": True, "iconThemes": True, "island": True}
 
@@ -163,6 +165,7 @@ def process_one(item: dict, source: Path, out: Path, heic_quality: int) -> dict:
     thumb = out / "t" / f"{item['id']}.jpg"
     with tempfile.TemporaryDirectory(prefix="wc-") as tmp:
         master = Path(tmp) / "master.png"
+        small = Path(tmp) / "thumb.png"
         graph = (f"[0:v]scale={FULL_W}:{FULL_H}:force_original_aspect_ratio=increase:flags=lanczos,"
                  f"crop={FULL_W}:{FULL_H},format=rgb24,split=3[m][t][s];"
                  f"[t]scale={THUMB_W}:{THUMB_H}:flags=lanczos[tt];"
@@ -170,9 +173,14 @@ def process_one(item: dict, source: Path, out: Path, heic_quality: int) -> dict:
         try:
             rgb = run(["ffmpeg", "-v", "error", "-y", "-i", str(source), "-filter_complex", graph,
                        "-map", "[m]", "-frames:v", "1", "-compression_level", "1", str(master),
-                       "-map", "[tt]", "-frames:v", "1", "-q:v", "3", str(thumb),
+                       "-map", "[tt]", "-frames:v", "1", str(small),
                        "-map", "[ss]", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"],
                       capture=True)
+            # best JPEG quality that lands at or under the thumbnail byte target
+            for q in THUMB_QSCALES:
+                run(["ffmpeg", "-v", "error", "-y", "-i", str(small), "-q:v", str(q), str(thumb)])
+                if thumb.stat().st_size <= THUMB_TARGET_BYTES:
+                    break
             run(["sips", "-s", "format", "heic", "-s", "formatOptions", str(heic_quality),
                  str(master), "--out", str(full)])
         except RuntimeError as error:
@@ -258,19 +266,23 @@ def schedule(accepted: list[dict], previous: dict[str, str], release: dt.date, v
     return dates
 
 
-def contact_sheets(prompts: list[dict], state: dict, out: Path, review: Path, cols: int, rows: int) -> int:
+def contact_sheets(prompts: list[dict], state: dict, out: Path, review: Path, cols: int, width: int) -> int:
+    """One sheet per category with every accepted image, `cols` across, `width` px wide."""
     review.mkdir(parents=True, exist_ok=True)
     for old in review.glob("sheet-*.jpg"):
         old.unlink()
-    cell_w, cell_h = FULL_W // cols, FULL_W // cols * THUMB_H // THUMB_W
-    per_sheet = cols * rows
+    cell_w = width // cols
+    cell_h = cell_w * THUMB_H // THUMB_W
     lines, sheets = [], 0
     for category in CATEGORY_ORDER:
         ids = [p["id"] for p in prompts if p["category"] == category
                and state.get(p["id"], {}).get("status") == "accepted"]
+        if not ids:
+            continue
+        per_sheet = -(-len(ids) // cols) * cols
         for start in range(0, len(ids), per_sheet):
             chunk = ids[start:start + per_sheet]
-            name = f"sheet-{category}-{start // per_sheet + 1:02d}.jpg"
+            name = f"sheet-{category}.jpg"
             cmd = ["ffmpeg", "-v", "error", "-y"]
             for item_id in chunk:
                 cmd += ["-i", str(out / "t" / f"{item_id}.jpg")]
@@ -414,7 +426,7 @@ def main() -> int:
 
     sheets = 0
     if not args.no_sheets:
-        sheets = contact_sheets(prompts, state, args.out, args.work / "review", cols=8, rows=3)
+        sheets = contact_sheets(prompts, state, args.out, args.work / "review", cols=12, width=2400)
         review_page(prompts, state, args.out, args.work / "review")
 
     statuses = Counter(state[p["id"]]["status"] for p in prompts if p["id"] in state)

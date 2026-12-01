@@ -25,7 +25,7 @@ TAG = re.compile(r"^[a-z0-9][a-z0-9-]{0,23}$")
 COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")
 FULL_SIZE, THUMB_SIZE = (2160, 4680), (540, 1170)
 MAX_MANIFEST_BYTES = 1_000_000
-MAX_FULL_BYTES, MAX_THUMB_BYTES = 8_000_000, 400_000
+MAX_FULL_BYTES, MAX_THUMB_BYTES = 8_000_000, 150_000
 
 
 def jpeg_size(path: Path) -> tuple[int, int] | None:

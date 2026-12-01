@@ -11,6 +11,7 @@ third for the Lock Screen clock); "A|" = true-black AMOLED piece. Both may be co
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 OUT = Path(__file__).with_name("prompts.json")
@@ -530,7 +531,7 @@ STYLES = {
     "nature": ["landscape photography", "cinematic matte painting", "watercolour illustration", "fine art photo"],
     "ocean": ["underwater photography", "aerial photography", "painterly illustration", "cinematic photo"],
     "city": ["architectural photography", "cinematic photo", "digital painting", "film photo"],
-    "cars": ["automotive studio photography", "cinematic photo", "3D render", "film photo"],
+    "cars": ["automotive photography", "cinematic photo", "3D render", "film photo"],
     "animals": ["wildlife photography", "macro photography", "painterly illustration", "fine art photo"],
     "abstract": ["3D render", "macro photography", "generative art", "mixed media painting"],
     "minimal": ["flat vector art", "minimal photography", "paper texture illustration", "soft 3D render"],
@@ -538,8 +539,19 @@ STYLES = {
     "anime": ["original anime background painting", "cel-shaded illustration", "painterly anime art",
               "soft anime watercolour"],
 }
-SUFFIX = ("vertical 9:19.5 phone wallpaper composition, high detail, clean edges, no text, no letters, "
-          "no logo, no watermark, no signature, no brand, no people's faces")
+SUFFIX = ("tall vertical phone wallpaper, one single image, highly detailed, clean composition, "
+          "no text, no lettering, no logos, no watermark")
+LIGHT_WORDS = {"night", "moon", "moonlight", "moonlit", "dusk", "dawn", "sunset", "sunrise", "twilight", "golden",
+               "hour", "noon", "midday", "fog", "foggy", "mist", "misty", "storm", "stormy", "rain", "rainy", "glow",
+               "glowing", "studio", "neon", "starry", "stars", "aurora", "eclipse", "lit", "light", "lights",
+               "backlit", "sun", "sunlight", "sunbeams", "rays", "overcast", "dark", "darkness", "black", "evening",
+               "lamplight", "lantern", "bioluminescent", "snow", "snowy", "lightning", "blue"}
+COLOUR_WORDS = {"red", "orange", "amber", "gold", "golden", "yellow", "green", "emerald", "teal", "turquoise", "cyan",
+                "blue", "navy", "indigo", "violet", "purple", "lavender", "lilac", "magenta", "pink", "rose", "peach",
+                "coral", "terracotta", "beige", "cream", "white", "black", "grey", "silver", "charcoal", "pastel",
+                "colourful", "colours", "colour", "rainbow", "sage", "caramel", "copper", "crimson", "earth",
+                "monochrome", "duotone", "jewel", "iridescent", "holographic", "chrome", "candy", "lavender",
+                "sunflowers", "tulips", "cherry", "maple", "autumn", "neon", "spectrum"}
 NEGATIVE = ("text, letters, numbers, logo, brand, badge, emblem, watermark, signature, frame, border, "
             "real person, celebrity, copyrighted character, deformed, blurry, jpeg artifacts")
 
@@ -556,12 +568,19 @@ def build() -> list[dict]:
             palette, palette_tag = PALETTES[(i * 5 + c_index * 2) % len(PALETTES)]
             style = styles[(i + c_index) % len(styles)]
             parts = [subject]
+            words = set(re.findall(r"[a-z]+", subject.lower()))
             if amoled:
                 parts.append("on a pure true-black #000000 background, most of the frame pure black, deep blacks")
-                tags = ["amoled", "dark", palette_tag]
+                tags = ["amoled", "dark"]
             else:
-                parts += [light, palette]
-                tags = [light_tag, palette_tag]
+                tags = []
+                # the subject already sets the light or the colours: do not contradict it
+                if not words & LIGHT_WORDS:
+                    parts.append(light)
+                    tags.append(light_tag)
+                if not words & COLOUR_WORDS:
+                    parts.append(palette)
+                    tags.append(palette_tag)
             if depth:
                 parts.append("subject placed in the lower two thirds of the frame, top third calm and empty with "
                              "no detail so a clock can sit there")
@@ -569,7 +588,7 @@ def build() -> list[dict]:
             items.append({
                 "id": f"w{len(items) + 1:04d}",
                 "category": category,
-                "tags": sorted(set(tags + [style.split()[0].lower()])),
+                "tags": sorted(set(tags or [category])),
                 "collections": ["depth"] if depth else [],
                 "pro": i % 4 != 1,  # one in four free, spread through every category
                 "prompt": ", ".join(parts),
