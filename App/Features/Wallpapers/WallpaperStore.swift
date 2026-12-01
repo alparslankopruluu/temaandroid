@@ -30,13 +30,18 @@ import UIKit
     /// `WallpaperMotionStore`, whose `defaultRecipe` every Live Photo export reads.
     @ObservationIgnored private let onRecipe: (@MainActor (String) -> Void)?
     @ObservationIgnored private var lastFetch: Date?
+    /// Set after a fetch whose response carried a `Date` header; corrects a device clock moved by more than a day.
+    private var serverTime: WallpaperServerTime?
+    @ObservationIgnored private let uptime: () -> TimeInterval
     @ObservationIgnored private var didLoadCache = false
     static let favoritesKey = "wallpaper-favorites"
 
     init(provider: (any WallpaperManifestProviding)?, images: WallpaperImageCache = .shared,
          saver: any WallpaperPhotoSaving = WallpaperPhotoSaver(), defaults: UserDefaults = .standard,
          now: @escaping () -> Date = { LockScreenClock.displayDate(.now) },
-         onRecipe: (@MainActor (String) -> Void)? = nil) {
+         onRecipe: (@MainActor (String) -> Void)? = nil,
+         uptime: @escaping () -> TimeInterval = { ProcessInfo.processInfo.systemUptime }) {
+        self.uptime = uptime
         self.provider = provider
         self.onRecipe = onRecipe
         self.images = images
@@ -51,13 +56,15 @@ import UIKit
                        onRecipe: { WallpaperMotionStore.shared.setRemoteRecipe($0) })
     }
 
-    var today: WallpaperDay { WallpaperDay(date: now()) }
+    var today: WallpaperDay {
+        WallpaperDay(date: WallpaperClock.effectiveDate(device: now(), server: serverTime, uptime: uptime()))
+    }
     var visibleItems: [WallpaperItem] { WallpaperRules.visible(manifest?.items ?? [], on: today) }
     var todaysItem: WallpaperItem? { WallpaperRules.todays(manifest?.items ?? [], on: today) }
     var depthItems: [WallpaperItem] { WallpaperRules.depth(manifest?.items ?? [], on: today) }
 
     func isLocked(_ item: WallpaperItem, isPro: Bool) -> Bool {
-        WallpaperRules.isLocked(item, isPro: isPro, on: today)
+        WallpaperRules.isLocked(item, isPro: isPro, todays: todaysItem)
     }
 
     /// Shows the disk copy at once, then fetches unless a fetch succeeded in the last 15 minutes.
@@ -76,6 +83,7 @@ import UIKit
         if manifest == nil { phase = .loading }
         do {
             let fresh = try await provider.fetch()
+            serverTime = await provider.lastServerTime() ?? serverTime
             apply(fresh)
             isOffline = false
             lastFetch = now()
@@ -87,7 +95,10 @@ import UIKit
     }
 
     /// Test and preview entry: install a manifest without a provider.
-    func install(_ manifest: WallpaperManifest) { apply(manifest) }
+    func install(_ manifest: WallpaperManifest, serverTime: WallpaperServerTime? = nil) {
+        if let serverTime { self.serverTime = serverTime }
+        apply(manifest)
+    }
 
     func toggleFavorite(_ id: String) {
         if favorites.remove(id) == nil {

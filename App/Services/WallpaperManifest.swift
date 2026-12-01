@@ -25,8 +25,16 @@ struct WallpaperDay: Hashable, Comparable, Sendable, Codable {
         self.init(year: year, month: month, day: day)
     }
 
+    /// Gregorian in the device's time zone. Manifest dates are Gregorian, so day maths never uses the user's
+    /// own calendar (Buddhist in Thailand, Japanese era years), which would put every drop centuries away.
+    static var localCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        return calendar
+    }
+
     /// The local day `date` falls on in `calendar`.
-    init(date: Date, calendar: Calendar = .current) {
+    init(date: Date, calendar: Calendar = WallpaperDay.localCalendar) {
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
         year = parts.year ?? 1970
         month = parts.month ?? 1
@@ -34,6 +42,18 @@ struct WallpaperDay: Hashable, Comparable, Sendable, Codable {
     }
 
     var text: String { String(format: "%04d-%02d-%02d", year, month, day) }
+
+    /// Days since 1970-01-01 (proleptic Gregorian); never negative for valid manifest days.
+    var dayNumber: Int {
+        // Howard Hinnant's days_from_civil.
+        let y = month <= 2 ? year - 1 : year
+        let era = y / 400
+        let yoe = y - era * 400
+        let mp = (month + 9) % 12
+        let doy = (153 * mp + 2) / 5 + day - 1
+        let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy
+        return max(0, era * 146_097 + doe - 719_468)
+    }
 
     static func < (lhs: WallpaperDay, rhs: WallpaperDay) -> Bool {
         (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
