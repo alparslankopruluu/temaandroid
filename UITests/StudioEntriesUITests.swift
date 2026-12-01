@@ -33,17 +33,28 @@ final class StudioEntriesUITests: XCTestCase {
         app.swipeDown()
 
         library.tap()
-        // A 404 manifest must end in the empty state with a retry, never an endless spinner.
+        // The library ends in one of two states, never an endless spinner: the live manifest with exactly one
+        // Today's wallpaper, or (no manifest, offline, 404) the empty state with a retry.
         let retry = app.buttons["Try again"]
-        XCTAssertTrue(retry.waitForExistence(timeout: 30))
-        XCTAssertFalse(app.buttons["wallpaper.today"].exists)
-        shoot("library-404", app)
-        retry.tap()
-        XCTAssertTrue(retry.waitForExistence(timeout: 30))
-        // Pushed with the navigation bar hidden, the library shows its own Close button that pops back.
-        app.buttons["Close"].firstMatch.tap()
+        let today = app.buttons["wallpaper.today"]
+        let deadline = Date().addingTimeInterval(30)
+        while Date() < deadline, !retry.exists, !today.exists { usleep(250_000) }
+        let loaded = today.exists
+        XCTAssertTrue(loaded || retry.exists, "the library settles on content or the empty state")
+        shoot(loaded ? "library-live" : "library-404", app)
+        if !loaded {
+            retry.tap()
+            XCTAssertTrue(retry.waitForExistence(timeout: 30))
+        }
+        // Pushed with the navigation bar hidden, the library shows its own Close button that pops back. With live
+        // content the header can scroll under the Today card, so return to the top before tapping it.
+        let libraryClose = app.buttons.matching(identifier: "xmark").firstMatch
+        for _ in 0..<3 where !libraryClose.isHittable { app.swipeDown() }
+        libraryClose.tap()
         XCTAssertTrue(app.buttons["discover.wallpapers"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["discover.today"].exists, "Discover hides the Today card without a manifest")
+        XCTAssertEqual(app.buttons["discover.today"].waitForExistence(timeout: 3), loaded,
+                       "Discover shows the Today card only when the manifest loaded")
+        if loaded { shoot("discover-today", app) }
 
         let ai = app.buttons["discover.aiStudio"]
         XCTAssertTrue(ai.waitForExistence(timeout: 5))

@@ -252,6 +252,9 @@ struct WallpaperTodayCard: View {
             }
             .frame(height: 400)
             .clipShape(RoundedRectangle(cornerRadius: Design.radius))
+            // clipShape clips drawing only: without this the filled image's overflow took taps (and the header's
+            // Close button) far outside the 400 pt card.
+            .contentShape(RoundedRectangle(cornerRadius: Design.radius))
             .overlay(RoundedRectangle(cornerRadius: Design.radius).stroke(.white.opacity(0.08)))
         }
         .buttonStyle(.plain)
