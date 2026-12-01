@@ -22,7 +22,17 @@ parity build; these changes are local and require fresh release validation befor
 can be considered. Its replacement upload key becomes valid on 2026-09-25 at 16:14 UTC. Play
 setup and RevenueCat service credentials remain release gates.
 
-## iOS 1.0.4 (M6, in progress)
+## iOS 1.0.5 (M7, release candidate)
+
+- 4K wallpaper library: a new wallpaper every day (free for everyone on its day), categories, colour filter, a Depth collection, favourites, one-tap Save to Photos. Images are 1789×3876 HEIC (9:19.5) with 540×1170 JPEG thumbnails, served by a Cloudflare Workers static-assets site (`content-worker/`, built by `scripts/wallpapers/`, QA in `docs/qa/wallpaper-content-pipeline.md`).
+- AI Studio (Pro, 20 wallpapers a month): subject, style and mood picks only, no free text; the Worker lives in `ai-worker/`.
+- Dynamic Island art: accessories drawn around the island at this iPhone's exact pixel size, from Discover, a library wallpaper or an AI result.
+- Live Photos use a new camera-style format; after a save the app asks "Did your wallpaper move?" and re-saves a compatibility version if not. The manifest's `livePhotoRecipe` sets the default recipe remotely.
+- Still saves show the setup steps with Open Photos. The paywall benefits name the library and AI Studio.
+- Build settings: `WALLPAPER_MANIFEST_URL` and `AI_STUDIO_BASE_URL` (both Debug and Release). The icon-profile installer is held out of 1.0.5 (see `docs/decisions.md`).
+- Metadata: `python3 scripts/m7d-metadata.py` writes What's New and promotional text to `metadata/version/1.0.5/`.
+
+## iOS 1.0.4 (M6)
 
 1.0.3 (8) is live; its source was never pushed, so this branch rebuilds the 1.0.3 store promises and adds the monetization work. Version `1.0.4 (9)`. App Store Connect (2026-10-23, user-approved): yearly USD 29.99 in 175 territories and a 3-day free trial on yearly, both from 2026-10-24; a USD 49.99 lifetime non-consumable (`com.screenmotion.pro.lifetime`, RevenueCat `$rc_lifetime` in `pro`); version 1.0.4 with 22-locale metadata, header and search-result videos; a Halloween in-app event (25 Oct – 1 Nov, 10 locales, `screenmotion://discover/halloween`).
 
