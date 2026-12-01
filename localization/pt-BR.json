@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "O Safari não baixou o perfil. Comece de novo e deixe o Safari aberto por um momento.",
   "icontheme.profile.name": "Ícones do ScreenMotion",
   "icontheme.profile.description": "Ícones da Tela de Início do ScreenMotion. Remover este perfil remove os ícones.",
-  "icontheme.profile.consent": "Este perfil só adiciona ícones da Tela de Início que abrem seus apps. Não contém certificados, VPN nem gerenciamento de dispositivo."
+  "icontheme.profile.consent": "Este perfil só adiciona ícones da Tela de Início que abrem seus apps. Não contém certificados, VPN nem gerenciamento de dispositivo.",
+  "package.installOneTap": "Instalar com um toque"
 }

@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari hat das Profil nicht geladen. Starte neu und lass Safari kurz geöffnet.",
   "icontheme.profile.name": "ScreenMotion-Symbole",
   "icontheme.profile.description": "Home-Bildschirm-Symbole von ScreenMotion. Wenn du das Profil entfernst, verschwinden die Symbole.",
-  "icontheme.profile.consent": "Dieses Profil fügt nur Home-Bildschirm-Symbole hinzu, die deine Apps öffnen. Es enthält keine Zertifikate, kein VPN und keine Geräteverwaltung."
+  "icontheme.profile.consent": "Dieses Profil fügt nur Home-Bildschirm-Symbole hinzu, die deine Apps öffnen. Es enthält keine Zertifikate, kein VPN und keine Geräteverwaltung.",
+  "package.installOneTap": "Mit einem Tippen installieren"
 }

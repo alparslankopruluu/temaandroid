@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari didn’t download the profile. Start again and keep Safari open for a moment.",
   "icontheme.profile.name": "ScreenMotion Icons",
   "icontheme.profile.description": "Home Screen icons from ScreenMotion. Removing this profile removes the icons.",
-  "icontheme.profile.consent": "This profile only adds Home Screen icons that open your apps. It contains no certificates, VPN or device management."
+  "icontheme.profile.consent": "This profile only adds Home Screen icons that open your apps. It contains no certificates, VPN or device management.",
+  "package.installOneTap": "Install in one tap"
 }

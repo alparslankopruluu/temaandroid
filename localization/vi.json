@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari chưa tải hồ sơ. Hãy bắt đầu lại và để Safari mở trong giây lát.",
   "icontheme.profile.name": "Biểu tượng ScreenMotion",
   "icontheme.profile.description": "Biểu tượng Màn hình chính từ ScreenMotion. Xóa hồ sơ này sẽ xóa các biểu tượng.",
-  "icontheme.profile.consent": "Hồ sơ này chỉ thêm biểu tượng Màn hình chính mở ứng dụng của bạn. Không có chứng chỉ, VPN hay quản lý thiết bị."
+  "icontheme.profile.consent": "Hồ sơ này chỉ thêm biểu tượng Màn hình chính mở ứng dụng của bạn. Không có chứng chỉ, VPN hay quản lý thiết bị.",
+  "package.installOneTap": "Cài đặt chỉ với một chạm"
 }

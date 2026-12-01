@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari 沒有下載描述檔。請重新開始，並讓 Safari 保持開啟片刻。",
   "icontheme.profile.name": "ScreenMotion 圖像",
   "icontheme.profile.description": "來自 ScreenMotion 的主畫面圖像。移除此描述檔會同時移除圖像。",
-  "icontheme.profile.consent": "此描述檔只加入用來打開 App 的主畫面圖像，不含憑證、VPN 或裝置管理。"
+  "icontheme.profile.consent": "此描述檔只加入用來打開 App 的主畫面圖像，不含憑證、VPN 或裝置管理。",
+  "package.installOneTap": "一鍵安裝"
 }

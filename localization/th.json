@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari ไม่ได้ดาวน์โหลดโปรไฟล์ เริ่มใหม่แล้วเปิด Safari ค้างไว้สักครู่",
   "icontheme.profile.name": "ไอคอน ScreenMotion",
   "icontheme.profile.description": "ไอคอนหน้าจอโฮมจาก ScreenMotion การลบโปรไฟล์นี้จะลบไอคอนด้วย",
-  "icontheme.profile.consent": "โปรไฟล์นี้เพิ่มเฉพาะไอคอนหน้าจอโฮมที่เปิดแอปของคุณ ไม่มีใบรับรอง VPN หรือการจัดการอุปกรณ์"
+  "icontheme.profile.consent": "โปรไฟล์นี้เพิ่มเฉพาะไอคอนหน้าจอโฮมที่เปิดแอปของคุณ ไม่มีใบรับรอง VPN หรือการจัดการอุปกรณ์",
+  "package.installOneTap": "ติดตั้งในแตะเดียว"
 }

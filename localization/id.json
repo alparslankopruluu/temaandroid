@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari tidak mengunduh profil. Mulai lagi dan biarkan Safari terbuka sebentar.",
   "icontheme.profile.name": "Ikon ScreenMotion",
   "icontheme.profile.description": "Ikon Layar Utama dari ScreenMotion. Menghapus profil ini menghapus ikonnya.",
-  "icontheme.profile.consent": "Profil ini hanya menambahkan ikon Layar Utama yang membuka app Anda. Tanpa sertifikat, VPN, atau manajemen perangkat."
+  "icontheme.profile.consent": "Profil ini hanya menambahkan ikon Layar Utama yang membuka app Anda. Tanpa sertifikat, VPN, atau manajemen perangkat.",
+  "package.installOneTap": "Pasang dengan sekali ketuk"
 }

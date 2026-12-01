@@ -29,7 +29,7 @@ setup and RevenueCat service credentials remain release gates.
 - Dynamic Island art: accessories drawn around the island at this iPhone's exact pixel size, from Discover, a library wallpaper or an AI result.
 - Live Photos use a new camera-style format; after a save the app asks "Did your wallpaper move?" and re-saves a compatibility version if not. The manifest's `livePhotoRecipe` sets the default recipe remotely.
 - Still saves show the setup steps with Open Photos. The paywall benefits name the library and AI Studio.
-- Build settings: `WALLPAPER_MANIFEST_URL` and `AI_STUDIO_BASE_URL` (both Debug and Release). The icon-profile installer is held out of 1.0.5 (see `docs/decisions.md`).
+- Build settings: `WALLPAPER_MANIFEST_URL` and `AI_STUDIO_BASE_URL` (both Debug and Release). One-tap icon themes install a whole pack through a configuration profile (Package → Install in one tap; Shortcuts guide kept as the fallback; `features.iconThemes` switches it off remotely; App Review risk accepted by the owner, see `docs/decisions.md`).
 - Metadata: `python3 scripts/m7d-metadata.py` writes What's New and promotional text to `metadata/version/1.0.5/`.
 
 ## iOS 1.0.4 (M6)

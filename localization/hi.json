@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari ने प्रोफ़ाइल डाउनलोड नहीं की। फिर से शुरू करें और Safari को कुछ पल खुला रखें।",
   "icontheme.profile.name": "ScreenMotion आइकन",
   "icontheme.profile.description": "ScreenMotion के होम स्क्रीन आइकन। यह प्रोफ़ाइल हटाने पर आइकन हट जाते हैं।",
-  "icontheme.profile.consent": "यह प्रोफ़ाइल सिर्फ़ आपके ऐप खोलने वाले होम स्क्रीन आइकन जोड़ती है। इसमें कोई सर्टिफ़िकेट, VPN या डिवाइस प्रबंधन नहीं है।"
+  "icontheme.profile.consent": "यह प्रोफ़ाइल सिर्फ़ आपके ऐप खोलने वाले होम स्क्रीन आइकन जोड़ती है। इसमें कोई सर्टिफ़िकेट, VPN या डिवाइस प्रबंधन नहीं है।",
+  "package.installOneTap": "एक टैप में इंस्टॉल करें"
 }

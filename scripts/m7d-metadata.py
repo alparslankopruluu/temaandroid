@@ -5,7 +5,7 @@
     python3 scripts/m7d-metadata.py
 
 Local preparation only; applying to App Store Connect is a separate approved `asc metadata apply`.
-Only `whatsNew` and `promotionalText` change; description, keywords and URLs stay as they are. The closing
+`whatsNew`, `promotionalText` and the description's icon-pack line change; keywords and URLs stay as they are. The closing
 "fixes" line is reused from 1.0.4. The motion bullet says only what is true today: the format is new, and the app
 asks and offers another version. It claims nothing about whether the format moves. Idempotent.
 """
@@ -151,14 +151,71 @@ T = {
   "全新 Pro 頁面、免費試用結束前的提醒，以及清楚的設定步驟。"]),
 }
 
+# One-tap icon themes (owner decision 2026-12-01): a What's New bullet after the Dynamic Island one, and the
+# description's icon-pack line (the one starting with a bullet and naming 24 icons) rewritten to match.
+ICONS = {
+"en-US": ("One-tap icon themes: install a whole icon pack at once (Pro).",
+  "• Icon packs: 4 coordinated sets of 24 icons, installed in one tap or set up with Shortcuts."),
+"ar-SA": ("سمات أيقونات بنقرة واحدة: ثبّت حزمة أيقونات كاملة دفعة واحدة (Pro).",
+  "• حزم الأيقونات: 4 مجموعات متناسقة من 24 أيقونة، تُثبَّت بنقرة واحدة أو باستخدام الاختصارات."),
+"da": ("Symboltemaer med ét tryk: installer en hel symbolpakke på én gang (Pro).",
+  "• Symbolpakker: 4 afstemte sæt med 24 symboler, der installeres med ét tryk eller via Genveje."),
+"de-DE": ("Symbol-Themes mit einem Tippen: Installiere ein ganzes Symbolpaket auf einmal (Pro).",
+  "• Symbolpakete: 4 aufeinander abgestimmte Sets mit je 24 Symbolen, mit einem Tippen installiert oder über Kurzbefehle eingerichtet."),
+"es-ES": ("Temas de iconos con un toque: instala un pack de iconos completo de una vez (Pro).",
+  "• Packs de iconos: 4 conjuntos coordinados de 24 iconos que se instalan con un toque o se configuran con Atajos."),
+"fr-FR": ("Thèmes d’icônes en un geste : installe un pack d’icônes entier d’un coup (Pro).",
+  "• Packs d’icônes : 4 ensembles coordonnés de 24 icônes, installés en un geste ou configurés avec Raccourcis."),
+"hi": ("एक टैप में आइकन थीम: पूरा आइकन पैक एक साथ इंस्टॉल करें (Pro)।",
+  "• आइकन पैक: 24 आइकन के 4 मेल खाते सेट, जिन्हें एक टैप में इंस्टॉल करें या शॉर्टकट्स से सेट करें।"),
+"id": ("Tema ikon sekali ketuk: pasang satu paket ikon lengkap sekaligus (Pro).",
+  "• Paket ikon: 4 set serasi berisi 24 ikon, dipasang dengan sekali ketuk atau diatur dengan Pintasan."),
+"it": ("Temi di icone con un tocco: installa un intero pacchetto di icone in una volta (Pro).",
+  "• Pacchetti di icone: 4 set coordinati da 24 icone, da installare con un tocco o impostare con Comandi Rapidi."),
+"ja": ("ワンタップのアイコンテーマ：アイコンパックをまとめてインストール（Pro）。",
+  "• アイコンパック：24個のアイコンからなる統一感のある4セット。ワンタップでインストール、またはショートカットで設定できます。"),
+"ko": ("한 번에 설치하는 아이콘 테마: 아이콘 팩 전체를 한꺼번에 설치(Pro).",
+  "• 아이콘 팩: 24개 아이콘으로 구성된 4가지 통일된 세트를 한 번에 설치하거나 단축어로 설정합니다."),
+"nl-NL": ("Symboolthema’s met één tik: installeer een heel symboolpakket in één keer (Pro).",
+  "• Symboolpakketten: 4 op elkaar afgestemde sets van 24 symbolen, met één tik geïnstalleerd of ingesteld met Opdrachten."),
+"no": ("Symboltemaer med ett trykk: installer en hel symbolpakke på én gang (Pro).",
+  "• Symbolpakker: 4 samkjørte sett med 24 symboler, som installeres med ett trykk eller settes opp med Snarveier."),
+"pl": ("Motywy ikon jednym stuknięciem: zainstaluj cały pakiet ikon naraz (Pro).",
+  "• Pakiety ikon: 4 spójne zestawy po 24 ikony, instalowane jednym stuknięciem lub ustawiane za pomocą Skrótów."),
+"pt-BR": ("Temas de ícones com um toque: instale um pacote de ícones inteiro de uma vez (Pro).",
+  "• Pacotes de ícones: 4 conjuntos coordenados de 24 ícones, instalados com um toque ou configurados com o app Atalhos."),
+"ru": ("Темы значков в одно касание: установите весь набор значков сразу (Pro).",
+  "• Наборы значков: 4 согласованных набора по 24 значка, которые устанавливаются в одно касание или через «Команды»."),
+"sv": ("Symbolteman med ett tryck: installera ett helt symbolpaket på en gång (Pro).",
+  "• Symbolpaket: 4 samordnade set med 24 symboler, som installeras med ett tryck eller ställs in via Genvägar."),
+"th": ("ธีมไอคอนในแตะเดียว: ติดตั้งชุดไอคอนทั้งชุดได้ในครั้งเดียว (Pro)",
+  "• ชุดไอคอน: 4 ชุดที่เข้ากัน ชุดละ 24 ไอคอน ติดตั้งได้ในแตะเดียวหรือตั้งค่าผ่านคำสั่งลัด"),
+"tr": ("Tek dokunuşla simge temaları: bütün bir simge paketini tek seferde yükle (Pro).",
+  "• Simge paketleri: 24 simgeden oluşan 4 uyumlu set, tek dokunuşla yüklenir ya da Kestirmeler ile ayarlanır."),
+"vi": ("Chủ đề biểu tượng chỉ với một chạm: cài cả gói biểu tượng cùng lúc (Pro).",
+  "• Gói biểu tượng: 4 bộ đồng bộ gồm 24 biểu tượng, cài đặt chỉ với một chạm hoặc thiết lập bằng Phím tắt."),
+"zh-Hans": ("一键图标主题：一次安装整套图标（Pro）。",
+  "• 图标包：4 套风格统一的图标，每套 24 个，可一键安装，也可通过“快捷指令”设置。"),
+"zh-Hant": ("一鍵圖示主題：一次安裝整套圖示（Pro）。",
+  "• 圖示包：4 套風格一致的圖示，每套 24 個，可一鍵安裝，也可透過「捷徑」設定。"),
+}
+
 files = {p.stem: p for p in target.glob("*.json")}
-assert set(files) == set(T), set(files) ^ set(T)
+assert set(files) == set(T) == set(ICONS), set(files) ^ set(T) ^ set(ICONS)
 for locale, (promo, bullets) in T.items():
     assert len(promo) <= 170, (locale, len(promo))
     assert len(bullets) == 5, locale
     fixes = json.loads((previous / f"{locale}.json").read_text())["whatsNew"].split("\n")[-1]
     data = json.loads(files[locale].read_text())
+    icons_bullet, icons_line = ICONS[locale]
+    bullets = bullets[:3] + [icons_bullet] + bullets[3:]
     data["whatsNew"] = "\n".join([f"• {b}" for b in bullets] + [fixes])
+    lines = data["description"].split("\n")
+    matches = [i for i, line in enumerate(lines) if line.startswith("•") and "24" in line]
+    assert len(matches) == 1, (locale, "icon-pack line")
+    lines[matches[0]] = icons_line
+    data["description"] = "\n".join(lines)
+    assert len(data["description"]) <= 4000, locale
     assert len(data["whatsNew"]) <= 4000, locale
     data["promotionalText"] = promo
     files[locale].write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")

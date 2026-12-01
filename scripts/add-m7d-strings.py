@@ -116,6 +116,13 @@ S = {
  "vi": "Hãy khôi phục giao dịch mua rồi thử lại. Lần thử này không bị tính.",
  "zh-Hans": "请恢复购买项目后重试。这次尝试不计入次数。",
  "zh-Hant": "請回復購買項目後再試一次。這次嘗試不計入次數。"},
+"package.installOneTap": {
+ "en": "Install in one tap", "ar": "التثبيت بنقرة واحدة", "da": "Installer med ét tryk", "de": "Mit einem Tippen installieren",
+ "es": "Instalar con un toque", "fr": "Installer en un geste", "hi": "एक टैप में इंस्टॉल करें", "id": "Pasang dengan sekali ketuk",
+ "it": "Installa con un tocco", "ja": "ワンタップでインストール", "ko": "한 번에 설치", "nb": "Installer med ett trykk",
+ "nl": "Installeer met één tik", "pl": "Zainstaluj jednym stuknięciem", "pt-BR": "Instalar com um toque", "ru": "Установить в одно касание",
+ "sv": "Installera med ett tryck", "th": "ติดตั้งในแตะเดียว", "tr": "Tek dokunuşla yükle", "vi": "Cài đặt chỉ với một chạm",
+ "zh-Hans": "一键安装", "zh-Hant": "一鍵安裝"},
 "pro.benefit.library": {
  "en": "The full 4K library, new wallpapers every day", "ar": "مكتبة 4K كاملة، وخلفيات جديدة كل يوم",
  "da": "Hele 4K-biblioteket med nye baggrunde hver dag", "de": "Die ganze 4K-Bibliothek, jeden Tag neue Hintergründe",

@@ -322,4 +322,9 @@ private final class FakeServer: ProfileServing, @unchecked Sendable {
         return delivered
     }
     func stop() {}
+
+    @MainActor func testInfoPlistDeclaresEveryQueryScheme() {
+        let declared = Bundle.main.object(forInfoDictionaryKey: "LSApplicationQueriesSchemes") as? [String]
+        XCTAssertEqual(declared, IconThemeAppTable.querySchemes, "App/Info.plist must list exactly the table's schemes")
+    }
 }

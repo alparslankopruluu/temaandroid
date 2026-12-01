@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari profili indirmedi. Baştan başla ve Safari’yi bir süre açık tut.",
   "icontheme.profile.name": "ScreenMotion Simgeleri",
   "icontheme.profile.description": "ScreenMotion’dan ana ekran simgeleri. Bu profili kaldırmak simgeleri de kaldırır.",
-  "icontheme.profile.consent": "Bu profil yalnızca uygulamalarını açan ana ekran simgeleri ekler. Sertifika, VPN veya aygıt yönetimi içermez."
+  "icontheme.profile.consent": "Bu profil yalnızca uygulamalarını açan ana ekran simgeleri ekler. Sertifika, VPN veya aygıt yönetimi içermez.",
+  "package.installOneTap": "Tek dokunuşla yükle"
 }

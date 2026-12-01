@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari nie pobrało profilu. Zacznij od nowa i zostaw Safari otwarte na chwilę.",
   "icontheme.profile.name": "Ikony ScreenMotion",
   "icontheme.profile.description": "Ikony ekranu początkowego od ScreenMotion. Usunięcie profilu usuwa ikony.",
-  "icontheme.profile.consent": "Ten profil dodaje tylko ikony ekranu początkowego otwierające Twoje aplikacje. Nie zawiera certyfikatów, VPN ani zarządzania urządzeniem."
+  "icontheme.profile.consent": "Ten profil dodaje tylko ikony ekranu początkowego otwierające Twoje aplikacje. Nie zawiera certyfikatów, VPN ani zarządzania urządzeniem.",
+  "package.installOneTap": "Zainstaluj jednym stuknięciem"
 }

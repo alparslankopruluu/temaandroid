@@ -53,6 +53,51 @@ final class StudioEntriesUITests: XCTestCase {
         shoot("ai-studio", app)
     }
 
+    /// Package → Install in one tap → the icon theme screen. Stops before anything opens Safari: without Pro the
+    /// install button shows the paywall, which is closed again; no profile is served or installed.
+    @MainActor func testIconThemeInstallFlowUpToSafari() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-welcome", "NO", "-launch-paywall", "NO"]
+        app.launch()
+        let start = app.buttons["startExploring"]
+        if start.waitForExistence(timeout: 5) { start.tap() }
+        let close = app.buttons["action.close"]
+        if close.waitForExistence(timeout: 12) {
+            for _ in 0..<3 where close.exists {
+                close.tap()
+                _ = close.waitForNonExistence(timeout: 3)
+            }
+        }
+        XCTAssertTrue(app.buttons["featuredTheme"].waitForExistence(timeout: 8))
+        // The PRO button shows only without Pro; with Pro the install button would hand off to Safari.
+        let isFree = app.buttons["proButton"].exists
+        let package = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Underwater")).firstMatch
+        for _ in 0..<12 where !package.isHittable { app.swipeUp() }
+        package.tap()
+        let oneTap = app.buttons["package.installOneTap"]
+        XCTAssertTrue(oneTap.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Set up your icons"].exists, "the Shortcuts guide stays as the fallback")
+        shoot("package-one-tap", app)
+        oneTap.tap()
+        XCTAssertTrue(app.staticTexts["All your icons in one go"].waitForExistence(timeout: 5))
+        sleep(2)
+        shoot("icontheme-top", app)
+        app.swipeUp()
+        shoot("icontheme-steps", app)
+        app.swipeUp()
+        app.swipeUp()
+        shoot("icontheme-fallback", app)
+        let install = app.buttons.containing(NSPredicate(format: "label BEGINSWITH %@", "Install icons")).firstMatch
+        XCTAssertTrue(install.waitForExistence(timeout: 5))
+        guard isFree else { return }
+        install.tap()
+        // Not Pro on this simulator: the paywall opens instead of Safari.
+        XCTAssertTrue(app.buttons["action.close"].waitForExistence(timeout: 12))
+        sleep(1)
+        shoot("icontheme-install-paywall", app)
+        app.buttons["action.close"].tap()
+    }
+
     @MainActor private func shoot(_ name: String, _ app: XCUIApplication) {
         let screenshot = XCUIScreen.main.screenshot()
         let attachment = XCTAttachment(screenshot: screenshot)

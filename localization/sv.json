@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari hämtade inte profilen. Börja om och håll Safari öppet en stund.",
   "icontheme.profile.name": "ScreenMotion-ikoner",
   "icontheme.profile.description": "Hemskärmsikoner från ScreenMotion. Tar du bort profilen försvinner ikonerna.",
-  "icontheme.profile.consent": "Profilen lägger bara till hemskärmsikoner som öppnar dina appar. Den innehåller inga certifikat, VPN eller enhetshantering."
+  "icontheme.profile.consent": "Profilen lägger bara till hemskärmsikoner som öppnar dina appar. Den innehåller inga certifikat, VPN eller enhetshantering.",
+  "package.installOneTap": "Installera med ett tryck"
 }

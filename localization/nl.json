@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari heeft het profiel niet gedownload. Begin opnieuw en houd Safari even open.",
   "icontheme.profile.name": "ScreenMotion-iconen",
   "icontheme.profile.description": "Beginschermiconen van ScreenMotion. Verwijder je dit profiel, dan verdwijnen de iconen.",
-  "icontheme.profile.consent": "Dit profiel voegt alleen beginschermiconen toe die je apps openen. Het bevat geen certificaten, VPN of apparaatbeheer."
+  "icontheme.profile.consent": "Dit profiel voegt alleen beginschermiconen toe die je apps openen. Het bevat geen certificaten, VPN of apparaatbeheer.",
+  "package.installOneTap": "Installeer met één tik"
 }

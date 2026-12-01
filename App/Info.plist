@@ -33,6 +33,50 @@
 	<false/>
 	<key>NSCameraUsageDescription</key>
 	<string>Record a short clip to turn into a Live Photo wallpaper.</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>whatsapp</string>
+		<string>sms</string>
+		<string>tg</string>
+		<string>fb-messenger</string>
+		<string>message</string>
+		<string>googlegmail</string>
+		<string>ms-outlook</string>
+		<string>x-web-search</string>
+		<string>googlechrome</string>
+		<string>firefox</string>
+		<string>instagram</string>
+		<string>snapchat</string>
+		<string>photos-redirect</string>
+		<string>googlephotos</string>
+		<string>music</string>
+		<string>spotify</string>
+		<string>youtubemusic</string>
+		<string>calshow</string>
+		<string>googlecalendar</string>
+		<string>maps</string>
+		<string>comgooglemaps</string>
+		<string>waze</string>
+		<string>mobilenotes</string>
+		<string>notion</string>
+		<string>x-apple-reminderkit</string>
+		<string>todoist</string>
+		<string>shareddocuments</string>
+		<string>googledrive</string>
+		<string>itms-apps</string>
+		<string>com.amazon.mobile.shopping</string>
+		<string>ibooks</string>
+		<string>kindle</string>
+		<string>x-apple-health</string>
+		<string>youtube</string>
+		<string>nflx</string>
+		<string>videos</string>
+		<string>googletranslate</string>
+		<string>duolingo</string>
+		<string>pinterest</string>
+		<string>snssdk1233</string>
+		<string>twitter</string>
+	</array>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>The camera records sound with video. ScreenMotion does not keep the sound in your Live Photo.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "لم يقم Safari بتنزيل ملف التعريف. ابدأ من جديد وأبقِ Safari مفتوحًا لحظة.",
   "icontheme.profile.name": "أيقونات ScreenMotion",
   "icontheme.profile.description": "أيقونات الشاشة الرئيسية من ScreenMotion. إزالة ملف التعريف تزيل الأيقونات.",
-  "icontheme.profile.consent": "يضيف ملف التعريف هذا أيقونات للشاشة الرئيسية تفتح تطبيقاتك فقط. لا يحتوي على شهادات أو VPN أو إدارة للجهاز."
+  "icontheme.profile.consent": "يضيف ملف التعريف هذا أيقونات للشاشة الرئيسية تفتح تطبيقاتك فقط. لا يحتوي على شهادات أو VPN أو إدارة للجهاز.",
+  "package.installOneTap": "التثبيت بنقرة واحدة"
 }

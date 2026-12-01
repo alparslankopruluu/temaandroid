@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safariがプロファイルをダウンロードしませんでした。もう一度始めて、少しの間Safariを開いたままにしてください。",
   "icontheme.profile.name": "ScreenMotionアイコン",
   "icontheme.profile.description": "ScreenMotionのホーム画面アイコン。このプロファイルを削除するとアイコンも消えます。",
-  "icontheme.profile.consent": "このプロファイルはアプリを開くホーム画面アイコンを追加するだけです。証明書、VPN、デバイス管理は含まれません。"
+  "icontheme.profile.consent": "このプロファイルはアプリを開くホーム画面アイコンを追加するだけです。証明書、VPN、デバイス管理は含まれません。",
+  "package.installOneTap": "ワンタップでインストール"
 }

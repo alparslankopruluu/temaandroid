@@ -502,5 +502,6 @@
   "icontheme.error.timeout": "Safari non ha scaricato il profilo. Ricomincia e lascia Safari aperto per un momento.",
   "icontheme.profile.name": "Icone ScreenMotion",
   "icontheme.profile.description": "Icone della schermata Home di ScreenMotion. Rimuovendo il profilo si rimuovono le icone.",
-  "icontheme.profile.consent": "Questo profilo aggiunge solo icone Home che aprono le tue app. Non contiene certificati, VPN né gestione del dispositivo."
+  "icontheme.profile.consent": "Questo profilo aggiunge solo icone Home che aprono le tue app. Non contiene certificati, VPN né gestione del dispositivo.",
+  "package.installOneTap": "Installa con un tocco"
 }
