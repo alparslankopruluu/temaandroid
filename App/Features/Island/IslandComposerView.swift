@@ -270,7 +270,7 @@ struct IslandAccessoryTile: View {
                     context.fill(Path(roundedRect: island, cornerRadius: u / 2), with: .color(.black))
                 }
                 .frame(height: 76)
-                .background(Color(red: 0.05, green: 0.05, blue: 0.08))
+                .background(Design.background)
                 .clipShape(RoundedRectangle(cornerRadius: 14))
                 .overlay(alignment: .topTrailing) {
                     if locked {

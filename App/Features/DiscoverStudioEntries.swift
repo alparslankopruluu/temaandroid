@@ -56,6 +56,8 @@ struct DiscoverStudioEntries: View {
             if showsAIStudio { tile("ai.title", symbol: "wand.and.stars", identifier: "discover.aiStudio", action: onAIStudio) }
             if showsIsland { tile("discover.tile.island", symbol: "capsule.portrait", identifier: "discover.island", action: onIsland) }
         }
+        // Every tile takes the height of the tallest title.
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func tile(_ title: String, symbol: String, identifier: String, action: @escaping () -> Void) -> some View {
@@ -65,7 +67,7 @@ struct DiscoverStudioEntries: View {
                 Text(LocalizedStringKey(title)).font(.subheadline.weight(.semibold))
                     .lineLimit(2).minimumScaleFactor(0.85).multilineTextAlignment(.leading)
             }
-            .frame(maxWidth: .infinity, minHeight: 64, alignment: .topLeading)
+            .frame(maxWidth: .infinity, minHeight: 64, maxHeight: .infinity, alignment: .topLeading)
             .padding(12)
             .background(Design.surface, in: RoundedRectangle(cornerRadius: 18))
             .contentShape(RoundedRectangle(cornerRadius: 18))

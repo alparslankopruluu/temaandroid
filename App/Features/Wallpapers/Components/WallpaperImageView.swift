@@ -15,7 +15,7 @@ extension Color {
 struct WallpaperImageView: View {
     let item: WallpaperItem
     var kind: WallpaperImageKind = .thumbnail
-    /// Long-side pixel budget for decoding; the grid asks for far less than the full 4680.
+    /// Long-side pixel budget for decoding; the grid asks for far less than a full image (3876 px tall).
     var maxPixel: CGFloat = 640
     let store: WallpaperStore
     @State private var image: UIImage?

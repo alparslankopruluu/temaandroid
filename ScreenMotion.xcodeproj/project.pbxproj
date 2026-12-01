@@ -57,6 +57,7 @@
 		5F5BC3875941D9C8F03ED272 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = D118DCE1D2739FF00CB64C7F /* FirebaseCore */; };
 		629367ED6914C3CCAAAC4F28 /* remote-content.json in Resources */ = {isa = PBXBuildFile; fileRef = 394BB379DD969B7A7A25E8AE /* remote-content.json */; };
 		6360AECB291DE34EC24C158B /* Products.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 8C9D54D5A973D1E4E3A244CE /* Products.storekit */; };
+		65E8C955E3021C3C1F260DD3 /* StudioEntriesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 655BCCBF16B0268AD7B5C407 /* StudioEntriesUITests.swift */; };
 		661D31D156DC015849857072 /* ThemeAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CFD6E8B170693C49FB027EB /* ThemeAudioPlayer.swift */; };
 		6BD9D612A7914481569030E8 /* IslandEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BAD0943E09848237DEEF5AE /* IslandEntry.swift */; };
 		6C8CA79372AB7353991D2F72 /* PushService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9E177C5FF07AC15565D741A /* PushService.swift */; };
@@ -225,6 +226,7 @@
 		61437F2B73DF86498B6FC4D1 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
 		636E8BF726AA4AC2B2662416 /* IslandComposerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslandComposerView.swift; sourceTree = "<group>"; };
 		650FB82C5503191AD2C32C78 /* WallpaperPhotoSaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallpaperPhotoSaver.swift; sourceTree = "<group>"; };
+		655BCCBF16B0268AD7B5C407 /* StudioEntriesUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioEntriesUITests.swift; sourceTree = "<group>"; };
 		65C8CADA418F14B4D7D2550A /* loop-motorcycle.mp4 */ = {isa = PBXFileReference; path = "loop-motorcycle.mp4"; sourceTree = "<group>"; };
 		669B2323493A1AE7522A893F /* loop-bicycle.mp4 */ = {isa = PBXFileReference; path = "loop-bicycle.mp4"; sourceTree = "<group>"; };
 		697CBDDC9ED08AFA932293F6 /* PackageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageView.swift; sourceTree = "<group>"; };
@@ -420,6 +422,7 @@
 				7D8D73037FD84210E3400E95 /* StoreM6ScreenshotTests.swift */,
 				91C49DAC1808AB1F2FDA23A7 /* StorePreviewJourneyTests.swift */,
 				D59773B082832BD557542F8E /* StoreScreenshotTests.swift */,
+				655BCCBF16B0268AD7B5C407 /* StudioEntriesUITests.swift */,
 				85E3954188CB8BDA7D50F251 /* WallpaperMotionUITests.swift */,
 			);
 			path = UITests;
@@ -851,6 +854,7 @@
 				88AC4C2B89D759570F519B55 /* StoreM6ScreenshotTests.swift in Sources */,
 				B8BCBC967EF4955C9FCE3B21 /* StorePreviewJourneyTests.swift in Sources */,
 				76CDEAD05903EB43C34ED8C0 /* StoreScreenshotTests.swift in Sources */,
+				65E8C955E3021C3C1F260DD3 /* StudioEntriesUITests.swift in Sources */,
 				866A8C4781C32E82E84C1E3A /* WallpaperMotionUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -164,8 +164,8 @@ private struct NativePaywallView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     benefit(String(format: L("pro.benefit.scenes"), sceneCount, loopCount), symbol: "play.rectangle.on.rectangle", order: 0)
                     benefit("pro.benefit.video", symbol: "livephoto", order: 1)
-                    benefit("pro.benefit.packs", symbol: "app.dashed", order: 2)
-                    benefit("pro.benefit.exports", symbol: "arrow.down.circle", order: 3)
+                    benefit("pro.benefit.library", symbol: "photo.stack", order: 2)
+                    benefit("pro.benefit.aiStudio", symbol: "wand.and.stars", order: 3)
                 }
                 .padding(16).frame(maxWidth: .infinity, alignment: .leading)
                 .background(Design.veil, in: RoundedRectangle(cornerRadius: 20))
