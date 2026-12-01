@@ -5,10 +5,13 @@ import UIKit
 /// The "Did your wallpaper move?" rules. Pure so they can be tested without UI or storage.
 enum WallpaperMotionRules {
     /// The compatibility version to try after `recipe` failed; nil once every version has been tried.
-    static func next(after recipe: LivePhotoCompatibility) -> LivePhotoCompatibility? {
-        let all = LivePhotoCompatibility.allCases
-        guard let index = all.firstIndex(of: recipe), index + 1 < all.count else { return nil }
-        return all[index + 1]
+    /// The order starts at the save's first recipe and then follows `allCases`, so a save that began on a
+    /// remote `original` still tries `.standard` and `.short`.
+    static func next(after recipe: LivePhotoCompatibility, startedWith first: LivePhotoCompatibility? = nil) -> LivePhotoCompatibility? {
+        let start = first ?? recipe
+        let order = [start] + LivePhotoCompatibility.allCases.filter { $0 != start }
+        guard let index = order.firstIndex(of: recipe), index + 1 < order.count else { return nil }
+        return order[index + 1]
     }
 
     /// Ask once per save, and only after the user left the app (to Photos) and came back.
@@ -35,12 +38,56 @@ struct WallpaperMotionCheck: Codable, Equatable, Sendable {
     }
     var source: Source
     var recipe: LivePhotoCompatibility
+    /// The recipe of the original save; re-saves keep it so the try order is fixed. Nil in checks saved by 1.0.5 betas.
+    var firstRecipe: LivePhotoCompatibility?
     /// "scene", "loop", "pixel" or "video", for analytics.
     var kind: String
     /// Which successful save this was (1-based); a re-save keeps the number of the save it repairs.
     var save: Int
     var leftApp = false
     var answered = false
+
+    init(source: Source, recipe: LivePhotoCompatibility, firstRecipe: LivePhotoCompatibility? = nil, kind: String, save: Int) {
+        self.source = source
+        self.recipe = recipe
+        self.firstRecipe = firstRecipe
+        self.kind = kind
+        self.save = save
+    }
+}
+
+/// A converted video kept in Application Support while its motion question is open, so a compatibility
+/// re-save still works after the app restarts. Stored by path relative to Application Support.
+enum MotionClipStore {
+    static let folder = "motion-clips"
+    static var base: URL { URL.applicationSupportDirectory }
+
+    /// An absolute path (older checks) is used as is; anything else is relative to Application Support.
+    static func url(for path: String) -> URL {
+        path.hasPrefix("/") ? URL(fileURLWithPath: path) : base.appending(path: path)
+    }
+
+    /// Copies `clip` into the folder and returns its relative path.
+    static func keep(_ clip: URL) async throws -> String {
+        let name = "clip-\(UUID().uuidString).\(clip.pathExtension.isEmpty ? "mov" : clip.pathExtension)"
+        let relative = "\(folder)/\(name)"
+        let destination = base.appending(path: relative)
+        try await Task.detached(priority: .utility) {
+            try FileManager.default.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try FileManager.default.copyItem(at: clip, to: destination)
+        }.value
+        return relative
+    }
+
+    /// Deletes every kept clip except `keeping` (a relative path), off the main thread.
+    static func prune(keeping: String?) {
+        let directory = base.appending(path: folder)
+        let kept = keeping.map { base.appending(path: $0).lastPathComponent }
+        Task.detached(priority: .utility) {
+            let files = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
+            for file in files where file != kept { try? FileManager.default.removeItem(at: directory.appending(path: file)) }
+        }
+    }
 }
 
 extension LivePhotoCompatibility: Codable {}
@@ -71,7 +118,8 @@ extension LivePhotoCompatibility: Codable {}
     }
 
     func registerSave(_ source: WallpaperMotionCheck.Source, recipe: LivePhotoCompatibility, kind: String, save: Int) {
-        check = WallpaperMotionCheck(source: source, recipe: recipe, kind: kind, save: save)
+        let first = check?.source == source ? (check?.firstRecipe ?? check?.recipe) : nil
+        check = WallpaperMotionCheck(source: source, recipe: recipe, firstRecipe: first ?? recipe, kind: kind, save: save)
         persist()
     }
 
@@ -109,7 +157,7 @@ extension LivePhotoCompatibility: Codable {}
         current.answered = true
         check = current
         persist()
-        let next = WallpaperMotionRules.next(after: current.recipe)
+        let next = WallpaperMotionRules.next(after: current.recipe, startedWith: current.firstRecipe)
         if next == nil { AppTelemetry.log(.wallpaperMotionExhausted, Self.parameters(current)) }
         return next
     }
@@ -137,5 +185,8 @@ extension LivePhotoCompatibility: Codable {}
     private func persist() {
         if let check, let data = try? JSONEncoder().encode(check) { defaults.set(data, forKey: "motion-check") }
         else { defaults.removeObject(forKey: "motion-check") }
+        // A kept video lives only as long as its question.
+        if case let .clip(path, _, _)? = check?.source, !path.hasPrefix("/") { MotionClipStore.prune(keeping: path) }
+        else { MotionClipStore.prune(keeping: nil) }
     }
 }

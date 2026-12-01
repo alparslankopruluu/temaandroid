@@ -73,6 +73,7 @@ struct SpatialGuideView: View {
         do {
             _ = try await service.export(theme: theme, configuration: configuration, format: .still)
             saved = true
+            WallpaperMotionStore.shared.noteStillSaved()
         } catch {
             AppTelemetry.record(.export, underlying: error)
             self.error = error.localizedDescription
