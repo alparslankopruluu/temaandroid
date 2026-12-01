@@ -99,6 +99,18 @@ test("the global daily cap admits exactly the cap under parallel load and fails 
   assert.equal(await daily.open({ day: "2026-12-12", cap: 0 }), false);
 });
 
+test("a released daily slot can be taken again and the count never goes below zero", async () => {
+  const daily = new DailyLedger(new MemoryStorage());
+  assert.equal(await daily.reserve({ day: "2026-12-10", cap: 1 }), true);
+  assert.equal(await daily.reserve({ day: "2026-12-10", cap: 1 }), false);
+  await daily.release({ day: "2026-12-10" });
+  assert.equal(await daily.reserve({ day: "2026-12-10", cap: 1 }), true);
+  await daily.release({ day: "2026-12-11" });
+  await daily.release({ day: "2026-12-11" });
+  assert.equal(await daily.reserve({ day: "2026-12-11", cap: 1 }), true);
+  assert.equal(await daily.reserve({ day: "2026-12-11", cap: 1 }), false, "no negative credit");
+});
+
 test("an alarm deletes a stored image when its fifteen minutes are over, then empties the object", async () => {
   const storage = new MemoryStorage();
   const core = new UserObject(storage);

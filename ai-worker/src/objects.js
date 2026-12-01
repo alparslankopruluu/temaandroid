@@ -36,4 +36,5 @@ export class DailyCap extends DurableObject {
 
   reserve(options) { return this.ctx.blockConcurrencyWhile(() => this.ledger.reserve(options)); }
   open(options) { return this.ctx.blockConcurrencyWhile(() => this.ledger.open(options)); }
+  release(options) { return this.ctx.blockConcurrencyWhile(() => this.ledger.release(options)); }
 }
