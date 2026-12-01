@@ -1,0 +1,27 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "screenmotion-ai",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  // No request, prompt or image logging: invocation logs and traces stay off.
+  "observability": { "enabled": false },
+  "ai": { "binding": "AI" },
+  // Money-path state: one UserState per Firebase project + UID, one global DailyCap. SQLite-backed.
+  "durable_objects": {
+    "bindings": [
+      { "name": "USER_STATE", "class_name": "UserState" },
+      { "name": "DAILY_CAP_STATE", "class_name": "DailyCap" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["UserState", "DailyCap"] }],
+  // Per-IP limit for both endpoints: 20 requests a minute per Cloudflare location.
+  "ratelimits": [{ "name": "IP_LIMIT", "namespace_id": "4701", "simple": { "limit": 20, "period": 60 } }],
+  "vars": {
+    "FIREBASE_PROJECTS": "screenmotion-dev,screenmotion-prod",
+    // RevenueCat public iOS SDK key: the same value as REVENUECAT_API_KEY in project.yml. Not a secret.
+    "REVENUECAT_PUBLIC_KEY": "appl_TmvNHRdUtFCFHyWJpURYkkAyCQe",
+    // Generations per UTC day across all users. Bounds spend; unset or invalid keeps the service closed.
+    "DAILY_CAP": "60"
+  }
+}
