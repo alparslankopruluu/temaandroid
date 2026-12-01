@@ -8,6 +8,43 @@ final class WallpaperMotionTests: XCTestCase {
         XCTAssertNil(WallpaperMotionRules.next(after: .original), "after the last version comes the closing note")
     }
 
+    func testASaveThatStartedOnOriginalStillTriesStandardAndShort() {
+        XCTAssertEqual(WallpaperMotionRules.next(after: .original, startedWith: .original), .standard)
+        XCTAssertEqual(WallpaperMotionRules.next(after: .standard, startedWith: .original), .short)
+        XCTAssertNil(WallpaperMotionRules.next(after: .short, startedWith: .original))
+    }
+
+    @MainActor func testResavesKeepTheFirstRecipeSoTheOrderHolds() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "motion-first-\(UUID().uuidString)"))
+        let store = WallpaperMotionStore(defaults: defaults)
+        let source = WallpaperMotionCheck.Source.scene(themeID: "midnight", configuration: SceneConfiguration())
+        store.registerSave(source, recipe: .original, kind: "scene", save: 1)
+        store.noteLeftApp()
+        XCTAssertEqual(store.answerNo(), .standard)
+        store.registerSave(source, recipe: .standard, kind: "scene", save: 1)
+        XCTAssertEqual(store.check?.firstRecipe, .original)
+        store.noteLeftApp()
+        XCTAssertEqual(store.answerNo(), .short)
+        store.dismiss()
+    }
+
+    func testKeptClipsAreStoredRelativeToApplicationSupport() {
+        XCTAssertEqual(MotionClipStore.url(for: "motion-clips/a.mov"), URL.applicationSupportDirectory.appending(path: "motion-clips/a.mov"))
+        XCTAssertEqual(MotionClipStore.url(for: "/tmp/old.mov").path, "/tmp/old.mov", "checks saved by older builds still resolve")
+    }
+
+    @MainActor func testAStillSaveDropsAQuestionNotYetTakenToPhotos() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "motion-still-\(UUID().uuidString)"))
+        let store = WallpaperMotionStore(defaults: defaults)
+        store.registerSave(.scene(themeID: "m", configuration: SceneConfiguration()), recipe: .standard, kind: "scene", save: 1)
+        store.noteStillSaved()
+        XCTAssertNil(store.check)
+        store.registerSave(.scene(themeID: "m", configuration: SceneConfiguration()), recipe: .standard, kind: "scene", save: 2)
+        store.noteLeftApp()
+        store.noteStillSaved()
+        XCTAssertTrue(store.shouldAsk, "a question already taken to Photos stays")
+    }
+
     func testAsksOncePerSaveAndOnlyAfterLeavingTheApp() {
         var check = WallpaperMotionCheck(source: .scene(themeID: "midnight", configuration: SceneConfiguration()), recipe: .standard, kind: "loop", save: 1)
         XCTAssertFalse(WallpaperMotionRules.shouldAsk(nil))
@@ -41,8 +78,11 @@ final class WallpaperMotionTests: XCTestCase {
         XCTAssertFalse(store.shouldAsk)
         store.noteLeftApp()
         XCTAssertTrue(WallpaperMotionStore(defaults: defaults).shouldAsk, "a return after relaunch still asks")
-        XCTAssertEqual(store.answerNo(), .original)
+        XCTAssertEqual(store.answerNo(), .standard, "a save that started on short still tries standard")
         XCTAssertFalse(store.shouldAsk)
+        store.registerSave(.clip(path: "/tmp/clip.mov", start: 2, fit: true), recipe: .standard, kind: "video", save: 2)
+        store.noteLeftApp()
+        XCTAssertEqual(store.answerNo(), .original)
         store.registerSave(.clip(path: "/tmp/clip.mov", start: 2, fit: true), recipe: .original, kind: "video", save: 2)
         store.noteLeftApp()
         XCTAssertNil(store.answerNo(), "every version tried")

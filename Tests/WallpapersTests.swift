@@ -168,27 +168,88 @@ final class WallpapersTests: XCTestCase {
         XCTAssertEqual(WallpaperRules.visible(manifest.items, on: WallpaperDay("2026-12-02")!).first?.id, "tomorrow")
     }
 
-    func testTodaysWallpaperIsTheFirstDatedTodayAndFreeOnlyOnItsDay() throws {
+    func testSeveralItemsOnOneDayMakeExactlyOneFreeItem() throws {
         let manifest = try WallpaperFixtures.parse([
             WallpaperFixtures.item("a", date: "2026-11-30", pro: true),
             WallpaperFixtures.item("b", date: "2026-12-01", pro: true),
             WallpaperFixtures.item("c", date: "2026-12-01", pro: true),
+            WallpaperFixtures.item("d", date: "2026-12-01", pro: true),
         ])
         let todays = try XCTUnwrap(WallpaperRules.todays(manifest.items, on: today))
-        XCTAssertEqual(todays.id, "b")
-        XCTAssertFalse(WallpaperRules.isLocked(todays, isPro: false, on: today))
-        XCTAssertTrue(WallpaperRules.isLocked(todays, isPro: false, on: WallpaperDay("2026-12-02")!))
-        XCTAssertNil(WallpaperRules.todays(manifest.items, on: WallpaperDay("2026-12-05")!))
+        XCTAssertEqual(todays.id, "b", "the first in manifest order wins")
+        let free = manifest.items.filter { !WallpaperRules.isLocked($0, isPro: false, todays: todays) }
+        XCTAssertEqual(free.map(\.id), ["b"])
+        let tomorrow = try XCTUnwrap(WallpaperDay("2026-12-02"))
+        XCTAssertNotEqual(WallpaperRules.todays(manifest.items, on: tomorrow)?.id, nil)
     }
 
-    func testProGating() throws {
+    func testFallbackPicksOneVisibleProItemByDayNumber() throws {
+        let manifest = try WallpaperFixtures.parse([
+            WallpaperFixtures.item("p2", date: "2026-11-20", pro: true),
+            WallpaperFixtures.item("free", date: "2026-11-21", pro: false),
+            WallpaperFixtures.item("p1", date: "2026-11-22", pro: true),
+            WallpaperFixtures.item("p3", date: "2026-11-23", pro: true),
+            WallpaperFixtures.item("future", date: "2026-12-30", pro: true),
+        ])
+        let day = try XCTUnwrap(WallpaperDay("2026-12-05"))
+        let pick = try XCTUnwrap(WallpaperRules.todays(manifest.items, on: day))
+        let pool = ["p1", "p2", "p3"]
+        XCTAssertEqual(pick.id, pool[day.dayNumber % 3])
+        XCTAssertEqual(WallpaperRules.todays(manifest.items.reversed(), on: day)?.id, pick.id, "independent of manifest order")
+        let nextDay = try XCTUnwrap(WallpaperDay("2026-12-06"))
+        XCTAssertNotEqual(WallpaperRules.todays(manifest.items, on: nextDay)?.id, pick.id, "changes daily")
+        let free = manifest.items.filter { $0.day <= day && !WallpaperRules.isLocked($0, isPro: false, todays: pick) }
+        XCTAssertEqual(Set(free.map(\.id)), ["free", pick.id])
+        XCTAssertEqual(WallpaperDay("2001-01-01")?.dayNumber, 11_323, "31 years including 8 leap days")
+    }
+
+    func testProUserSeesNothingLocked() throws {
         let manifest = try WallpaperFixtures.parse([
             WallpaperFixtures.item("free", pro: false), WallpaperFixtures.item("pro", pro: true),
+            WallpaperFixtures.item("pro2", pro: true),
         ])
-        let free = manifest.items[0], pro = manifest.items[1]
-        XCTAssertFalse(WallpaperRules.isLocked(free, isPro: false, on: today))
-        XCTAssertTrue(WallpaperRules.isLocked(pro, isPro: false, on: today))
-        XCTAssertFalse(WallpaperRules.isLocked(pro, isPro: true, on: today))
+        let todays = WallpaperRules.todays(manifest.items, on: today)
+        for item in manifest.items { XCTAssertFalse(WallpaperRules.isLocked(item, isPro: true, todays: todays)) }
+        let locked = manifest.items.filter { WallpaperRules.isLocked($0, isPro: false, todays: todays) }
+        XCTAssertEqual(locked.count, 1, "of two Pro items, one is today's")
+    }
+
+    func testDayMathsIsGregorianWhateverTheUserCalendar() throws {
+        let instant = Date(timeIntervalSince1970: 1_796_083_200 + 12 * 3600) // 2026-12-01 12:00 UTC
+        for identifier in [Calendar.Identifier.buddhist, .japanese] {
+            var calendar = Calendar(identifier: identifier)
+            calendar.timeZone = TimeZone(identifier: "UTC")!
+            XCTAssertNotEqual(calendar.component(.year, from: instant), 2026, "\(identifier) years differ")
+        }
+        var gregorian = WallpaperDay.localCalendar
+        XCTAssertEqual(gregorian.identifier, .gregorian)
+        gregorian.timeZone = TimeZone(identifier: "UTC")!
+        XCTAssertEqual(WallpaperDay(date: instant, calendar: gregorian).text, "2026-12-01")
+        // The default ignores the user's calendar: whatever it is, the day stays Gregorian.
+        let local = WallpaperDay(date: instant)
+        XCTAssertEqual(local.year, 2026)
+    }
+
+    func testServerDateOverridesAClockMovedByMoreThanADay() throws {
+        let server = try XCTUnwrap(WallpaperClock.parseHTTPDate("Tue, 01 Dec 2026 12:00:00 GMT"))
+        XCTAssertEqual(server, Date(timeIntervalSince1970: 1_796_083_200 + 12 * 3600))
+        XCTAssertNil(WallpaperClock.parseHTTPDate("yesterday"))
+        let anchor = WallpaperServerTime(serverDate: server, uptime: 1_000)
+        let honest = server.addingTimeInterval(3_600 + 120)
+        XCTAssertEqual(WallpaperClock.effectiveDate(device: honest, server: anchor, uptime: 4_600), honest)
+        let moved = server.addingTimeInterval(9 * 24 * 3_600)
+        XCTAssertEqual(WallpaperClock.effectiveDate(device: moved, server: anchor, uptime: 4_600), server.addingTimeInterval(3_600))
+        XCTAssertEqual(WallpaperClock.effectiveDate(device: moved, server: nil, uptime: 4_600), moved, "no server date: device")
+    }
+
+    @MainActor func testStoreUsesServerDayWhenTheClockWasMoved() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "clock-\(UUID().uuidString)"))
+        let server = Date(timeIntervalSince1970: 1_796_083_200 + 12 * 3600)
+        let store = WallpaperStore(provider: nil, saver: RecordingPhotoSaver(), defaults: defaults,
+                                   now: { server.addingTimeInterval(30 * 24 * 3600) }, uptime: { 50 })
+        store.install(try WallpaperFixtures.parse([WallpaperFixtures.item("x", date: "2026-12-20")]),
+                      serverTime: WallpaperServerTime(serverDate: server, uptime: 40))
+        XCTAssertTrue(store.visibleItems.isEmpty, "a drop dated 2026-12-20 stays hidden on 2026-12-01")
     }
 
     // MARK: Filtering

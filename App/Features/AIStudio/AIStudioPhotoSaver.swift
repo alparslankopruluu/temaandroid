@@ -1,4 +1,4 @@
-import Photos
+import Foundation
 
 enum AIStudioSaveFailure: Error, Equatable { case permission, failed }
 
@@ -6,15 +6,13 @@ protocol AIStudioPhotoSaving: Sendable {
     func save(_ data: Data) async throws
 }
 
-/// Add-only Photos save, matching the permission the app already requests for exports.
+/// Saves through the shared add-only writer and maps its errors to the states AI Studio shows.
 struct PhotoLibraryAIStudioSaver: AIStudioPhotoSaving {
     func save(_ data: Data) async throws {
-        let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
-        guard status == .authorized || status == .limited else { throw AIStudioSaveFailure.permission }
         do {
-            try await PHPhotoLibrary.shared().performChanges {
-                PHAssetCreationRequest.forAsset().addResource(with: .photo, data: data, options: nil)
-            }
+            try await StillPhotoLibrary.save(.data(data))
+        } catch ExportFailure.permission {
+            throw AIStudioSaveFailure.permission
         } catch {
             throw AIStudioSaveFailure.failed
         }

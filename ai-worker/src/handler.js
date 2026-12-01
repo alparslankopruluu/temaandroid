@@ -206,7 +206,9 @@ export function createHandler(deps = {}) {
     if (reservation.status === "retry_limit") return errorResponse(422, "retry_limit");
     if (reservation.status === "quota") return errorResponse(429, "quota_exceeded", { quota: reservation.quota });
 
-    const slot = await dailyCap(env).reserve({ day: dayKey(new Date(now())), cap: parsePositive(env.DAILY_CAP) });
+    // The same day key for reserve and release, even if the generation runs past midnight UTC.
+    const day = dayKey(new Date(now()));
+    const slot = await dailyCap(env).reserve({ day, cap: parsePositive(env.DAILY_CAP) });
     if (!slot) {
       await user.refund({ requestId });
       return errorResponse(503, "busy");
@@ -220,7 +222,9 @@ export function createHandler(deps = {}) {
     }
     const contentType = sniffImageType(image);
     if (!contentType || image.length > MAX_IMAGE_BASE64) {
+      // Nothing was delivered: the user's charge and the global daily slot both go back.
       await user.refund({ requestId });
+      await dailyCap(env).release({ day });
       return errorResponse(502, "generation_failed");
     }
     await user.complete({ requestId, image, contentType, nowMs: now() });

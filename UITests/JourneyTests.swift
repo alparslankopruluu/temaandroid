@@ -198,11 +198,11 @@ final class JourneyTests: XCTestCase {
             XCTAssertFalse(trialSwitch.exists)
         } else {
             // The plan cards can start below the pinned call to action; tapping the label's centre there lands on the
-        // pinned price line instead of the card. Scroll the Yearly card clear of the pinned area first.
-        let yearly = app.buttons.containing(.staticText, identifier: "Yearly").firstMatch
-        let pinnedTop = app.buttons["pro.continue"].frame.minY
-        for _ in 0..<4 where yearly.frame.maxY > pinnedTop - 8 { app.swipeUp() }
-        yearly.tap()
+            // pinned price line instead of the card. Scroll the Yearly card clear of the pinned area first.
+            let yearly = app.buttons.containing(.staticText, identifier: "Yearly").firstMatch
+            let pinnedTop = app.buttons["pro.continue"].frame.minY
+            for _ in 0..<4 where yearly.frame.maxY > pinnedTop - 8 { app.swipeUp() }
+            yearly.tap()
             XCTAssertTrue(app.buttons["pro.continue"].waitForExistence(timeout: 3))
             XCTAssertEqual(priceLine.label, "$29.99 per year")
         }

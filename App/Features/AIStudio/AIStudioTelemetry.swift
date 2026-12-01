@@ -8,6 +8,9 @@ enum AIStudioEvent: String, Sendable {
     case generateFailed = "ai_generate_failed"
     case saved = "ai_wallpaper_saved"
     case paywallOpened = "ai_paywall_opened"
+    case generateCancelled = "ai_generate_cancelled"
+    /// The app thought the user was Pro, the server did not, even after an entitlement refresh and a retry.
+    case proMismatch = "ai_pro_mismatch"
 }
 
 extension AppTelemetry {

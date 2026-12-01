@@ -26,13 +26,16 @@ struct WallpaperSetupSteps: View {
     var variant: Variant = .livePhoto
     /// Shown above the steps, for example "Saved to Photos".
     var confirmation: String?
+    /// False before anything is saved (Island Art shows its steps up front).
+    var opensPhotos = true
     /// The long-form guide, for people who want detail or when Photos cannot be opened. Nil hides the link.
     var onFullGuide: (() -> Void)?
     @Environment(\.openURL) private var openURL
 
-    init(variant: Variant = .livePhoto, confirmation: String? = nil, onFullGuide: (() -> Void)? = nil) {
+    init(variant: Variant = .livePhoto, confirmation: String? = nil, opensPhotos: Bool = true, onFullGuide: (() -> Void)? = nil) {
         self.variant = variant
         self.confirmation = confirmation
+        self.opensPhotos = opensPhotos
         self.onFullGuide = onFullGuide
     }
 
@@ -55,7 +58,7 @@ struct WallpaperSetupSteps: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            PrimaryButton(title: "setup.openPhotos", symbol: "photo.on.rectangle") { openPhotos() }
+            if opensPhotos { PrimaryButton(title: "setup.openPhotos", symbol: "photo.on.rectangle") { openPhotos() } }
             if let onFullGuide {
                 Button("setup.fullGuide", action: onFullGuide).font(.subheadline).frame(maxWidth: .infinity, minHeight: 44)
                     .accessibilityIdentifier("setup.fullGuide")

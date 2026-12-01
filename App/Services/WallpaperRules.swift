@@ -100,14 +100,25 @@ enum WallpaperRules {
             .map(\.element)
     }
 
-    /// The first item (in manifest order) dated exactly today, or nil when nothing drops today.
+    /// Exactly one Today's wallpaper, the same on every device:
+    /// 1. the first item in manifest order dated exactly today (the manifest is one file, so its order is
+    ///    shared by every device; several items on one day never make several free items);
+    /// 2. otherwise, among the visible Pro items sorted by id, the one at `dayNumber % count`, so it still
+    ///    changes daily when no drop is scheduled;
+    /// 3. with no visible Pro item, the same pick over all visible items.
+    /// Nil only when nothing is visible.
     static func todays(_ items: [WallpaperItem], on today: WallpaperDay) -> WallpaperItem? {
-        items.first { $0.day == today }
+        if let dated = items.first(where: { $0.day == today }) { return dated }
+        let visible = visible(items, on: today)
+        let pro = visible.filter(\.isPro)
+        let pool = (pro.isEmpty ? visible : pro).sorted { $0.id < $1.id }
+        guard !pool.isEmpty else { return nil }
+        return pool[today.dayNumber % pool.count]
     }
 
-    /// Today's wallpaper is free for everyone on its own day, whatever its `pro` flag.
-    static func isLocked(_ item: WallpaperItem, isPro: Bool, on today: WallpaperDay) -> Bool {
-        item.isPro && !isPro && item.day != today
+    /// Only Today's wallpaper (`todays`) is free on its day, whatever its `pro` flag; Pro users see none locked.
+    static func isLocked(_ item: WallpaperItem, isPro: Bool, todays: WallpaperItem?) -> Bool {
+        item.isPro && !isPro && item.id != todays?.id
     }
 
     static func depth(_ items: [WallpaperItem], on today: WallpaperDay) -> [WallpaperItem] {

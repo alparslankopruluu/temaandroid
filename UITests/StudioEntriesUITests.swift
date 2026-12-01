@@ -33,17 +33,28 @@ final class StudioEntriesUITests: XCTestCase {
         app.swipeDown()
 
         library.tap()
-        // A 404 manifest must end in the empty state with a retry, never an endless spinner.
+        // The library ends in one of two states, never an endless spinner: the live manifest with exactly one
+        // Today's wallpaper, or (no manifest, offline, 404) the empty state with a retry.
         let retry = app.buttons["Try again"]
-        XCTAssertTrue(retry.waitForExistence(timeout: 30))
-        XCTAssertFalse(app.buttons["wallpaper.today"].exists)
-        shoot("library-404", app)
-        retry.tap()
-        XCTAssertTrue(retry.waitForExistence(timeout: 30))
-        // Pushed with the navigation bar hidden, the library shows its own Close button that pops back.
-        app.buttons["Close"].firstMatch.tap()
+        let today = app.buttons["wallpaper.today"]
+        let deadline = Date().addingTimeInterval(30)
+        while Date() < deadline, !retry.exists, !today.exists { usleep(250_000) }
+        let loaded = today.exists
+        XCTAssertTrue(loaded || retry.exists, "the library settles on content or the empty state")
+        shoot(loaded ? "library-live" : "library-404", app)
+        if !loaded {
+            retry.tap()
+            XCTAssertTrue(retry.waitForExistence(timeout: 30))
+        }
+        // Pushed with the navigation bar hidden, the library shows its own Close button that pops back. With live
+        // content the header can scroll under the Today card, so return to the top before tapping it.
+        let libraryClose = app.buttons.matching(identifier: "xmark").firstMatch
+        for _ in 0..<3 where !libraryClose.isHittable { app.swipeDown() }
+        libraryClose.tap()
         XCTAssertTrue(app.buttons["discover.wallpapers"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["discover.today"].exists, "Discover hides the Today card without a manifest")
+        XCTAssertEqual(app.buttons["discover.today"].waitForExistence(timeout: 3), loaded,
+                       "Discover shows the Today card only when the manifest loaded")
+        if loaded { shoot("discover-today", app) }
 
         let ai = app.buttons["discover.aiStudio"]
         XCTAssertTrue(ai.waitForExistence(timeout: 5))
@@ -51,6 +62,51 @@ final class StudioEntriesUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["AI Studio"].waitForExistence(timeout: 5))
         sleep(2)
         shoot("ai-studio", app)
+    }
+
+    /// Package → Install in one tap → the icon theme screen. Stops before anything opens Safari: without Pro the
+    /// install button shows the paywall, which is closed again; no profile is served or installed.
+    @MainActor func testIconThemeInstallFlowUpToSafari() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-welcome", "NO", "-launch-paywall", "NO"]
+        app.launch()
+        let start = app.buttons["startExploring"]
+        if start.waitForExistence(timeout: 5) { start.tap() }
+        let close = app.buttons["action.close"]
+        if close.waitForExistence(timeout: 12) {
+            for _ in 0..<3 where close.exists {
+                close.tap()
+                _ = close.waitForNonExistence(timeout: 3)
+            }
+        }
+        XCTAssertTrue(app.buttons["featuredTheme"].waitForExistence(timeout: 8))
+        // The PRO button shows only without Pro; with Pro the install button would hand off to Safari.
+        let isFree = app.buttons["proButton"].exists
+        let package = app.buttons.containing(NSPredicate(format: "label CONTAINS %@", "Underwater")).firstMatch
+        for _ in 0..<12 where !package.isHittable { app.swipeUp() }
+        package.tap()
+        let oneTap = app.buttons["package.installOneTap"]
+        XCTAssertTrue(oneTap.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Set up your icons"].exists, "the Shortcuts guide stays as the fallback")
+        shoot("package-one-tap", app)
+        oneTap.tap()
+        XCTAssertTrue(app.staticTexts["All your icons in one go"].waitForExistence(timeout: 5))
+        sleep(2)
+        shoot("icontheme-top", app)
+        app.swipeUp()
+        shoot("icontheme-steps", app)
+        app.swipeUp()
+        app.swipeUp()
+        shoot("icontheme-fallback", app)
+        let install = app.buttons.containing(NSPredicate(format: "label BEGINSWITH %@", "Install icons")).firstMatch
+        XCTAssertTrue(install.waitForExistence(timeout: 5))
+        guard isFree else { return }
+        install.tap()
+        // Not Pro on this simulator: the paywall opens instead of Safari.
+        XCTAssertTrue(app.buttons["action.close"].waitForExistence(timeout: 12))
+        sleep(1)
+        shoot("icontheme-install-paywall", app)
+        app.buttons["action.close"].tap()
     }
 
     @MainActor private func shoot(_ name: String, _ app: XCUIApplication) {

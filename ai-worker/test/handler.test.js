@@ -162,6 +162,23 @@ test("a failed generation refunds the allowance", async () => {
   }
 });
 
+test("a failed generation gives the global daily slot back", async () => {
+  for (const options of [{ modelThrows: true }, { image: "not-an-image" }]) {
+    const { handler, env } = setup({ ...options, cap: "1" });
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      const failed = await request(handler, env, { body: pick() });
+      assert.equal(failed.status, 502, "each failure releases its slot, so the next one still runs");
+    }
+    const quota = await request(handler, env, { path: "/v1/quota", method: "GET" });
+    assert.equal(quota.json.available, true);
+  }
+  const ok = setup({ cap: "1" });
+  assert.equal((await request(ok.handler, ok.env, { body: pick() })).status, 200);
+  const after = await request(ok.handler, ok.env, { path: "/v1/quota", method: "GET" });
+  assert.equal(after.json.available, false, "a delivered image keeps its slot");
+  assert.equal((await request(ok.handler, ok.env, { body: pick() })).status, 503);
+});
+
 test("the per-IP limit keys IPv6 on its /64 network and IPv4 on the full address", async () => {
   assert.equal(rateLimitKey("2001:db8:abcd:12:1:2:3:4"), "2001:0db8:abcd:0012::/64");
   assert.equal(rateLimitKey("2001:db8:abcd:12::99"), "2001:0db8:abcd:0012::/64");

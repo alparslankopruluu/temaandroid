@@ -200,7 +200,9 @@ struct VideoLiveView: View {
             // The motion question waits for the user's return from Photos and a Yes earns the rating;
             // the notification question waits for the 2nd save so prompts never stack.
             let saves = library.recordSuccessfulExport()
-            WallpaperMotionStore.shared.registerSave(.clip(path: clip.path, start: start, fit: fit), recipe: recipe, kind: "video", save: saves)
+            // Kept in Application Support until the question is answered, so a re-save survives a restart.
+            let kept = (try? await MotionClipStore.keep(clip)) ?? clip.path
+            WallpaperMotionStore.shared.registerSave(.clip(path: kept, start: start, fit: fit), recipe: recipe, kind: "video", save: saves)
             if saves == 2 { Task { await PushService.shared.requestPermission(source: "second_save") } }
         } catch {
             AppTelemetry.log(.exportFailed, ["kind": "video", "reason": ExportFailure.reason(error)])

@@ -212,4 +212,10 @@ export class DailyLedger {
     if (!(cap > 0)) return false;
     return ((await this.storage.get(`day:${day}`)) ?? 0) < cap;
   }
+
+  /** Gives back a slot whose generation failed and was refunded; never goes below zero. */
+  async release({ day }) {
+    const count = (await this.storage.get(`day:${day}`)) ?? 0;
+    if (count > 0) await this.storage.put(`day:${day}`, count - 1);
+  }
 }

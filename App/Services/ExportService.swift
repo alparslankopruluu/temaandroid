@@ -619,7 +619,10 @@ final class LivePhotoDonor: @unchecked Sendable {
             tracks.append(entry)
         }
         guard let stillTime, perFrameTimes.count > 1, let first = perFrameTimes.first, let last = perFrameTimes.last else { throw ExportFailure.renderer }
-        let rate = Double(perFrameTimes.count - 1) / (last - first).seconds
+        // A donor whose samples share one timestamp has no frame rate; refuse it rather than divide by zero.
+        let span = (last - first).seconds
+        guard span.isFinite, span > 0 else { throw ExportFailure.renderer }
+        let rate = Double(perFrameTimes.count - 1) / span
         self.tracks = tracks
         frameRate = Int32(rate.rounded())
         frameCount = perFrameTimes.count
