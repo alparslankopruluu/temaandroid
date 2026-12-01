@@ -459,5 +459,9 @@
   "setup.still.step.1": "Abra a foto que você acabou de salvar.",
   "setup.still.step.3": "Toque em Adicionar. Sua nova Tela Bloqueada está pronta.",
   "pro.benefit.library": "Toda a biblioteca 4K, com fundos novos todo dia",
-  "pro.benefit.aiStudio": "AI Studio: 20 fundos por mês"
+  "pro.benefit.aiStudio": "AI Studio: 20 fundos por mês",
+  "motion.notNow": "Agora não",
+  "motion.clipMissing": "Esse vídeo não está mais neste iPhone. Escolha o vídeo de novo para salvar outra versão.",
+  "ai.error.proMismatch.title": "Não conseguimos confirmar seu Pro",
+  "ai.error.proMismatch.detail": "Restaure suas compras e tente de novo. Esta tentativa não contou."
 }

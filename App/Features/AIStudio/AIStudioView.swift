@@ -29,10 +29,11 @@ struct AIStudioView: View {
                 AIStudioResultView(model: model, onUpgrade: openPaywall)
                     .transition(.opacity)
             } else {
-                AIStudioComposerView(model: model, showsClose: showsClose, onClose: { dismiss() }, onUpgrade: openPaywall)
+                AIStudioComposerView(model: model, showsClose: showsClose, onClose: { dismiss() }, onUpgrade: openPaywall,
+                                     onRestore: restore)
             }
             if model.phase == .generating {
-                AIStudioGeneratingView(selection: model.selection)
+                AIStudioGeneratingView(selection: model.selection) { model.cancelGeneration() }
                     .transition(.opacity)
             }
         }
@@ -47,12 +48,30 @@ struct AIStudioView: View {
                 let purchases = purchases
                 model.prepare = { await purchases.identifyAnonymousUser() }
             }
+            if model.refreshEntitlements == nil {
+                let purchases = purchases
+                // `load` re-reads RevenueCat's customer info through the existing service API.
+                model.refreshEntitlements = {
+                    await purchases.identifyAnonymousUser()
+                    await purchases.load()
+                    return purchases.isPro
+                }
+            }
             model.opened()
             await model.loadQuota()
         }
         .onChange(of: purchases.isPro) {
             model.isPro = proOverride ?? purchases.isPro
             Task { await model.loadQuota() }
+        }
+    }
+
+    private func restore() {
+        Task {
+            await purchases.restore()
+            model.isPro = proOverride ?? purchases.isPro
+            model.dismissFailure()
+            await model.loadQuota()
         }
     }
 
@@ -68,6 +87,7 @@ struct AIStudioComposerView: View {
     var showsClose: Bool
     var onClose: () -> Void
     var onUpgrade: () -> Void
+    var onRestore: () -> Void = {}
 
     var body: some View {
         ScrollView {
@@ -127,7 +147,8 @@ struct AIStudioComposerView: View {
     private var footer: some View {
         VStack(spacing: 12) {
             if let failure = model.failure {
-                AIStudioFailureCard(failure: failure, quota: model.quota, onRetry: retry(for: failure), onUpgrade: nil)
+                AIStudioFailureCard(failure: failure, quota: model.quota, onRetry: retry(for: failure), onUpgrade: nil,
+                                    onRestore: onRestore)
             }
             primaryButton
             if let allowance = model.allowanceText {
@@ -152,7 +173,7 @@ struct AIStudioComposerView: View {
     @ViewBuilder private var primaryButton: some View {
         switch model.primaryAction {
         case .generate:
-            PrimaryButton(title: "ai.generate", symbol: "wand.and.stars") { Task { await model.generate() } }
+            PrimaryButton(title: "ai.generate", symbol: "wand.and.stars") { model.startGeneration() }
         case .upgrade:
             // Everyone can choose picks; Generate offers Pro to users without it.
             PrimaryButton(title: "ai.generate", symbol: "crown.fill", action: onUpgrade)
@@ -166,7 +187,7 @@ struct AIStudioComposerView: View {
         switch failure {
         case .offline, .busy, .inProgress, .generationFailed, .invalidResponse, .unauthorized:
             return { Task { await model.loadQuota() } }
-        case .quotaReached, .unavailable, .proRequired:
+        case .quotaReached, .unavailable, .proRequired, .proNotRecognized:
             return nil
         }
     }

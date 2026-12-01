@@ -76,6 +76,8 @@ struct AIStudioFailureCard: View {
     var onRetry: (() -> Void)?
     /// Nil when a nearby primary button already offers Pro.
     var onUpgrade: (() -> Void)?
+    /// Offered when the server does not recognise a Pro user.
+    var onRestore: (() -> Void)?
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -87,7 +89,7 @@ struct AIStudioFailureCard: View {
                 Text(detail).font(.subheadline).foregroundStyle(Design.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 if let action = actionTitle {
-                    Button(L(action)) { isUpgrade ? onUpgrade?() : onRetry?() }
+                    Button(L(action)) { isRestore ? onRestore?() : isUpgrade ? onUpgrade?() : onRetry?() }
                         .font(.subheadline.weight(.semibold)).foregroundStyle(Design.accent)
                         .padding(.top, 4)
                         .frame(minHeight: 44)
@@ -102,6 +104,7 @@ struct AIStudioFailureCard: View {
     }
 
     private var isUpgrade: Bool { failure == .proRequired && onUpgrade != nil }
+    private var isRestore: Bool { failure == .proNotRecognized && onRestore != nil }
 
     private var copy: (title: String, detail: String) {
         switch failure {
@@ -109,6 +112,7 @@ struct AIStudioFailureCard: View {
         case .busy, .inProgress: ("ai.error.busy.title", "ai.error.busy.detail")
         case .unavailable: ("ai.error.unavailable.title", "ai.error.unavailable.detail")
         case .proRequired: ("ai.error.pro.title", "ai.pro.note")
+        case .proNotRecognized: ("ai.error.proMismatch.title", "ai.error.proMismatch.detail")
         case .quotaReached: ("ai.error.limit.title", "ai.error.limit.detail")
         case .generationFailed, .invalidResponse, .unauthorized: ("ai.error.failed.title", "ai.error.failed.detail")
         }
@@ -122,6 +126,7 @@ struct AIStudioFailureCard: View {
     }
 
     private var actionTitle: String? {
+        if isRestore { return "purchase.restore" }
         if isUpgrade { return "ai.goPro" }
         return onRetry == nil ? nil : "ai.retry"
     }
@@ -131,7 +136,7 @@ struct AIStudioFailureCard: View {
         case .offline: "wifi.slash"
         case .busy, .inProgress: "hourglass"
         case .unavailable: "clock.badge.exclamationmark"
-        case .proRequired: "crown.fill"
+        case .proRequired, .proNotRecognized: "crown.fill"
         case .quotaReached: "calendar"
         case .generationFailed, .invalidResponse, .unauthorized: "exclamationmark.triangle.fill"
         }
@@ -139,7 +144,7 @@ struct AIStudioFailureCard: View {
 
     private var tint: Color {
         switch failure {
-        case .quotaReached, .proRequired: Design.accent
+        case .quotaReached, .proRequired, .proNotRecognized: Design.accent
         case .offline, .busy, .inProgress, .unavailable: .orange
         case .generationFailed, .invalidResponse, .unauthorized: .red
         }
@@ -149,6 +154,7 @@ struct AIStudioFailureCard: View {
 /// Full-screen progress while the Worker paints.
 struct AIStudioGeneratingView: View {
     let selection: AIStudioSelection
+    var onCancel: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var colors: [Color] {
@@ -178,6 +184,15 @@ struct AIStudioGeneratingView: View {
             }
             .padding(Design.padding)
             .accessibilityElement(children: .combine)
+            Button(action: onCancel) {
+                Text(L("action.cancel")).font(.headline).foregroundStyle(.white)
+                    .padding(.horizontal, 28).frame(minHeight: 48)
+                    .background(Design.surface, in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .frame(maxHeight: .infinity, alignment: .bottom)
+            .padding(.bottom, Design.padding)
+            .accessibilityIdentifier("ai.cancel")
         }
     }
 }

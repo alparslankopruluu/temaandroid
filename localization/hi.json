@@ -459,5 +459,9 @@
   "setup.still.step.1": "अभी सहेजी गई फ़ोटो खोलें।",
   "setup.still.step.3": "जोड़ें पर टैप करें। आपकी नई लॉक स्क्रीन तैयार है।",
   "pro.benefit.library": "पूरी 4K लाइब्रेरी, हर दिन नए वॉलपेपर",
-  "pro.benefit.aiStudio": "AI Studio: हर महीने 20 वॉलपेपर"
+  "pro.benefit.aiStudio": "AI Studio: हर महीने 20 वॉलपेपर",
+  "motion.notNow": "अभी नहीं",
+  "motion.clipMissing": "वह वीडियो अब इस iPhone पर नहीं है। दूसरा वर्शन सहेजने के लिए वीडियो फिर से चुनें।",
+  "ai.error.proMismatch.title": "हम आपके Pro की पुष्टि नहीं कर सके",
+  "ai.error.proMismatch.detail": "अपनी खरीदारी बहाल करें, फिर दोबारा कोशिश करें। यह कोशिश गिनी नहीं गई।"
 }

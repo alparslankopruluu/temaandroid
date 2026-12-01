@@ -459,5 +459,9 @@
   "setup.still.step.1": "Apri la foto che hai appena salvato.",
   "setup.still.step.3": "Tocca Aggiungi. La nuova schermata di blocco è pronta.",
   "pro.benefit.library": "Tutta la libreria 4K, con nuovi sfondi ogni giorno",
-  "pro.benefit.aiStudio": "AI Studio: 20 sfondi al mese"
+  "pro.benefit.aiStudio": "AI Studio: 20 sfondi al mese",
+  "motion.notNow": "Non ora",
+  "motion.clipMissing": "Quel video non è più su questo iPhone. Scegli di nuovo il video per salvare un’altra versione.",
+  "ai.error.proMismatch.title": "Non siamo riusciti a confermare il tuo Pro",
+  "ai.error.proMismatch.detail": "Ripristina gli acquisti e riprova. Questo tentativo non è stato conteggiato."
 }

@@ -459,5 +459,9 @@
   "setup.still.step.1": "Åbn det billede, du lige har gemt.",
   "setup.still.step.3": "Tryk på Tilføj. Din nye låseskærm er klar.",
   "pro.benefit.library": "Hele 4K-biblioteket med nye baggrunde hver dag",
-  "pro.benefit.aiStudio": "AI Studio: 20 baggrunde om måneden"
+  "pro.benefit.aiStudio": "AI Studio: 20 baggrunde om måneden",
+  "motion.notNow": "Ikke nu",
+  "motion.clipMissing": "Den video findes ikke længere på denne iPhone. Vælg videoen igen for at gemme en anden version.",
+  "ai.error.proMismatch.title": "Vi kunne ikke bekræfte dit Pro",
+  "ai.error.proMismatch.detail": "Gendan dine køb, og prøv igen. Dette forsøg talte ikke med."
 }

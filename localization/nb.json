@@ -459,5 +459,9 @@
   "setup.still.step.1": "Åpne bildet du nettopp lagret.",
   "setup.still.step.3": "Trykk på Legg til. Den nye låseskjermen er klar.",
   "pro.benefit.library": "Hele 4K-biblioteket, nye bakgrunner hver dag",
-  "pro.benefit.aiStudio": "AI Studio: 20 bakgrunner i måneden"
+  "pro.benefit.aiStudio": "AI Studio: 20 bakgrunner i måneden",
+  "motion.notNow": "Ikke nå",
+  "motion.clipMissing": "Den videoen finnes ikke lenger på denne iPhonen. Velg videoen på nytt for å lagre en annen versjon.",
+  "ai.error.proMismatch.title": "Vi kunne ikke bekrefte Pro-abonnementet ditt",
+  "ai.error.proMismatch.detail": "Gjenopprett kjøpene dine, og prøv igjen. Dette forsøket ble ikke telt."
 }

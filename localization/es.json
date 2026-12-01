@@ -459,5 +459,9 @@
   "setup.still.step.1": "Abre la foto que acabas de guardar.",
   "setup.still.step.3": "Toca Añadir. Tu nueva pantalla bloqueada está lista.",
   "pro.benefit.library": "Toda la biblioteca 4K, con fondos nuevos cada día",
-  "pro.benefit.aiStudio": "AI Studio: 20 fondos al mes"
+  "pro.benefit.aiStudio": "AI Studio: 20 fondos al mes",
+  "motion.notNow": "Ahora no",
+  "motion.clipMissing": "Ese vídeo ya no está en este iPhone. Vuelve a elegir el vídeo para guardar otra versión.",
+  "ai.error.proMismatch.title": "No pudimos confirmar tu Pro",
+  "ai.error.proMismatch.detail": "Restaura tus compras e inténtalo de nuevo. Este intento no ha contado."
 }

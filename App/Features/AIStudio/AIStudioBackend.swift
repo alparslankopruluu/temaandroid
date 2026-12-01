@@ -28,6 +28,8 @@ enum AIStudioFailure: Error, Equatable, Sendable {
     case inProgress
     case generationFailed
     case invalidResponse
+    /// The app believes the user is Pro but the server still says no after a refresh and one retry.
+    case proNotRecognized
 
     /// Stable analytics value; never includes user content.
     var reason: String {
@@ -41,6 +43,7 @@ enum AIStudioFailure: Error, Equatable, Sendable {
         case .inProgress: "in_progress"
         case .generationFailed: "generation"
         case .invalidResponse: "response"
+        case .proNotRecognized: "pro_not_recognized"
         }
     }
 
@@ -48,7 +51,7 @@ enum AIStudioFailure: Error, Equatable, Sendable {
     var keepsRequestID: Bool {
         switch self {
         case .offline, .busy, .inProgress, .invalidResponse, .unauthorized: true
-        case .unavailable, .proRequired, .quotaReached, .generationFailed: false
+        case .unavailable, .proRequired, .quotaReached, .generationFailed, .proNotRecognized: false
         }
     }
 }
@@ -173,7 +176,9 @@ struct HTTPAIStudioBackend: AIStudioBackend {
     let baseURL: URL
     let tokens: AIStudioTokenProvider
     var session: URLSession = .shared
-    var attempts = 3
+    /// The model answers in 6 to 12 s: two attempts of at most 45 s each keep the wait bounded.
+    var attempts = 2
+    var generateTimeout: TimeInterval = 45
     var retryDelay: Duration = .seconds(3)
 
     func quota(refresh: Bool) async throws -> AIStudioQuota {
@@ -191,7 +196,7 @@ struct HTTPAIStudioBackend: AIStudioBackend {
         while true {
             attempt += 1
             do {
-                let body = try await send(path: "v1/generate", refresh: refresh, method: "POST", payload: payload, timeout: 90)
+                let body = try await send(path: "v1/generate", refresh: refresh, method: "POST", payload: payload, timeout: generateTimeout)
                 return try AIStudioResponseRules.image(from: body)
             } catch {
                 let failure = AIStudioResponseRules.failure(for: error)

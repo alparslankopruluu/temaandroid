@@ -459,5 +459,9 @@
   "setup.still.step.1": "Open the photo you just saved.",
   "setup.still.step.3": "Tap Add. Your new Lock Screen is ready.",
   "pro.benefit.library": "The full 4K library, new wallpapers every day",
-  "pro.benefit.aiStudio": "AI Studio: 20 wallpapers a month"
+  "pro.benefit.aiStudio": "AI Studio: 20 wallpapers a month",
+  "motion.notNow": "Not now",
+  "motion.clipMissing": "That video is no longer on this iPhone. Pick the video again to save another version.",
+  "ai.error.proMismatch.title": "We couldn’t confirm your Pro",
+  "ai.error.proMismatch.detail": "Restore your purchases, then try again. This try didn’t count."
 }

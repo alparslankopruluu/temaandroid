@@ -459,5 +459,9 @@
   "setup.still.step.1": "방금 저장한 사진을 엽니다.",
   "setup.still.step.3": "추가를 탭합니다. 새 잠금 화면이 완성됩니다.",
   "pro.benefit.library": "4K 라이브러리 전체, 매일 새 배경화면",
-  "pro.benefit.aiStudio": "AI Studio: 매월 배경화면 20개"
+  "pro.benefit.aiStudio": "AI Studio: 매월 배경화면 20개",
+  "motion.notNow": "나중에",
+  "motion.clipMissing": "그 비디오가 이 iPhone에 더 이상 없습니다. 다른 버전을 저장하려면 비디오를 다시 선택하세요.",
+  "ai.error.proMismatch.title": "Pro를 확인하지 못했습니다",
+  "ai.error.proMismatch.detail": "구입 항목을 복원한 다음 다시 시도하세요. 이번 시도는 차감되지 않았습니다."
 }

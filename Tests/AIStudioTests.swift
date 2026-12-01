@@ -213,6 +213,75 @@ final class AIStudioTests: XCTestCase {
         XCTAssertEqual(model.failure, .generationFailed)
     }
 
+    @MainActor func testProUserTheServerDoesNotKnowIsRefreshedOnceAndRetried() async {
+        let backend = FakeAIStudioBackend(isPro: false)
+        var events: [AIStudioEvent] = []
+        let model = AIStudioModel(backend: backend, saver: FakeAIStudioSaver(), isPro: true, log: { event, _ in events.append(event) })
+        model.prepare = {}
+        var refreshes = 0
+        model.refreshEntitlements = { refreshes += 1; await backend.setPro(true); return true }
+        await model.generate()
+        XCTAssertEqual(model.phase, .result)
+        XCTAssertEqual(refreshes, 1)
+        let ids = await backend.requestIDs
+        XCTAssertEqual(ids.count, 2)
+        XCTAssertEqual(Set(ids).count, 1, "the retry reuses the request id")
+        XCTAssertFalse(events.contains(.proMismatch))
+    }
+
+    @MainActor func testPersistentProMismatchOffersRestoreAndIsLogged() async {
+        let backend = FakeAIStudioBackend(isPro: false)
+        var events: [AIStudioEvent] = []
+        let model = AIStudioModel(backend: backend, saver: FakeAIStudioSaver(), isPro: true, log: { event, _ in events.append(event) })
+        model.prepare = {}
+        model.refreshEntitlements = { true }
+        await model.generate()
+        XCTAssertEqual(model.failure, .proNotRecognized)
+        XCTAssertTrue(events.contains(.proMismatch))
+        let attempts = await backend.requestIDs.count
+        XCTAssertEqual(attempts, 2, "one retry, never more")
+    }
+
+    @MainActor func testTelemetryLogsTheRequestedPicksNotTheCurrentOnes() async throws {
+        let backend = FakeAIStudioBackend(delay: .milliseconds(200))
+        var logged: [(AIStudioEvent, [String: String]?)] = []
+        let requested = AIStudioSelection(subject: "koi", style: "papercut", mood: "calm", depth: false)
+        let model = AIStudioModel(backend: backend, saver: FakeAIStudioSaver(), selection: requested, isPro: true,
+                                  log: { logged.append(($0, $1)) })
+        model.prepare = {}
+        let running = Task { await model.generate() }
+        try await Task.sleep(for: .milliseconds(50))
+        model.selection = AIStudioSelection(subject: "fox", style: "anime", mood: "golden", depth: true)
+        await running.value
+        await model.save()
+        for event in [AIStudioEvent.generateStarted, .generateCompleted, .saved] {
+            let parameters = try XCTUnwrap(logged.last { $0.0 == event }?.1, "\(event)")
+            XCTAssertEqual(parameters["subject"], "koi", "\(event)")
+            XCTAssertEqual(parameters["mood"], "calm", "\(event)")
+        }
+    }
+
+    @MainActor func testCancelStopsWaitingAndKeepsTheRequestID() async throws {
+        let backend = FakeAIStudioBackend(delay: .seconds(5))
+        var events: [AIStudioEvent] = []
+        let model = AIStudioModel(backend: backend, saver: FakeAIStudioSaver(), isPro: true, log: { event, _ in events.append(event) })
+        model.prepare = {}
+        model.startGeneration()
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertEqual(model.phase, .generating)
+        model.cancelGeneration()
+        for _ in 0..<50 where model.phase == .generating { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertEqual(model.phase, .composing)
+        XCTAssertNil(model.failure)
+        XCTAssertTrue(events.contains(.generateCancelled))
+    }
+
+    func testClientWaitsAtMostTwoAttemptsOf45Seconds() throws {
+        let backend = HTTPAIStudioBackend(baseURL: try XCTUnwrap(URL(string: "https://ai.example.com")), tokens: StubTokens())
+        XCTAssertEqual(backend.attempts, 2)
+        XCTAssertEqual(backend.generateTimeout, 45)
+    }
+
     @MainActor func testUnconfiguredStudioReportsUnavailable() async {
         let model = model(nil)
         XCTAssertEqual(model.failure, .unavailable)

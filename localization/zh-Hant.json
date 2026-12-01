@@ -459,5 +459,9 @@
   "setup.still.step.1": "打開剛剛儲存的照片。",
   "setup.still.step.3": "點一下「加入」，新的鎖定畫面就設定好了。",
   "pro.benefit.library": "完整 4K 背景圖片庫，每天上新",
-  "pro.benefit.aiStudio": "AI Studio：每月 20 張背景圖片"
+  "pro.benefit.aiStudio": "AI Studio：每月 20 張背景圖片",
+  "motion.notNow": "以後再說",
+  "motion.clipMissing": "這部影片已不在此 iPhone 上。請重新選擇影片以儲存另一個版本。",
+  "ai.error.proMismatch.title": "無法確認你的 Pro",
+  "ai.error.proMismatch.detail": "請回復購買項目後再試一次。這次嘗試不計入次數。"
 }

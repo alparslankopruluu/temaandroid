@@ -459,5 +459,9 @@
   "setup.still.step.1": "เปิดรูปภาพที่เพิ่งบันทึก",
   "setup.still.step.3": "แตะ เพิ่ม หน้าจอล็อคใหม่ของคุณพร้อมแล้ว",
   "pro.benefit.library": "คลังภาพ 4K ทั้งหมด มีภาพใหม่ทุกวัน",
-  "pro.benefit.aiStudio": "AI Studio: 20 ภาพต่อเดือน"
+  "pro.benefit.aiStudio": "AI Studio: 20 ภาพต่อเดือน",
+  "motion.notNow": "ไว้ทีหลัง",
+  "motion.clipMissing": "วิดีโอนั้นไม่อยู่ใน iPhone เครื่องนี้แล้ว เลือกวิดีโออีกครั้งเพื่อบันทึกอีกเวอร์ชัน",
+  "ai.error.proMismatch.title": "ยืนยันสถานะ Pro ของคุณไม่ได้",
+  "ai.error.proMismatch.detail": "กู้คืนการซื้อ แล้วลองอีกครั้ง ครั้งนี้ไม่ถูกนับ"
 }

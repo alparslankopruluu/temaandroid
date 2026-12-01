@@ -459,5 +459,9 @@
   "setup.still.step.1": "Buka foto yang baru Anda simpan.",
   "setup.still.step.3": "Ketuk Tambah. Layar Terkunci baru Anda siap.",
   "pro.benefit.library": "Seluruh pustaka 4K, wallpaper baru setiap hari",
-  "pro.benefit.aiStudio": "AI Studio: 20 wallpaper per bulan"
+  "pro.benefit.aiStudio": "AI Studio: 20 wallpaper per bulan",
+  "motion.notNow": "Nanti saja",
+  "motion.clipMissing": "Video itu sudah tidak ada di iPhone ini. Pilih videonya lagi untuk menyimpan versi lain.",
+  "ai.error.proMismatch.title": "Kami tidak dapat memastikan Pro Anda",
+  "ai.error.proMismatch.detail": "Pulihkan pembelian Anda, lalu coba lagi. Percobaan ini tidak dihitung."
 }

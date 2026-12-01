@@ -459,5 +459,9 @@
   "setup.still.step.1": "打开刚刚保存的照片。",
   "setup.still.step.3": "轻点“添加”，新的锁定屏幕就设置好了。",
   "pro.benefit.library": "完整 4K 墙纸库，每天上新",
-  "pro.benefit.aiStudio": "AI Studio：每月 20 张墙纸"
+  "pro.benefit.aiStudio": "AI Studio：每月 20 张墙纸",
+  "motion.notNow": "以后再说",
+  "motion.clipMissing": "这个视频已不在此 iPhone 上。请重新选择视频以存储另一个版本。",
+  "ai.error.proMismatch.title": "无法确认你的 Pro",
+  "ai.error.proMismatch.detail": "请恢复购买项目后重试。这次尝试不计入次数。"
 }

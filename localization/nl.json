@@ -459,5 +459,9 @@
   "setup.still.step.1": "Open de foto die je net hebt bewaard.",
   "setup.still.step.3": "Tik op Voeg toe. Je nieuwe toegangsscherm is klaar.",
   "pro.benefit.library": "De hele 4K-bibliotheek, elke dag nieuwe achtergronden",
-  "pro.benefit.aiStudio": "AI Studio: 20 achtergronden per maand"
+  "pro.benefit.aiStudio": "AI Studio: 20 achtergronden per maand",
+  "motion.notNow": "Niet nu",
+  "motion.clipMissing": "Die video staat niet meer op deze iPhone. Kies de video opnieuw om een andere versie te bewaren.",
+  "ai.error.proMismatch.title": "We konden je Pro niet bevestigen",
+  "ai.error.proMismatch.detail": "Herstel je aankopen en probeer het opnieuw. Deze poging telde niet mee."
 }

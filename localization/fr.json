@@ -459,5 +459,9 @@
   "setup.still.step.1": "Ouvre la photo que tu viens d’enregistrer.",
   "setup.still.step.3": "Touche Ajouter. Ton nouvel écran verrouillé est prêt.",
   "pro.benefit.library": "Toute la bibliothèque 4K, de nouveaux fonds chaque jour",
-  "pro.benefit.aiStudio": "AI Studio : 20 fonds d’écran par mois"
+  "pro.benefit.aiStudio": "AI Studio : 20 fonds d’écran par mois",
+  "motion.notNow": "Pas maintenant",
+  "motion.clipMissing": "Cette vidéo n’est plus sur cet iPhone. Choisis à nouveau la vidéo pour enregistrer une autre version.",
+  "ai.error.proMismatch.title": "Impossible de confirmer ton Pro",
+  "ai.error.proMismatch.detail": "Restaure tes achats, puis réessaie. Cet essai n’a pas été compté."
 }

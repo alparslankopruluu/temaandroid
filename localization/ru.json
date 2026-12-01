@@ -459,5 +459,9 @@
   "setup.still.step.1": "Откройте фото, которое вы только что сохранили.",
   "setup.still.step.3": "Нажмите «Добавить». Новый экран блокировки готов.",
   "pro.benefit.library": "Вся библиотека 4K, новые обои каждый день",
-  "pro.benefit.aiStudio": "AI Studio: 20 обоев в месяц"
+  "pro.benefit.aiStudio": "AI Studio: 20 обоев в месяц",
+  "motion.notNow": "Не сейчас",
+  "motion.clipMissing": "Этого видео больше нет на iPhone. Выберите видео снова, чтобы сохранить другую версию.",
+  "ai.error.proMismatch.title": "Не удалось подтвердить Pro",
+  "ai.error.proMismatch.detail": "Восстановите покупки и попробуйте снова. Эта попытка не засчитана."
 }

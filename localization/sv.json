@@ -459,5 +459,9 @@
   "setup.still.step.1": "Öppna bilden du just sparade.",
   "setup.still.step.3": "Tryck på Lägg till. Din nya låsskärm är klar.",
   "pro.benefit.library": "Hela 4K-biblioteket, nya bakgrunder varje dag",
-  "pro.benefit.aiStudio": "AI Studio: 20 bakgrunder i månaden"
+  "pro.benefit.aiStudio": "AI Studio: 20 bakgrunder i månaden",
+  "motion.notNow": "Inte nu",
+  "motion.clipMissing": "Den videon finns inte längre på den här iPhonen. Välj videon igen för att spara en annan version.",
+  "ai.error.proMismatch.title": "Vi kunde inte bekräfta ditt Pro",
+  "ai.error.proMismatch.detail": "Återställ dina köp och försök igen. Det här försöket räknades inte."
 }

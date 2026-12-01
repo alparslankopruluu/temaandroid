@@ -43,7 +43,7 @@ struct AIStudioResultView: View {
             }
             saveButton
             HStack(spacing: 12) {
-                secondary(title: "ai.regenerate", symbol: "arrow.clockwise") { Task { await model.generate() } }
+                secondary(title: "ai.regenerate", symbol: "arrow.clockwise") { model.startGeneration() }
                     .disabled(model.primaryAction != .generate)
                     .opacity(model.primaryAction == .generate ? 1 : 0.45)
                 secondary(title: "ai.change", symbol: "slider.horizontal.3") { model.backToPicks() }

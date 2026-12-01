@@ -459,5 +459,9 @@
   "setup.still.step.1": "Mở ảnh bạn vừa lưu.",
   "setup.still.step.3": "Chạm Thêm. Màn hình khóa mới của bạn đã sẵn sàng.",
   "pro.benefit.library": "Toàn bộ thư viện 4K, hình nền mới mỗi ngày",
-  "pro.benefit.aiStudio": "AI Studio: 20 hình nền mỗi tháng"
+  "pro.benefit.aiStudio": "AI Studio: 20 hình nền mỗi tháng",
+  "motion.notNow": "Để sau",
+  "motion.clipMissing": "Video đó không còn trên iPhone này. Hãy chọn lại video để lưu một phiên bản khác.",
+  "ai.error.proMismatch.title": "Chúng tôi chưa xác nhận được gói Pro của bạn",
+  "ai.error.proMismatch.detail": "Hãy khôi phục giao dịch mua rồi thử lại. Lần thử này không bị tính."
 }

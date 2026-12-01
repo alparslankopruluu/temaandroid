@@ -459,5 +459,9 @@
   "setup.still.step.1": "Az önce kaydettiğin fotoğrafı aç.",
   "setup.still.step.3": "Ekle’ye dokun. Yeni Kilitli Ekranın hazır.",
   "pro.benefit.library": "4K kütüphanenin tamamı, her gün yeni duvar kâğıtları",
-  "pro.benefit.aiStudio": "AI Studio: Ayda 20 duvar kâğıdı"
+  "pro.benefit.aiStudio": "AI Studio: Ayda 20 duvar kâğıdı",
+  "motion.notNow": "Şimdi değil",
+  "motion.clipMissing": "Bu video artık bu iPhone’da yok. Başka bir sürüm kaydetmek için videoyu yeniden seç.",
+  "ai.error.proMismatch.title": "Pro aboneliğini doğrulayamadık",
+  "ai.error.proMismatch.detail": "Satın alımlarını geri yükle ve tekrar dene. Bu deneme sayılmadı."
 }

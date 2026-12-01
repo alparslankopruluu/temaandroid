@@ -459,5 +459,9 @@
   "setup.still.step.1": "Otwórz zapisane przed chwilą zdjęcie.",
   "setup.still.step.3": "Stuknij Dodaj. Nowy ekran blokady jest gotowy.",
   "pro.benefit.library": "Cała biblioteka 4K, nowe tapety codziennie",
-  "pro.benefit.aiStudio": "AI Studio: 20 tapet miesięcznie"
+  "pro.benefit.aiStudio": "AI Studio: 20 tapet miesięcznie",
+  "motion.notNow": "Nie teraz",
+  "motion.clipMissing": "Tego wideo nie ma już na tym iPhonie. Wybierz wideo ponownie, aby zapisać inną wersję.",
+  "ai.error.proMismatch.title": "Nie udało się potwierdzić Twojego Pro",
+  "ai.error.proMismatch.detail": "Przywróć zakupy i spróbuj ponownie. Ta próba nie została policzona."
 }

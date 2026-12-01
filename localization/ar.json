@@ -459,5 +459,9 @@
   "setup.still.step.1": "افتح الصورة التي حفظتها للتو.",
   "setup.still.step.3": "اضغط على «إضافة». شاشة القفل الجديدة جاهزة.",
   "pro.benefit.library": "مكتبة 4K كاملة، وخلفيات جديدة كل يوم",
-  "pro.benefit.aiStudio": "AI Studio: ‏20 خلفية شهريًا"
+  "pro.benefit.aiStudio": "AI Studio: ‏20 خلفية شهريًا",
+  "motion.notNow": "ليس الآن",
+  "motion.clipMissing": "لم يعد هذا الفيديو موجودًا على iPhone. اختر الفيديو مرة أخرى لحفظ نسخة أخرى.",
+  "ai.error.proMismatch.title": "تعذّر تأكيد اشتراك Pro",
+  "ai.error.proMismatch.detail": "استعد مشترياتك ثم حاول مرة أخرى. لم تُحتسب هذه المحاولة."
 }

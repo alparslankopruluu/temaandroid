@@ -459,5 +459,9 @@
   "setup.still.step.1": "保存した写真を開きます。",
   "setup.still.step.3": "「追加」をタップ。新しいロック画面の完成です。",
   "pro.benefit.library": "4Kライブラリすべて。毎日新しい壁紙",
-  "pro.benefit.aiStudio": "AI Studio：毎月20枚の壁紙"
+  "pro.benefit.aiStudio": "AI Studio：毎月20枚の壁紙",
+  "motion.notNow": "今はしない",
+  "motion.clipMissing": "そのビデオはこのiPhoneにもうありません。別のバージョンを保存するには、ビデオをもう一度選んでください。",
+  "ai.error.proMismatch.title": "Proを確認できませんでした",
+  "ai.error.proMismatch.detail": "購入を復元してから、もう一度お試しください。今回の試行はカウントされていません。"
 }

@@ -459,5 +459,9 @@
   "setup.still.step.1": "Öffne das Foto, das du gerade gesichert hast.",
   "setup.still.step.3": "Tippe auf „Hinzufügen“. Dein neuer Sperrbildschirm ist fertig.",
   "pro.benefit.library": "Die ganze 4K-Bibliothek, jeden Tag neue Hintergründe",
-  "pro.benefit.aiStudio": "AI Studio: 20 Hintergründe pro Monat"
+  "pro.benefit.aiStudio": "AI Studio: 20 Hintergründe pro Monat",
+  "motion.notNow": "Nicht jetzt",
+  "motion.clipMissing": "Dieses Video ist nicht mehr auf diesem iPhone. Wähle das Video erneut, um eine andere Version zu sichern.",
+  "ai.error.proMismatch.title": "Wir konnten dein Pro nicht bestätigen",
+  "ai.error.proMismatch.detail": "Stelle deine Käufe wieder her und versuche es erneut. Dieser Versuch zählt nicht."
 }
