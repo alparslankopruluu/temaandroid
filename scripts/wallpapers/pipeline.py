@@ -2,26 +2,33 @@
 """Turn generated source images into the static wallpaper library (manifest v1).
 
     python3 scripts/wallpapers/pipeline.py --src SRC --work WORK \
-        --out remote-content/public/wallpapers/v1 --release-date 2026-12-15
+        --out content-worker/public/wallpapers/v1 --ids scripts/wallpapers/selected-1.0.5.txt \
+        --exclude scripts/wallpapers/excluded-1.0.5.tsv --daily-order scripts/wallpapers/daily-1.0.5.txt \
+        --daily-from 2026-12-01 --visible 100
 
 For every prompt in prompts.json with a source file SRC/<id>.(png|jpg|jpeg|webp|heic):
-  1. check the source (decodes, short side, aspect, byte size),
-  2. centre-crop and Lanczos-scale to 2160x4680, encode OUT/f/<id>.heic (sips) and a
-     540x1170 JPEG OUT/t/<id>.jpg (ffmpeg),
-  3. measure dominant colour, perceptual hash, blankness and true-black share,
-  4. reject near-duplicates and blank frames (outputs move to WORK/rejected/),
-  5. write contact sheets and review.html under WORK/review/,
-  6. write OUT/manifest.json with the release schedule.
+  1. check the source (decodes, size, aspect, byte size); never upscale,
+  2. centre-crop to 9:19.5 without scaling (Seedream 9:21 4K = 1789x4176 -> 1788x3876: the HEIC
+     encoder only writes even widths), encode OUT/f/<id>.heic (sips) and a 540x1170 JPEG OUT/t/<id>.jpg (ffmpeg, ~55 KB),
+  3. measure dominant colour, perceptual hash, blankness, true-black share, uniform borders and
+     how calm the upper third is,
+  4. reject blank frames, bordered/framed images and ids listed in --exclude (outputs move to
+     WORK/rejected/); report near-duplicate pairs; drop the `amoled` tag when the image is not
+     mostly true black and the `depth` collection when the upper third is busy,
+  5. write labelled contact sheets, review.html and qa.csv under WORK/review/,
+  6. write OUT/manifest.json with the release schedule (see `schedule`).
 
 Idempotent and resumable: WORK/state.json records each id's source signature; an id whose
-source and outputs are unchanged is skipped. Dates already in OUT/manifest.json are kept,
-so re-running never moves a published item. Only the Python standard library, ffmpeg,
-ffprobe and sips are used. Nothing here uploads or deploys.
+source and outputs are unchanged is skipped. Dates already in OUT/manifest.json are kept unless
+--reschedule, so re-running never moves a published item. Python standard library, ffmpeg,
+ffprobe and sips; Pillow only for the text labels on contact sheets (unlabelled without it).
+Nothing here uploads or deploys.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import html
 import json
@@ -36,21 +43,26 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PIPELINE_VERSION = 3   # bump to force every id to re-encode after a processing change
-FULL_W, FULL_H = 2160, 4680
+PIPELINE_VERSION = 5   # bump to force every id to re-encode after a processing change
+FULL_W, FULL_H = 1788, 3876            # 9:19.5 from Seedream 4.5 9:21 4K (1789 wide): HEVC needs an even width
 THUMB_W, THUMB_H = 540, 1170
-SAMPLE_W, SAMPLE_H = 135, 292          # analysis sample (1/16 of full)
+SAMPLE_W, SAMPLE_H = 270, 585          # analysis sample (about 1/6.6 of full)
 GRID_W, GRID_H = 6, 13
 SOURCE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".heic")
-MIN_SHORT_SIDE = 1000
-ASPECT_RANGE = (0.40, 0.60)            # source width / height; target is 9/19.5 = 0.4615
+ASPECT_RANGE = (0.40, 0.47)            # source width / height; must be at or taller than 9/19.5
 MIN_SOURCE_BYTES = 20_000
 MAX_FULL_BYTES = 8_000_000
 MAX_THUMB_BYTES = 150_000
-THUMB_TARGET_BYTES = 55_000            # aim near 50 KB; the scale stops at q 24 for very busy images
-THUMB_QSCALES = (3, 5, 7, 9, 12, 15, 19, 24)
+THUMB_TARGET_BYTES = 55_000
+THUMB_QSCALES = (2, 3, 4, 5, 6, 7, 8, 9, 11, 13, 15, 19, 24)
+BLACK_LUMA = 10                        # "true black" on OLED after JPEG/HEIC noise
+AMOLED_MIN_BLACK = 0.50                # keep the amoled tag only when at least half the frame is true black
+DEPTH_MAX_BUSY = 0.06                  # share of upper-third pixels with a visible edge (calibrated by eye)
+BORDER_MIN_LINES = 3                   # uniform lines (sample px, ~1.1%) at an edge that count as a band
 CATEGORY_ORDER = ["space", "nature", "ocean", "city", "cars", "animals", "abstract", "minimal", "neon", "anime"]
-DEFAULT_FEATURES = {"aiStudio": True, "iconThemes": True, "island": True}
+DEFAULT_FEATURES = {"aiStudio": True, "iconThemes": False, "island": True}
+# LivePhotoCompatibility.standard is the app's built-in default (WallpaperMotionRules.defaultRecipe).
+DEFAULT_RECIPE = "standard"
 
 
 # ---------------------------------------------------------------- helpers
@@ -99,13 +111,51 @@ def dhash(gray: list[int], width: int, height: int) -> int:
     return bits
 
 
+def _stats(values: list[int]) -> tuple[float, float]:
+    mean = sum(values) / len(values)
+    return mean, (sum((v - mean) ** 2 for v in values) / len(values)) ** 0.5
+
+
+def border_bands(gray: list[int], width: int, height: int) -> dict[str, dict]:
+    """Per edge: how many lines from the edge are flat and alike, and the step into the content.
+
+    A band is a run of lines (rows for top/bottom, columns for left/right) that are each nearly
+    uniform (std < 3) and within 4 levels of the outermost line. A real frame or paper margin is a
+    band followed by a step: the next lines are busy or clearly different. A smooth sky is a run of
+    uniform rows too, but it fades without a step, so `step` tells them apart."""
+    def line(edge: str, k: int) -> list[int]:
+        if edge == "top":
+            return gray[k * width:(k + 1) * width]
+        if edge == "bottom":
+            return gray[(height - 1 - k) * width:(height - k) * width]
+        x = k if edge == "left" else width - 1 - k
+        return gray[x::width]
+
+    result = {}
+    for edge in ("top", "bottom", "left", "right"):
+        limit = (height if edge in ("top", "bottom") else width) // 8
+        first_mean, _ = _stats(line(edge, 0))
+        lines = 0
+        band_mean = first_mean
+        for k in range(limit):
+            mean, std = _stats(line(edge, k))
+            if std >= 3 or abs(mean - first_mean) > 4:
+                break
+            lines += 1
+        step = 0.0
+        if 0 < lines < limit:
+            inner = [_stats(line(edge, k)) for k in range(lines, min(limit, lines + 3))]
+            step = max(max(abs(m - band_mean), s) for m, s in inner)
+        result[edge] = {"lines": lines, "mean": round(band_mean, 1), "step": round(step, 1)}
+    return result
+
+
 def analyse(rgb: bytes) -> dict:
     n = SAMPLE_W * SAMPLE_H
     if len(rgb) != n * 3:
         raise RuntimeError(f"analysis sample has {len(rgb)} bytes, expected {n * 3}")
     gray = [(rgb[i] * 299 + rgb[i + 1] * 587 + rgb[i + 2] * 114) // 1000 for i in range(0, n * 3, 3)]
-    mean = sum(gray) / n
-    std = (sum((g - mean) ** 2 for g in gray) / n) ** 0.5
+    mean, std = _stats(gray)
     buckets: Counter = Counter()
     sums: dict[int, list[int]] = {}
     for i in range(0, n * 3, 3):
@@ -129,14 +179,38 @@ def analyse(rgb: bytes) -> dict:
                     cell[ch] += sum(row[ch::3])
             area = (y1 - y0) * (x1 - x0)
             grid += [round(v / area) for v in cell]
+    # calm upper third: share of pixels whose right or lower neighbour differs by more than 10 levels
+    top = SAMPLE_H // 3
+    busy = 0
+    for y in range(top - 1):
+        row, below = y * SAMPLE_W, (y + 1) * SAMPLE_W
+        for x in range(SAMPLE_W - 1):
+            v = gray[row + x]
+            if abs(v - gray[row + x + 1]) > 10 or abs(v - gray[below + x]) > 10:
+                busy += 1
+    top_mean, top_std = _stats(gray[:top * SAMPLE_W])
     return {
         "color": f"#{r:02X}{g:02X}{b:02X}",
         "dhash": f"{dhash(gray, SAMPLE_W, SAMPLE_H):016x}",
         "grid": grid,
         "lumaStd": round(std, 2),
         "lumaRange": max(gray) - min(gray),
-        "blackShare": round(sum(1 for v in gray if v <= 8) / n, 3),
+        "blackShare": round(sum(1 for v in gray if v <= BLACK_LUMA) / n, 3),
+        "topBusy": round(busy / ((top - 1) * (SAMPLE_W - 1)), 4),
+        "topStd": round(top_std, 1),
+        "borders": border_bands(gray, SAMPLE_W, SAMPLE_H),
     }
+
+
+def border_verdict(borders: dict) -> str | None:
+    """A uniform band at an edge that ends in a clear step into the content = frame or margin."""
+    # a near-black band is the background of a dark or AMOLED piece, not a mat: only lighter bands count
+    framed = [e for e, b in borders.items()
+              if b["lines"] >= BORDER_MIN_LINES and b["step"] >= 12 and b["mean"] > 24]
+    if not framed:
+        return None
+    detail = ", ".join(f"{e} {borders[e]['lines']}px@{borders[e]['mean']:.0f}" for e in framed)
+    return f"uniform border at {detail} (sample px of {SAMPLE_W}x{SAMPLE_H})"
 
 
 # ---------------------------------------------------------------- per-image work
@@ -152,22 +226,23 @@ def process_one(item: dict, source: Path, out: Path, heic_quality: int) -> dict:
     record["sourceSize"] = [width, height]
     if size < MIN_SOURCE_BYTES:
         return {**record, "status": "rejected", "reason": f"source only {size} bytes"}
-    if min(width, height) < MIN_SHORT_SIDE:
-        return {**record, "status": "rejected", "reason": f"source {width}x{height} below {MIN_SHORT_SIDE}px short side"}
     aspect = width / height
     if not ASPECT_RANGE[0] <= aspect <= ASPECT_RANGE[1]:
         return {**record, "status": "rejected", "reason": f"aspect {aspect:.3f} outside {ASPECT_RANGE}"}
-    scale_up = FULL_H / height if aspect <= FULL_W / FULL_H else FULL_W / width
-    if scale_up > 1.6:
-        record["flags"].append(f"upscaled x{scale_up:.2f}: check softness")
+    # never upscale: the source must cover FULL_W x FULL_H after a crop
+    if width < FULL_W or height < FULL_H:
+        return {**record, "status": "rejected", "reason": f"source {width}x{height} smaller than {FULL_W}x{FULL_H}"}
+    scaled_h = height if width < FULL_W * 1.01 else round(height * FULL_W / width)
+    record["cropRows"] = scaled_h - FULL_H
 
     full = out / "f" / f"{item['id']}.heic"
     thumb = out / "t" / f"{item['id']}.jpg"
     with tempfile.TemporaryDirectory(prefix="wc-") as tmp:
         master = Path(tmp) / "master.png"
         small = Path(tmp) / "thumb.png"
-        graph = (f"[0:v]scale={FULL_W}:{FULL_H}:force_original_aspect_ratio=increase:flags=lanczos,"
-                 f"crop={FULL_W}:{FULL_H},format=rgb24,split=3[m][t][s];"
+        # a source up to 1% wider than FULL_W is only cropped; a wider one is first scaled down to FULL_W
+        fit = "" if width < FULL_W * 1.01 else f"scale={FULL_W}:-2:flags=lanczos,"
+        graph = (f"[0:v]{fit}crop={FULL_W}:{FULL_H},format=rgb24,split=3[m][t][s];"
                  f"[t]scale={THUMB_W}:{THUMB_H}:flags=lanczos[tt];"
                  f"[s]scale={SAMPLE_W}:{SAMPLE_H}:flags=area[ss]")
         try:
@@ -186,20 +261,32 @@ def process_one(item: dict, source: Path, out: Path, heic_quality: int) -> dict:
         except RuntimeError as error:
             return {**record, "status": "rejected", "reason": f"encode failed: {error}"}
     record.update(analyse(rgb))
+    record["fullSize"] = [FULL_W, FULL_H]
     record["fullBytes"] = full.stat().st_size
     record["thumbBytes"] = thumb.stat().st_size
     record["seconds"] = round(time.monotonic() - started, 2)
     if record["lumaRange"] < 12 or record["lumaStd"] < 1.0:
         return {**record, "status": "rejected", "reason": "mostly blank frame"}
+    framed = border_verdict(record["borders"])
+    if framed:
+        return {**record, "status": "rejected", "reason": framed}
     if record["fullBytes"] > MAX_FULL_BYTES:
         return {**record, "status": "rejected", "reason": f"HEIC {record['fullBytes']} bytes over {MAX_FULL_BYTES}"}
     if record["thumbBytes"] > MAX_THUMB_BYTES:
         return {**record, "status": "rejected", "reason": f"thumb {record['thumbBytes']} bytes over {MAX_THUMB_BYTES}"}
-    if "amoled" in item["tags"] and record["blackShare"] < 0.4:
-        record["flags"].append(f"amoled but only {record['blackShare']:.0%} true black")
-    if "depth" in item.get("collections", []):
-        record["flags"].append("depth: confirm top third is calm")
     return {**record, "status": "accepted"}
+
+
+def effective_metadata(item: dict, rec: dict) -> tuple[list[str], list[str], list[str]]:
+    """Tags and collections after the automatic QA, plus the reasons for anything dropped."""
+    tags, collections, notes = list(item["tags"]), list(item.get("collections", [])), []
+    if "amoled" in tags and rec.get("blackShare", 0) < AMOLED_MIN_BLACK:
+        tags.remove("amoled")
+        notes.append(f"amoled tag dropped: {rec.get('blackShare', 0):.0%} true black (< {AMOLED_MIN_BLACK:.0%})")
+    if "depth" in collections and rec.get("topBusy", 1) > DEPTH_MAX_BUSY:
+        collections.remove("depth")
+        notes.append(f"depth dropped: upper third busy {rec.get('topBusy', 1):.1%} (> {DEPTH_MAX_BUSY:.0%})")
+    return tags, collections, notes
 
 
 # ---------------------------------------------------------------- library steps
@@ -212,92 +299,139 @@ def move_rejected(item_id: str, out: Path, work: Path) -> None:
             shutil.move(str(path), str(target / path.name))
 
 
-def near_duplicates(prompts: list[dict], state: dict, threshold: int, max_rms: float) -> None:
-    """Duplicate = same structure (dHash within `threshold` bits) AND same colours (grid RMS)."""
-    kept: list[tuple[str, int, list[int]]] = []
-    for item in prompts:
-        rec = state.get(item["id"])
-        if not rec or rec.get("status") not in ("accepted", "duplicate"):
-            continue
-        value, grid = int(rec["dhash"], 16), rec["grid"]
-
-        def same(h: int, g: list[int]) -> bool:
-            if bin(value ^ h).count("1") > threshold:
-                return False
-            # compare only cells where either image has content, so two different small
-            # subjects on true black are not called duplicates just because the black matches
-            diffs = [(grid[k + c] - g[k + c]) ** 2 for k in range(0, len(g), 3)
-                     if max(grid[k:k + 3] + g[k:k + 3]) > 24 for c in range(3)]
-            if not diffs:
-                return True
-            return (sum(diffs) / len(diffs)) ** 0.5 <= max_rms
-
-        twin = next((other for other, h, g in kept if same(h, g)), None)
-        if twin:
-            rec["status"], rec["reason"] = "duplicate", f"near-duplicate of {twin}"
-        else:
-            rec["status"] = "accepted"
-            rec.pop("reason", None)
-            kept.append((item["id"], value, grid))
+def duplicate_pairs(prompts: list[dict], state: dict, threshold: int, max_rms: float) -> list[tuple]:
+    """Report pairs with the same structure (dHash within `threshold` bits) AND colours (grid RMS)."""
+    recs = [(p["id"], state[p["id"]]) for p in prompts
+            if state.get(p["id"], {}).get("status") in ("accepted", "rejected") and "dhash" in state[p["id"]]]
+    pairs = []
+    for i, (a, ra) in enumerate(recs):
+        for b, rb in recs[i + 1:]:
+            bits = bin(int(ra["dhash"], 16) ^ int(rb["dhash"], 16)).count("1")
+            if bits > threshold:
+                continue
+            ga, gb = ra["grid"], rb["grid"]
+            # only cells where either image has content, so different subjects on black do not match
+            diffs = [(ga[k + c] - gb[k + c]) ** 2 for k in range(0, len(ga), 3)
+                     if max(ga[k:k + 3] + gb[k:k + 3]) > 24 for c in range(3)]
+            rms = (sum(diffs) / len(diffs)) ** 0.5 if diffs else 0.0
+            if rms <= max_rms:
+                pairs.append((a, b, bits, round(rms, 1)))
+    return pairs
 
 
-def schedule(accepted: list[dict], previous: dict[str, str], release: dt.date, visible: int,
-             per_day: int) -> dict[str, str]:
-    """Round-robin across categories; first `visible` dated at release, then `per_day` a day."""
+def round_robin(items: list[dict]) -> list[str]:
     by_category: dict[str, list[dict]] = {c: [] for c in CATEGORY_ORDER}
-    for item in accepted:
+    for item in items:
         by_category.setdefault(item["category"], []).append(item)
     order: list[str] = []
-    depth = max((len(v) for v in by_category.values()), default=0)
-    for i in range(depth):
+    for i in range(max((len(v) for v in by_category.values()), default=0)):
         for category in by_category:
             if i < len(by_category[category]):
                 order.append(by_category[category][i]["id"])
-    dates: dict[str, str] = {i: previous[i] for i in order if i in previous}
-    used = Counter(dates.values())
-    day, cap = release, visible
-    for item_id in order:
+    return order
+
+
+def schedule(accepted: list[dict], previous: dict[str, str], daily_from: dt.date, visible: int,
+             daily_order: list[str]) -> dict[str, str]:
+    """One item per day, so the app's "Today" (first item dated today) is never ambiguous.
+
+    The daily tail is `daily_order` (ids, in order) followed by any accepted id not in the
+    back catalogue; it starts on `daily_from`, one per day. The back catalogue (`visible` items,
+    round-robin across categories) is dated one per day backwards from the day before
+    `daily_from`, so it is visible on release and sorts newest first without ties. Dates in
+    `previous` are kept; new ids take the next free day after the last one in use."""
+    ids = {p["id"] for p in accepted}
+    tail = [i for i in daily_order if i in ids]
+    back = [i for i in round_robin([p for p in accepted if p["id"] not in tail]) if i not in previous]
+    extra = back[visible:]
+    back = back[:visible]
+    tail += [i for i in round_robin([p for p in accepted if p["id"] in extra])]
+    dates: dict[str, str] = {i: previous[i] for i in ids if i in previous}
+    used = set(dates.values())
+    day = daily_from - dt.timedelta(days=1)
+    for item_id in back:
         if item_id in dates:
             continue
-        while used[day.isoformat()] >= cap:
-            day, cap = day + dt.timedelta(days=1), per_day
+        while day.isoformat() in used:
+            day -= dt.timedelta(days=1)
         dates[item_id] = day.isoformat()
-        used[day.isoformat()] += 1
+        used.add(day.isoformat())
+    day = max([daily_from] + [dt.date.fromisoformat(d) + dt.timedelta(days=1) for d in used if d >= daily_from.isoformat()])
+    for item_id in tail:
+        if item_id in dates:
+            continue
+        dates[item_id] = day.isoformat()
+        day += dt.timedelta(days=1)
     return dates
 
 
-def contact_sheets(prompts: list[dict], state: dict, out: Path, review: Path, cols: int, width: int) -> int:
-    """One sheet per category with every accepted image, `cols` across, `width` px wide."""
+def label(item: dict, tags: list[str], collections: list[str]) -> str:
+    parts = [item["id"], "PRO" if item["pro"] else "FREE"]
+    if "depth" in collections:
+        parts.append("DEPTH")
+    if "amoled" in tags:
+        parts.append("AMOLED")
+    return " ".join(parts)
+
+
+def contact_sheets(prompts: list[dict], state: dict, meta: dict, out: Path, review: Path, cols: int = 8) -> int:
+    """One labelled sheet per category of accepted images, built from the final thumbnails."""
     review.mkdir(parents=True, exist_ok=True)
     for old in review.glob("sheet-*.jpg"):
         old.unlink()
-    cell_w = width // cols
-    cell_h = cell_w * THUMB_H // THUMB_W
-    lines, sheets = [], 0
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        print("Pillow missing: contact sheets skipped", file=sys.stderr)
+        return 0
+    cell_w, cell_h, bar = 300, 650, 34
+    try:
+        font = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 22)
+    except OSError:
+        font = ImageFont.load_default()
+    sheets, lines = 0, []
     for category in CATEGORY_ORDER:
-        ids = [p["id"] for p in prompts if p["category"] == category
-               and state.get(p["id"], {}).get("status") == "accepted"]
+        ids = [p for p in prompts if p["category"] == category and state.get(p["id"], {}).get("status") == "accepted"]
         if not ids:
             continue
-        per_sheet = -(-len(ids) // cols) * cols
-        for start in range(0, len(ids), per_sheet):
-            chunk = ids[start:start + per_sheet]
-            name = f"sheet-{category}.jpg"
-            cmd = ["ffmpeg", "-v", "error", "-y"]
-            for item_id in chunk:
-                cmd += ["-i", str(out / "t" / f"{item_id}.jpg")]
-            pads = per_sheet - len(chunk)
-            for _ in range(pads):
-                cmd += ["-f", "lavfi", "-i", f"color=c=0x202020:s={THUMB_W}x{THUMB_H}:d=1"]
-            scaled = "".join(f"[{i}:v]scale={cell_w - 8}:{cell_h - 8},pad={cell_w}:{cell_h}:4:4:color=0x111111[c{i}];"
-                             for i in range(per_sheet))
-            layout = "|".join(f"{(i % cols) * cell_w}_{(i // cols) * cell_h}" for i in range(per_sheet))
-            graph = scaled + "".join(f"[c{i}]" for i in range(per_sheet)) + f"xstack=inputs={per_sheet}:layout={layout}"
-            run(cmd + ["-filter_complex", graph, "-frames:v", "1", "-q:v", "4", str(review / name)])
-            lines.append(f"{name}: " + " ".join(chunk))
-            sheets += 1
+        rows = -(-len(ids) // cols)
+        sheet = Image.new("RGB", (cols * cell_w, rows * (cell_h + bar)), (17, 17, 17))
+        draw = ImageDraw.Draw(sheet)
+        for n, item in enumerate(ids):
+            x, y = (n % cols) * cell_w, (n // cols) * (cell_h + bar)
+            with Image.open(out / "t" / f"{item['id']}.jpg") as im:
+                sheet.paste(im.convert("RGB").resize((cell_w - 6, cell_h - 6)), (x + 3, y + bar + 3))
+            draw.text((x + 6, y + 6), label(item, *meta[item["id"]][:2]), fill="white", font=font)
+        name = f"sheet-{category}.jpg"
+        sheet.save(review / name, quality=85)
+        lines.append(f"{name}: " + " ".join(p["id"] for p in ids))
+        sheets += 1
     (review / "sheets.txt").write_text("Row-major order, left to right, top to bottom.\n" + "\n".join(lines) + "\n")
     return sheets
+
+
+def qa_table(prompts: list[dict], state: dict, meta: dict, dates: dict, dup_pairs: list, review: Path) -> None:
+    twins: dict[str, list[str]] = {}
+    for a, b, bits, rms in dup_pairs:
+        twins.setdefault(a, []).append(f"{b} ({bits}b/{rms})")
+        twins.setdefault(b, []).append(f"{a} ({bits}b/{rms})")
+    with (review / "qa.csv").open("w", newline="") as handle:
+        w = csv.writer(handle)
+        w.writerow(["id", "category", "pro", "status", "reason", "date", "source", "output", "color",
+                    "blackShare", "topBusy", "topStd", "borders", "tags", "collections", "retag", "nearDuplicates",
+                    "fullBytes", "thumbBytes"])
+        for item in prompts:
+            rec = state.get(item["id"])
+            if not rec:
+                continue
+            tags, collections, notes = meta.get(item["id"], (item["tags"], item.get("collections", []), []))
+            borders = " ".join(f"{e[0]}{b['lines']}/{b['step']:.0f}" for e, b in rec.get("borders", {}).items())
+            w.writerow([item["id"], item["category"], "pro" if item["pro"] else "free", rec["status"],
+                        rec.get("reason", ""), dates.get(item["id"], ""), "x".join(map(str, rec.get("sourceSize", []))),
+                        "x".join(map(str, rec.get("fullSize", []))), rec.get("color", ""), rec.get("blackShare", ""),
+                        rec.get("topBusy", ""), rec.get("topStd", ""), borders, " ".join(tags), " ".join(collections),
+                        "; ".join(notes), "; ".join(twins.get(item["id"], [])), rec.get("fullBytes", ""),
+                        rec.get("thumbBytes", "")])
 
 
 def review_page(prompts: list[dict], state: dict, out: Path, review: Path) -> None:
@@ -313,31 +447,34 @@ def review_page(prompts: list[dict], state: dict, out: Path, review: Path) -> No
         flags = "; ".join(rec.get("flags", []))
         rows.append(f"<div class='c {rec['status']}'>{img}<b>{item['id']}</b> {item['category']} "
                     f"{'PRO' if item['pro'] else 'FREE'} <span style='background:{rec.get('color', '#000')}'>&nbsp;&nbsp;</span>"
-                    f"<br>{html.escape(rec.get('reason', '') or flags)}<p>{html.escape(item['prompt'][:220])}</p></div>")
+                    f"<br>{html.escape(rec.get('reason', '') or flags)}</div>")
     page = ("<!doctype html><meta charset=utf-8><title>Wallpaper review</title><style>"
             "body{background:#111;color:#ddd;font:12px system-ui}.c{display:inline-block;width:200px;vertical-align:top;"
-            "margin:6px}.c img{width:200px}.rejected,.duplicate{outline:2px solid #e44}</style>" + "".join(rows))
+            "margin:6px}.c img{width:200px}.rejected,.excluded{outline:2px solid #e44}</style>" + "".join(rows))
     (review / "review.html").write_text(page, encoding="utf-8")
 
 
-def write_manifest(out: Path, prompts: list[dict], state: dict, dates: dict[str, str], previous: dict) -> dict:
+def write_manifest(out: Path, prompts: list[dict], state: dict, meta: dict, dates: dict[str, str],
+                   features: dict, recipe: str | None) -> dict:
     items = []
     for item in sorted((p for p in prompts if p["id"] in dates), key=lambda p: (dates[p["id"]], p["id"])):
         rec = state[item["id"]]
-        entry = {"id": item["id"], "category": item["category"], "tags": item["tags"]}
-        if item.get("collections"):
-            entry["collections"] = item["collections"]
+        tags, collections, _ = meta[item["id"]]
+        entry = {"id": item["id"], "category": item["category"], "tags": tags}
+        if collections:
+            entry["collections"] = collections
         entry.update({"color": rec["color"], "thumb": f"t/{item['id']}.jpg", "full": f"f/{item['id']}.heic",
                       "pro": item["pro"], "date": dates[item["id"]]})
         items.append(entry)
     manifest = {
         "version": 1,
         "generatedAt": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-        "features": previous.get("features", DEFAULT_FEATURES),
-        "livePhotoRecipe": previous.get("livePhotoRecipe", "default"),
-        "categories": [{"id": c, "titleKey": f"wall.category.{c}"} for c in CATEGORY_ORDER],
-        "items": items,
+        "features": features,
     }
+    if recipe:
+        manifest["livePhotoRecipe"] = recipe
+    manifest["categories"] = [{"id": c, "titleKey": f"wall.category.{c}"} for c in CATEGORY_ORDER]
+    manifest["items"] = items
     text = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")) + "\n"
     tmp = out / ".manifest.json.tmp"
     tmp.write_text(text, encoding="utf-8")
@@ -345,18 +482,40 @@ def write_manifest(out: Path, prompts: list[dict], state: dict, dates: dict[str,
     return manifest
 
 
+def read_list(path: Path | None) -> list[str]:
+    if not path:
+        return []
+    return [line.split()[0] for line in path.read_text().splitlines() if line.strip() and not line.startswith("#")]
+
+
+def read_exclusions(path: Path | None) -> dict[str, str]:
+    result: dict[str, str] = {}
+    if path:
+        for line in path.read_text().splitlines():
+            if line.strip() and not line.startswith("#"):
+                item_id, _, reason = line.partition("\t")
+                result[item_id.strip()] = reason.strip() or "excluded by review"
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--src", type=Path, required=True, help="folder of generated images named <id>.<ext>")
     parser.add_argument("--work", type=Path, required=True, help="state, rejects and review sheets (not deployed)")
-    parser.add_argument("--out", type=Path, required=True, help="hosting folder, e.g. remote-content/public/wallpapers/v1")
+    parser.add_argument("--out", type=Path, required=True, help="hosting folder, content-worker/public/wallpapers/v1")
     parser.add_argument("--prompts", type=Path, default=HERE / "prompts.json")
-    parser.add_argument("--release-date", type=dt.date.fromisoformat, required=True)
-    parser.add_argument("--visible", type=int, default=300, help="items visible on the release date")
-    parser.add_argument("--per-day", type=int, default=3, help="items released each day after that")
+    parser.add_argument("--ids", type=Path, help="only these ids (one per line); default every id with a source")
+    parser.add_argument("--exclude", type=Path, help="TSV id<TAB>reason of images rejected by human review")
+    parser.add_argument("--daily-order", type=Path, help="ids for the one-a-day tail, in release order")
+    parser.add_argument("--daily-from", type=dt.date.fromisoformat, required=True,
+                        help="first day of the one-a-day tail; the back catalogue is dated before it")
+    parser.add_argument("--visible", type=int, default=100, help="back-catalogue size, visible before --daily-from")
+    parser.add_argument("--reschedule", action="store_true", help="ignore dates in the existing manifest (pre-launch only)")
+    parser.add_argument("--features", default=json.dumps(DEFAULT_FEATURES), help="features object as JSON")
+    parser.add_argument("--recipe", default=DEFAULT_RECIPE, help="livePhotoRecipe; empty string omits the key")
     parser.add_argument("--heic-quality", type=int, default=75)
-    parser.add_argument("--dup-threshold", type=int, default=5, help="max dHash bit distance for a near-duplicate")
-    parser.add_argument("--dup-rms", type=float, default=12.0, help="max colour-grid RMS (0-255) for a near-duplicate")
+    parser.add_argument("--dup-threshold", type=int, default=10, help="max dHash bit distance for a reported pair")
+    parser.add_argument("--dup-rms", type=float, default=20.0, help="max colour-grid RMS (0-255) for a reported pair")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
     parser.add_argument("--force", action="store_true", help="re-encode every id even when unchanged")
     parser.add_argument("--no-sheets", action="store_true")
@@ -367,6 +526,11 @@ def main() -> int:
             print(f"missing tool: {tool}", file=sys.stderr)
             return 2
     prompts = json.loads(args.prompts.read_text(encoding="utf-8"))["prompts"]
+    wanted = set(read_list(args.ids))
+    if wanted:
+        prompts = [p for p in prompts if p["id"] in wanted]
+    exclusions = read_exclusions(args.exclude)
+    features = json.loads(args.features)
     args.work.mkdir(parents=True, exist_ok=True)
     for sub in ("f", "t"):
         (args.out / sub).mkdir(parents=True, exist_ok=True)
@@ -374,10 +538,10 @@ def main() -> int:
     state: dict = json.loads(state_path.read_text()) if state_path.exists() else {}
     manifest_path = args.out / "manifest.json"
     previous: dict = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
-    previous_dates = {i["id"]: i["date"] for i in previous.get("items", []) if "id" in i and "date" in i}
+    previous_dates = {} if args.reschedule else {
+        i["id"]: i["date"] for i in previous.get("items", []) if "id" in i and "date" in i}
 
     sources = find_sources(args.src)
-    unknown = sorted(set(sources) - {p["id"] for p in prompts})
     todo, skipped = [], 0
     for item in prompts:
         source = sources.get(item["id"])
@@ -385,8 +549,9 @@ def main() -> int:
             continue
         rec = state.get(item["id"], {})
         outputs = (args.out / "f" / f"{item['id']}.heic").exists() and (args.out / "t" / f"{item['id']}.jpg").exists()
+        parked = (args.work / "rejected" / f"{item['id']}.jpg").exists()
         unchanged = rec.get("sig") == source_signature(source)
-        if not args.force and unchanged and (outputs or rec.get("status") in ("rejected", "duplicate")):
+        if not args.force and unchanged and (outputs or parked or rec.get("status") == "rejected"):
             skipped += 1
             continue
         todo.append((item, source))
@@ -395,53 +560,65 @@ def main() -> int:
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = {pool.submit(process_one, item, source, args.out, args.heic_quality): item for item, source in todo}
         for done, future in enumerate(futures, 1):
-            item = futures[future]
-            state[item["id"]] = future.result()
-            if done % 50 == 0:
+            state[futures[future]["id"]] = future.result()
+            if done % 25 == 0:
                 state_path.write_text(json.dumps(state, indent=1))
                 print(f"  {done}/{len(todo)} encoded", flush=True)
     encode_seconds = time.monotonic() - started
 
-    near_duplicates(prompts, state, args.dup_threshold, args.dup_rms)
+    # human exclusions apply on top of the automatic verdict and are reversible
     for item in prompts:
         rec = state.get(item["id"])
+        if not rec:
+            continue
+        if item["id"] in exclusions and rec["status"] in ("accepted", "excluded"):
+            rec["status"], rec["reason"] = "excluded", exclusions[item["id"]]
+        elif rec["status"] == "excluded":
+            rec["status"] = "accepted"
+            rec.pop("reason", None)
+    for item in prompts:
+        rec = state.get(item["id"])
+        if rec and item["id"] not in sources:
+            rec["status"], rec["reason"] = "missing", "source removed"
         if rec and rec["status"] != "accepted":
             move_rejected(item["id"], args.out, args.work)
-        elif rec and item["id"] in sources:
-            # a former near-duplicate whose twin is gone: bring its outputs back
+        elif rec:
             for sub, name in (("f", f"{item['id']}.heic"), ("t", f"{item['id']}.jpg")):
                 parked, live = args.work / "rejected" / name, args.out / sub / name
                 if not live.exists() and parked.exists():
                     shutil.move(str(parked), str(live))
             if not (args.out / "f" / f"{item['id']}.heic").exists():
                 rec["status"], rec["reason"] = "rejected", "outputs missing; re-run with --force"
-        elif rec and item["id"] not in sources:
-            rec["status"], rec["reason"] = "missing", "source removed"
-            move_rejected(item["id"], args.out, args.work)
     state_path.write_text(json.dumps(state, indent=1))
 
     accepted = [p for p in prompts if state.get(p["id"], {}).get("status") == "accepted"]
-    dates = schedule(accepted, previous_dates, args.release_date, args.visible, args.per_day)
-    manifest = write_manifest(args.out, prompts, state, dates, previous)
+    meta = {p["id"]: effective_metadata(p, state[p["id"]]) for p in prompts
+            if state.get(p["id"], {}).get("status") in ("accepted", "excluded", "rejected") and "color" in state[p["id"]]}
+    dates = schedule(accepted, previous_dates, args.daily_from, args.visible, read_list(args.daily_order))
+    manifest = write_manifest(args.out, prompts, state, meta, dates, features, args.recipe or None)
+    pairs = duplicate_pairs(prompts, state, args.dup_threshold, args.dup_rms)
 
+    review = args.work / "review"
+    review.mkdir(parents=True, exist_ok=True)
+    qa_table(prompts, state, meta, dates, pairs, review)
     sheets = 0
     if not args.no_sheets:
-        sheets = contact_sheets(prompts, state, args.out, args.work / "review", cols=12, width=2400)
-        review_page(prompts, state, args.out, args.work / "review")
+        sheets = contact_sheets(prompts, state, meta, args.out, review)
+        review_page(prompts, state, args.out, review)
 
     statuses = Counter(state[p["id"]]["status"] for p in prompts if p["id"] in state)
-    full_bytes = sum(state[p["id"]]["fullBytes"] for p in accepted)
-    thumb_bytes = sum(state[p["id"]]["thumbBytes"] for p in accepted)
-    last = max(dates.values()) if dates else "-"
+    day0 = args.daily_from.isoformat()
     summary = {
-        "prompts": len(prompts), "sources": len(sources), "encoded": len(todo), "skipped": skipped,
-        "statuses": dict(statuses), "encodeSeconds": round(encode_seconds, 1),
-        "secondsPerImage": round(encode_seconds / len(todo), 2) if todo else 0,
-        "fullMB": round(full_bytes / 1e6, 1), "thumbMB": round(thumb_bytes / 1e6, 1),
-        "manifestKB": round(manifest_path.stat().st_size / 1e3, 1),
-        "items": len(manifest["items"]), "visibleOnRelease": sum(d == args.release_date.isoformat() for d in dates.values()),
-        "lastDropDate": last, "contactSheets": sheets, "unknownSourceFiles": unknown,
-        "flagged": sum(1 for p in accepted if state[p["id"]].get("flags")),
+        "prompts": len(prompts), "sources": sum(1 for p in prompts if p["id"] in sources), "encoded": len(todo),
+        "skipped": skipped, "statuses": dict(statuses), "encodeSeconds": round(encode_seconds, 1),
+        "fullMB": round(sum(state[p["id"]]["fullBytes"] for p in accepted) / 1e6, 1),
+        "thumbMB": round(sum(state[p["id"]]["thumbBytes"] for p in accepted) / 1e6, 1),
+        "manifestKB": round(manifest_path.stat().st_size / 1e3, 1), "items": len(manifest["items"]),
+        "datedBefore" + day0: sum(d < day0 for d in dates.values()),
+        "daily": sum(d >= day0 for d in dates.values()),
+        "firstDate": min(dates.values(), default="-"), "lastDate": max(dates.values(), default="-"),
+        "retagged": {i: m[2] for i, m in meta.items() if m[2] and state[i]["status"] == "accepted"},
+        "nearDuplicatePairs": pairs, "contactSheets": sheets,
     }
     (args.work / "summary.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary, indent=1))

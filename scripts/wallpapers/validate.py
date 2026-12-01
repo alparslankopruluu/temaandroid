@@ -23,7 +23,7 @@ COLLECTIONS = {"depth"}
 ID = re.compile(r"^w\d{4,6}$")
 TAG = re.compile(r"^[a-z0-9][a-z0-9-]{0,23}$")
 COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")
-FULL_SIZE, THUMB_SIZE = (2160, 4680), (540, 1170)
+FULL_SIZE, THUMB_SIZE = (1788, 3876), (540, 1170)   # 9:19.5 crop of Seedream 9:21 4K; HEVC needs an even width
 MAX_MANIFEST_BYTES = 1_000_000
 MAX_FULL_BYTES, MAX_THUMB_BYTES = 8_000_000, 150_000
 
@@ -70,7 +70,8 @@ def safe_file(root: Path, relative: object, folder: str, suffix: str, errors: li
     return root / folder / path.name
 
 
-def validate(root: Path, manifest_only: bool, today: dt.date | None) -> tuple[list[str], list[str], dict]:
+def validate(root: Path, manifest_only: bool, today: dt.date | None,
+             daily_from: dt.date | None = None) -> tuple[list[str], list[str], dict]:
     errors: list[str] = []
     warnings: list[str] = []
     raw = (root / "manifest.json").read_bytes()
@@ -173,6 +174,20 @@ def validate(root: Path, manifest_only: bool, today: dt.date | None) -> tuple[li
         busy = {d: n for d, n in dates.items() if d != first and n > 3}
         if busy:
             warnings.append(f"days with more than 3 drops after launch: {busy}")
+        if daily_from:
+            # the app's "Today" is the first item dated today: from daily_from on, exactly one per day, no gaps
+            start = daily_from.isoformat()
+            crowded = {d: n for d, n in dates.items() if d >= start and n != 1}
+            if crowded:
+                errors.append(f"days from {start} with more than one item: {crowded}")
+            tail = sorted(d for d in dates if d >= start)
+            if tail:
+                span = (dt.date.fromisoformat(tail[-1]) - daily_from).days + 1
+                if span != len(tail):
+                    errors.append(f"daily drops from {start} to {tail[-1]} leave {span - len(tail)} days without an item")
+            stats["dailyFrom"] = start
+            stats["daily"] = len(tail)
+            stats["datedBefore"] = sum(n for d, n in dates.items() if d < start)
         if today:
             stats["visibleOn" + today.isoformat()] = sum(n for d, n in dates.items() if d <= today.isoformat())
     return errors, warnings, stats
@@ -183,9 +198,11 @@ def main() -> int:
     parser.add_argument("root", type=Path, help="folder holding manifest.json, t/ and f/")
     parser.add_argument("--manifest-only", action="store_true", help="skip file checks (e.g. a fresh checkout)")
     parser.add_argument("--today", type=dt.date.fromisoformat, help="also report how many items are visible on this day")
+    parser.add_argument("--daily-from", type=dt.date.fromisoformat,
+                        help="require exactly one item per day, without gaps, from this day on")
     args = parser.parse_args()
     try:
-        errors, warnings, stats = validate(args.root, args.manifest_only, args.today)
+        errors, warnings, stats = validate(args.root, args.manifest_only, args.today, args.daily_from)
     except (OSError, json.JSONDecodeError) as error:
         print(f"ERROR: cannot read manifest: {error}", file=sys.stderr)
         return 1

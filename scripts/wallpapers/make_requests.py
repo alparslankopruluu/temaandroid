@@ -5,7 +5,7 @@
 
 Writes generate-NNN.json batches for Wiro `bytedance/seedream-v4-5` (Seedream 4.5): one
 `run_model` call per prompt id, `key` = id. 4K at 9:21 renders about 2.7k x 6.3k, which the
-pipeline centre-crops to 9:19.5 and downsizes to 2160x4680, so no upscaler is needed.
+pipeline centre-crops the 1789x4176 output to 9:19.5 (1788x3876) without scaling, so no upscaler is needed.
 Save each result as SRC/<id>.<ext> (png or jpeg), then run pipeline.py.
 """
 
