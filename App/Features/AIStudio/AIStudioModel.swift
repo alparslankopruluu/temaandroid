@@ -161,7 +161,9 @@ enum AIStudioRules {
         do {
             return try await backend.generate(requested, requestID: requestID, refresh: isPro)
         } catch AIStudioFailure.proRequired where isPro {
-            if let refreshEntitlements { isPro = await refreshEntitlements() }
+            // Retry only after a real entitlement refresh; without one the server's answer stands.
+            guard let refreshEntitlements else { throw AIStudioFailure.proRequired }
+            isPro = await refreshEntitlements()
             guard isPro else { throw AIStudioFailure.proRequired }
             do {
                 return try await backend.generate(requested, requestID: requestID, refresh: true)

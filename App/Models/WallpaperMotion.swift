@@ -8,7 +8,8 @@ enum WallpaperMotionRules {
     /// The order starts at the save's first recipe and then follows `allCases`, so a save that began on a
     /// remote `original` still tries `.standard` and `.short`.
     static func next(after recipe: LivePhotoCompatibility, startedWith first: LivePhotoCompatibility? = nil) -> LivePhotoCompatibility? {
-        let start = first ?? recipe
+        // Without a first recipe (older checks) the plain `allCases` order applies.
+        let start = first ?? .standard
         let order = [start] + LivePhotoCompatibility.allCases.filter { $0 != start }
         guard let index = order.firstIndex(of: recipe), index + 1 < order.count else { return nil }
         return order[index + 1]
