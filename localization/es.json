@@ -293,7 +293,6 @@
   "ai.generate": "Crear fondo",
   "ai.generating": "Pintando tu fondo…",
   "ai.generating.detail": "Suele tardar entre 10 y 30 segundos.",
-  "ai.allowance.free": "Te quedan %1$lld de %2$lld fondos gratis",
   "ai.allowance.pro": "Te quedan %1$lld de %2$lld este mes",
   "ai.save": "Guardar en Fotos",
   "ai.saved": "Guardado en Fotos",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Conéctate a internet para crear un fondo.",
   "ai.error.busy.title": "El estudio está ocupado",
   "ai.error.busy.detail": "Mucha gente está creando ahora. Inténtalo de nuevo más tarde.",
-  "ai.error.quota.title": "Has usado tus fondos gratis",
-  "ai.error.quota.detail": "Pro te da nuevos fondos con IA cada mes.",
   "ai.error.limit.title": "Límite mensual alcanzado",
   "ai.error.limit.detail": "Tu cupo se renueva el %@.",
   "ai.error.failed.title": "Algo salió mal",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Vibrante",
   "ai.mood.mysterious": "Misterioso",
   "ai.mood.golden": "Hora dorada",
-  "ai.mood.midnight": "Medianoche"
+  "ai.mood.midnight": "Medianoche",
+  "ai.pro.note": "Incluido en Pro: 20 fondos con IA al mes.",
+  "ai.error.pro.title": "El estudio IA es parte de Pro"
 }

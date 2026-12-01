@@ -293,7 +293,6 @@
   "ai.generate": "배경화면 만들기",
   "ai.generating": "배경화면을 그리는 중…",
   "ai.generating.detail": "보통 10~30초 정도 걸립니다.",
-  "ai.allowance.free": "무료 배경화면 %2$lld개 중 %1$lld개 남음",
   "ai.allowance.pro": "이번 달 %2$lld개 중 %1$lld개 남음",
   "ai.save": "사진에 저장",
   "ai.saved": "사진에 저장됨",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "배경화면을 만들려면 인터넷에 연결하세요.",
   "ai.error.busy.title": "AI 스튜디오가 혼잡합니다",
   "ai.error.busy.detail": "지금 많은 분이 이용 중입니다. 잠시 후 다시 시도하세요.",
-  "ai.error.quota.title": "무료 배경화면을 모두 사용했습니다",
-  "ai.error.quota.detail": "Pro로 매달 새 AI 배경화면을 만들 수 있습니다.",
   "ai.error.limit.title": "이번 달 한도에 도달했습니다",
   "ai.error.limit.detail": "%@에 한도가 갱신됩니다.",
   "ai.error.failed.title": "문제가 발생했습니다",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "선명함",
   "ai.mood.mysterious": "신비로움",
   "ai.mood.golden": "골든 아워",
-  "ai.mood.midnight": "자정"
+  "ai.mood.midnight": "자정",
+  "ai.pro.note": "Pro에 포함: 매달 AI 배경화면 20개.",
+  "ai.error.pro.title": "AI 스튜디오는 Pro 기능입니다"
 }

@@ -293,7 +293,6 @@
   "ai.generate": "Maak achtergrond",
   "ai.generating": "Je achtergrond wordt geschilderd…",
   "ai.generating.detail": "Dit duurt meestal 10 tot 30 seconden.",
-  "ai.allowance.free": "Nog %1$lld van %2$lld gratis achtergronden",
   "ai.allowance.pro": "Nog %1$lld van %2$lld deze maand",
   "ai.save": "Bewaar in Foto’s",
   "ai.saved": "Bewaard in Foto’s",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Maak verbinding met internet om een achtergrond te maken.",
   "ai.error.busy.title": "AI-studio is druk",
   "ai.error.busy.detail": "Veel mensen maken nu iets. Probeer het later opnieuw.",
-  "ai.error.quota.title": "Je gratis achtergronden zijn op",
-  "ai.error.quota.detail": "Met Pro krijg je elke maand nieuwe AI-achtergronden.",
   "ai.error.limit.title": "Maandlimiet bereikt",
   "ai.error.limit.detail": "Je tegoed wordt vernieuwd op %@.",
   "ai.error.failed.title": "Er ging iets mis",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Levendig",
   "ai.mood.mysterious": "Mysterieus",
   "ai.mood.golden": "Gouden uur",
-  "ai.mood.midnight": "Middernacht"
+  "ai.mood.midnight": "Middernacht",
+  "ai.pro.note": "Inbegrepen bij Pro: 20 AI-achtergronden per maand.",
+  "ai.error.pro.title": "AI-studio hoort bij Pro"
 }

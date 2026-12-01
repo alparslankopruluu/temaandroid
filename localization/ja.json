@@ -293,7 +293,6 @@
   "ai.generate": "壁紙を作成",
   "ai.generating": "壁紙を描いています…",
   "ai.generating.detail": "通常10〜30秒ほどかかります。",
-  "ai.allowance.free": "無料の壁紙 残り%1$lld/%2$lld",
   "ai.allowance.pro": "今月の残り %1$lld/%2$lld",
   "ai.save": "「写真」に保存",
   "ai.saved": "「写真」に保存しました",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "壁紙を作成するにはインターネットに接続してください。",
   "ai.error.busy.title": "AIスタジオが混み合っています",
   "ai.error.busy.detail": "ただいま混み合っています。しばらくしてからお試しください。",
-  "ai.error.quota.title": "無料の壁紙を使い切りました",
-  "ai.error.quota.detail": "Proなら毎月新しいAI壁紙を作れます。",
   "ai.error.limit.title": "今月の上限に達しました",
   "ai.error.limit.detail": "%@に再びご利用いただけます。",
   "ai.error.failed.title": "問題が発生しました",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "鮮やか",
   "ai.mood.mysterious": "ミステリアス",
   "ai.mood.golden": "ゴールデンアワー",
-  "ai.mood.midnight": "真夜中"
+  "ai.mood.midnight": "真夜中",
+  "ai.pro.note": "Proに含まれます：毎月20枚のAI壁紙。",
+  "ai.error.pro.title": "AIスタジオはProの機能です"
 }

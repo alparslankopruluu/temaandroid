@@ -47,83 +47,156 @@ final class AIStudioTests: XCTestCase {
     }
 
     func testStatusCodesMapToClearStates() {
-        let quota = #"{"error":"quota_exceeded","quota":{"plan":"free","limit":2,"used":2,"remaining":0,"resetsAt":null}}"#
+        let quota = #"{"error":"quota_exceeded","quota":{"plan":"pro","limit":20,"used":20,"remaining":0,"resetsAt":null}}"#
         XCTAssertEqual(AIStudioResponseRules.failure(status: 429, body: Data(quota.utf8)),
-                       .quotaReached(AIStudioQuota(plan: .free, limit: 2, used: 2, remaining: 0, resetsAt: nil)))
+                       .quotaReached(AIStudioQuota(plan: .pro, limit: 20, used: 20, remaining: 0, resetsAt: nil)))
+        XCTAssertEqual(AIStudioResponseRules.failure(status: 403, body: Data(#"{"error":"pro_required"}"#.utf8)), .proRequired)
+        XCTAssertEqual(AIStudioResponseRules.failure(status: 403, body: Data(#"{"error":"forbidden"}"#.utf8)), .unauthorized)
+        XCTAssertEqual(AIStudioResponseRules.failure(status: 429, body: Data(#"{"error":"rate_limited"}"#.utf8)), .busy)
         XCTAssertEqual(AIStudioResponseRules.failure(status: 503, body: Data(#"{"error":"busy"}"#.utf8)), .busy)
-        XCTAssertEqual(AIStudioResponseRules.failure(status: 409, body: Data()), .busy)
+        XCTAssertEqual(AIStudioResponseRules.failure(status: 409, body: Data()), .inProgress)
         XCTAssertEqual(AIStudioResponseRules.failure(status: 401, body: Data()), .unauthorized)
         XCTAssertEqual(AIStudioResponseRules.failure(status: 502, body: Data()), .generationFailed)
         XCTAssertEqual(AIStudioResponseRules.failure(status: 400, body: Data()), .invalidResponse)
         XCTAssertEqual(AIStudioResponseRules.failure(for: URLError(.notConnectedToInternet)), .offline)
         XCTAssertEqual(AIStudioResponseRules.failure(for: URLError(.timedOut)), .busy)
         XCTAssertEqual(AIStudioResponseRules.failure(for: CocoaError(.fileNoSuchFile)), .invalidResponse)
+        XCTAssertTrue(AIStudioResponseRules.shouldRetry(.busy))
+        XCTAssertTrue(AIStudioResponseRules.shouldRetry(.invalidResponse))
+        XCTAssertFalse(AIStudioResponseRules.shouldRetry(.proRequired))
+        XCTAssertFalse(AIStudioResponseRules.shouldRetry(.generationFailed))
     }
 
     func testDecodesImageAndQuotaAndRejectsBadPayloads() throws {
         let jpeg = try XCTUnwrap(FakeAIStudioBackend.paint(AIStudioCatalog.defaultSelection, size: CGSize(width: 8, height: 16)))
-        let body = #"{"image":"\#(jpeg.base64EncodedString())","contentType":"image/jpeg","width":768,"height":1664,"#
+        let body = #"{"image":"\#(jpeg.base64EncodedString())","contentType":"image/jpeg","width":880,"height":1904,"#
             + #""quota":{"plan":"pro","limit":20,"used":3,"remaining":17,"resetsAt":"2027-01-01T00:00:00.000Z"}}"#
         let image = try AIStudioResponseRules.image(from: Data(body.utf8))
         XCTAssertEqual(image.data, jpeg)
         XCTAssertEqual(image.quota.remaining, 17)
         XCTAssertEqual(image.quota.resetsAt, Date(timeIntervalSince1970: 1_798_761_600))
-
         let badType = body.replacingOccurrences(of: "image/jpeg", with: "text/html")
         XCTAssertThrowsError(try AIStudioResponseRules.image(from: Data(badType.utf8)))
         XCTAssertThrowsError(try AIStudioResponseRules.image(from: Data(#"{"image":"***","contentType":"image/png"}"#.utf8)))
-        let quota = try AIStudioResponseRules.quota(from: Data(#"{"plan":"free","limit":2,"used":1,"remaining":1,"resetsAt":null,"available":false}"#.utf8))
+        let quota = try AIStudioResponseRules.quota(from: Data(#"{"plan":"free","limit":0,"used":0,"remaining":0,"resetsAt":null,"available":false}"#.utf8))
+        XCTAssertEqual(quota.plan, .free)
         XCTAssertEqual(quota.available, false)
     }
 
     // MARK: Pure rules
 
-    func testPrimaryActionFollowsPlanAndAllowance() {
-        let free = AIStudioQuota(plan: .free, limit: 2, used: 2, remaining: 0)
-        let pro = AIStudioQuota(plan: .pro, limit: 20, used: 20, remaining: 0, resetsAt: Date())
-        XCTAssertEqual(AIStudioRules.primaryAction(configured: false, quota: nil), .unavailable)
-        XCTAssertEqual(AIStudioRules.primaryAction(configured: true, quota: nil), .generate)
-        XCTAssertEqual(AIStudioRules.primaryAction(configured: true, quota: free), .upgrade)
-        XCTAssertEqual(AIStudioRules.primaryAction(configured: true, quota: pro), .exhausted)
-        XCTAssertEqual(AIStudioRules.standingFailure(configured: true, quota: free), .quotaReached(free))
-        var open = AIStudioQuota(plan: .free, limit: 2, used: 0, remaining: 2)
+    func testGenerationIsProOnly() {
+        let exhausted = AIStudioQuota(plan: .pro, limit: 20, used: 20, remaining: 0, resetsAt: Date())
+        let free = AIStudioQuota(plan: .free, limit: 0, used: 0, remaining: 0)
+        XCTAssertEqual(AIStudioRules.primaryAction(configured: false, isPro: true, quota: nil), .unavailable)
+        XCTAssertEqual(AIStudioRules.primaryAction(configured: true, isPro: false, quota: nil), .upgrade)
+        XCTAssertEqual(AIStudioRules.primaryAction(configured: true, isPro: false, quota: free), .upgrade)
+        XCTAssertEqual(AIStudioRules.primaryAction(configured: true, isPro: true, quota: nil), .generate)
+        XCTAssertEqual(AIStudioRules.primaryAction(configured: true, isPro: true, quota: free), .generate,
+                       "a fresh buyer is let through; the server re-checks with refresh=1")
+        XCTAssertEqual(AIStudioRules.primaryAction(configured: true, isPro: true, quota: exhausted), .exhausted)
+        XCTAssertEqual(AIStudioRules.standingFailure(configured: true, quota: exhausted), .quotaReached(exhausted))
+        XCTAssertNil(AIStudioRules.standingFailure(configured: true, quota: free))
+        var open = AIStudioQuota(plan: .pro, limit: 20, used: 0, remaining: 20)
         XCTAssertNil(AIStudioRules.standingFailure(configured: true, quota: open))
         open.available = false
         XCTAssertEqual(AIStudioRules.standingFailure(configured: true, quota: open), .busy)
         XCTAssertEqual(AIStudioRules.standingFailure(configured: false, quota: nil), .unavailable)
     }
 
-    func testAllowanceTextUsesBothNumbers() throws {
-        let text = try XCTUnwrap(AIStudioRules.allowanceText(AIStudioQuota(plan: .pro, limit: 20, used: 3, remaining: 17)))
+    func testAllowanceText() throws {
+        let text = try XCTUnwrap(AIStudioRules.allowanceText(isPro: true, quota: AIStudioQuota(plan: .pro, limit: 20, used: 3, remaining: 17)))
         XCTAssertTrue(text.contains("17") && text.contains("20"), text)
-        XCTAssertNil(AIStudioRules.allowanceText(nil))
+        XCTAssertEqual(AIStudioRules.allowanceText(isPro: false, quota: nil), L("ai.pro.note"))
+        XCTAssertNil(AIStudioRules.allowanceText(isPro: true, quota: nil))
+    }
+
+    func testRequestIDIsReusedOnlyForTheSamePicks() {
+        let picks = AIStudioCatalog.defaultSelection
+        var other = picks
+        other.depth.toggle()
+        XCTAssertEqual(AIStudioRules.requestID(pending: ("kept", picks), selection: picks, makeID: { "new" }), "kept")
+        XCTAssertEqual(AIStudioRules.requestID(pending: ("kept", picks), selection: other, makeID: { "new" }), "new")
+        XCTAssertEqual(AIStudioRules.requestID(pending: nil, selection: picks, makeID: { "new" }), "new")
     }
 
     // MARK: View model
 
-    @MainActor func testFreeUserGeneratesTwiceThenIsOfferedPro() async {
-        var events: [AIStudioEvent] = []
-        let backend = FakeAIStudioBackend()
-        let model = AIStudioModel(backend: backend, saver: FakeAIStudioSaver(), log: { event, _ in events.append(event) })
+    @MainActor private func model(_ backend: FakeAIStudioBackend?, isPro: Bool = true, saver: FakeAIStudioSaver = FakeAIStudioSaver(),
+                                  selection: AIStudioSelection = AIStudioCatalog.defaultSelection) -> AIStudioModel {
+        let model = AIStudioModel(backend: backend, saver: saver, selection: selection, isPro: isPro, log: { _, _ in })
+        model.prepare = {}
+        return model
+    }
+
+    @MainActor func testUserWithoutProCanChoosePicksButIsOfferedProOnGenerate() async {
+        let backend = FakeAIStudioBackend(isPro: false)
+        let model = model(backend, isPro: false)
         await model.loadQuota()
-        XCTAssertEqual(model.quota?.remaining, 2)
+        model.select(AIStudioCatalog.subjects[2])
+        XCTAssertEqual(model.selection.subject, AIStudioCatalog.subjects[2].id)
+        XCTAssertEqual(model.primaryAction, .upgrade)
+        XCTAssertNil(model.failure)
+        await model.generate()
+        let calls = await backend.requestIDs.count
+        XCTAssertEqual(calls, 0, "no server call without Pro")
+        XCTAssertEqual(model.phase, .composing)
+    }
+
+    @MainActor func testServerProRequiredIsShownAsAnUpgrade() async {
+        let backend = FakeAIStudioBackend(isPro: false)
+        let model = model(backend, isPro: true) // the app thinks Pro, the server disagrees
+        await model.generate()
+        XCTAssertEqual(model.failure, .proRequired)
+        let refresh = await backend.refreshFlags
+        XCTAssertEqual(refresh, [true])
+    }
+
+    @MainActor func testProUserGeneratesAndTheAllowanceCountsDown() async {
+        var events: [AIStudioEvent] = []
+        let backend = FakeAIStudioBackend(used: 19)
+        let model = AIStudioModel(backend: backend, saver: FakeAIStudioSaver(), isPro: true, log: { event, _ in events.append(event) })
+        model.prepare = {}
+        await model.loadQuota()
+        XCTAssertEqual(model.quota?.remaining, 1)
         await model.generate()
         XCTAssertEqual(model.phase, .result)
         XCTAssertNotNil(model.resultImage)
-        await model.generate()
-        XCTAssertEqual(model.quota?.remaining, 0)
-        XCTAssertEqual(model.primaryAction, .upgrade)
-        await model.generate()
-        let requests = await backend.requests.count
-        XCTAssertEqual(requests, 2)
+        XCTAssertEqual(model.primaryAction, .exhausted)
         model.backToPicks()
         XCTAssertEqual(model.failure, .quotaReached(model.quota))
-        XCTAssertEqual(events.filter { $0 == .generateCompleted }.count, 2)
+        XCTAssertEqual(events.filter { $0 == .generateCompleted }.count, 1)
+    }
+
+    @MainActor func testIdentityIsEstablishedBeforeEveryServerCall() async {
+        var prepared = 0
+        let model = model(FakeAIStudioBackend())
+        model.prepare = { prepared += 1 }
+        await model.loadQuota()
+        await model.generate()
+        XCTAssertEqual(prepared, 2)
+    }
+
+    @MainActor func testARetryAfterALostAnswerReusesTheRequestID() async {
+        let backend = FakeAIStudioBackend()
+        let model = model(backend)
+        await backend.setScript(.fail(.offline))
+        await model.generate()
+        XCTAssertEqual(model.failure, .offline)
+        await backend.setScript(.succeed)
+        await model.generate()
+        XCTAssertEqual(model.phase, .result)
+        model.selection.depth.toggle()
+        await model.generate()
+        let ids = await backend.requestIDs
+        XCTAssertEqual(ids.count, 3)
+        XCTAssertEqual(ids[0], ids[1], "same picks after a lost answer keep the id")
+        XCTAssertNotEqual(ids[1], ids[2], "a finished request is never reused")
     }
 
     @MainActor func testFailuresShowStateAndKeepAnEarlierResult() async {
-        let backend = FakeAIStudioBackend(plan: .pro)
-        let model = AIStudioModel(backend: backend, saver: FakeAIStudioSaver(), log: { _, _ in })
+        let backend = FakeAIStudioBackend()
+        let model = model(backend)
         await backend.setScript(.fail(.busy))
         await model.generate()
         XCTAssertEqual(model.phase, .composing)
@@ -132,23 +205,15 @@ final class AIStudioTests: XCTestCase {
         await model.generate()
         XCTAssertEqual(model.phase, .result)
         XCTAssertNil(model.failure)
-        await backend.setScript(.fail(.offline))
+        model.selection.mood = "golden"
+        await backend.setScript(.fail(.generationFailed))
         await model.generate()
         XCTAssertEqual(model.phase, .result, "an unsaved wallpaper must not disappear")
-        XCTAssertEqual(model.failure, .offline)
-    }
-
-    @MainActor func testServerQuotaRejectionUpdatesTheAllowance() async {
-        let latest = AIStudioQuota(plan: .free, limit: 2, used: 2, remaining: 0)
-        let backend = FakeAIStudioBackend(script: .fail(.quotaReached(latest)))
-        let model = AIStudioModel(backend: backend, saver: FakeAIStudioSaver(), log: { _, _ in })
-        await model.generate()
-        XCTAssertEqual(model.quota, latest)
-        XCTAssertEqual(model.primaryAction, .upgrade)
+        XCTAssertEqual(model.failure, .generationFailed)
     }
 
     @MainActor func testUnconfiguredStudioReportsUnavailable() async {
-        let model = AIStudioModel(backend: nil, saver: FakeAIStudioSaver(), log: { _, _ in })
+        let model = model(nil)
         XCTAssertEqual(model.failure, .unavailable)
         XCTAssertEqual(model.primaryAction, .unavailable)
         await model.generate()
@@ -157,14 +222,13 @@ final class AIStudioTests: XCTestCase {
 
     @MainActor func testSaveWritesTheGeneratedBytesAndReportsPermission() async {
         let saver = FakeAIStudioSaver()
-        let model = AIStudioModel(backend: FakeAIStudioBackend(), saver: saver, log: { _, _ in })
+        let model = model(FakeAIStudioBackend(), saver: saver)
         await model.generate()
         await model.save()
         XCTAssertEqual(model.saveState, .saved)
         let saved = await saver.saved.count
         XCTAssertEqual(saved, 1)
-
-        let denied = AIStudioModel(backend: FakeAIStudioBackend(), saver: FakeAIStudioSaver(failure: .permission), log: { _, _ in })
+        let denied = self.model(FakeAIStudioBackend(), saver: FakeAIStudioSaver(failure: .permission))
         await denied.generate()
         await denied.save()
         XCTAssertEqual(denied.saveState, .failed(.permission))
@@ -172,32 +236,82 @@ final class AIStudioTests: XCTestCase {
 
     // MARK: HTTP client
 
-    func testHTTPClientSendsIdsWithBearerTokenAndRefreshesOnce() async throws {
+    private func stubbedBackend(attempts: Int = 3) throws -> HTTPAIStudioBackend {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [AIStudioStubProtocol.self]
-        let session = URLSession(configuration: configuration)
-        let tokens = StubTokens()
-        let backend = HTTPAIStudioBackend(baseURL: try XCTUnwrap(URL(string: "https://ai.example.com")), tokens: tokens, session: session)
+        var backend = HTTPAIStudioBackend(baseURL: try XCTUnwrap(URL(string: "https://ai.example.com")), tokens: StubTokens(),
+                                          session: URLSession(configuration: configuration))
+        backend.attempts = attempts
+        backend.retryDelay = .zero
+        return backend
+    }
+
+    private func imageBody() throws -> Data {
         let jpeg = try XCTUnwrap(FakeAIStudioBackend.paint(AIStudioCatalog.defaultSelection, size: CGSize(width: 8, height: 16)))
-        AIStudioStubProtocol.reset { request, attempt in
-            if attempt == 0 { return (401, Data(#"{"error":"unauthorized"}"#.utf8)) }
-            let body = #"{"image":"\#(jpeg.base64EncodedString())","contentType":"image/jpeg","quota":{"plan":"free","limit":2,"used":1,"remaining":1,"resetsAt":null}}"#
-            return (200, Data(body.utf8))
+        return Data(#"{"image":"\#(jpeg.base64EncodedString())","contentType":"image/jpeg","quota":{"plan":"pro","limit":20,"used":1,"remaining":19,"resetsAt":null}}"#.utf8)
+    }
+
+    private func requestIDs() -> [String?] {
+        AIStudioStubProtocol.bodies.map { body in
+            ((try? JSONSerialization.jsonObject(with: body)) as? [String: Any])?["requestId"] as? String
         }
-        let image = try await backend.generate(AIStudioSelection(subject: "koi", style: "papercut", mood: "calm", depth: false))
-        XCTAssertEqual(image.quota.remaining, 1)
+    }
+
+    func testHTTPClientSendsIdsWithBearerTokenAndRefreshesTokenOnce() async throws {
+        let backend = try stubbedBackend()
+        let success = try imageBody()
+        AIStudioStubProtocol.reset { _, attempt in
+            attempt == 0 ? .status(401, Data(#"{"error":"unauthorized"}"#.utf8)) : .status(200, success)
+        }
+        let image = try await backend.generate(AIStudioSelection(subject: "koi", style: "papercut", mood: "calm", depth: false),
+                                               requestID: "11111111-2222-3333-4444-555555555555", refresh: true)
+        XCTAssertEqual(image.quota.remaining, 19)
         let requests = AIStudioStubProtocol.requests
-        XCTAssertEqual(requests.count, 2)
         XCTAssertEqual(requests.map { $0.url?.path() }, ["/v1/generate", "/v1/generate"])
+        XCTAssertEqual(requests.first?.url?.query(), "refresh=1")
         XCTAssertEqual(requests.map { $0.value(forHTTPHeaderField: "Authorization") }, ["Bearer token-0", "Bearer token-1"])
-        let sent = try XCTUnwrap(AIStudioStubProtocol.bodies.last)
-        XCTAssertEqual(try JSONDecoder().decode(AIStudioSelection.self, from: sent),
-                       AIStudioSelection(subject: "koi", style: "papercut", mood: "calm", depth: false))
+        let sent = try XCTUnwrap(JSONSerialization.jsonObject(with: try XCTUnwrap(AIStudioStubProtocol.bodies.last)) as? [String: Any])
+        XCTAssertEqual(Set(sent.keys), ["subject", "style", "mood", "depth", "requestId"])
+        XCTAssertEqual(sent["requestId"] as? String, "11111111-2222-3333-4444-555555555555")
+    }
+
+    func testHTTPClientRetriesTimeoutsAndUnreadableAnswersWithTheSameRequestID() async throws {
+        let backend = try stubbedBackend()
+        let success = try imageBody()
+        AIStudioStubProtocol.reset { _, attempt in
+            switch attempt {
+            case 0: .error(URLError(.timedOut))
+            case 1: .status(200, Data("{\"image\":".utf8)) // cut off mid-answer
+            default: .status(200, success)
+            }
+        }
+        _ = try await backend.generate(AIStudioCatalog.defaultSelection, requestID: "retry-0000000000000000", refresh: false)
+        XCTAssertEqual(requestIDs(), Array(repeating: "retry-0000000000000000", count: 3))
+    }
+
+    func testHTTPClientStopsAfterTheAttemptLimitAndNeverRetriesProRequired() async throws {
+        let backend = try stubbedBackend(attempts: 2)
+        AIStudioStubProtocol.reset { _, _ in .status(409, Data(#"{"error":"in_progress"}"#.utf8)) }
+        do {
+            _ = try await backend.generate(AIStudioCatalog.defaultSelection, requestID: "limit-0000000000000000", refresh: false)
+            XCTFail("expected a failure")
+        } catch {
+            XCTAssertEqual(error as? AIStudioFailure, .inProgress)
+        }
+        XCTAssertEqual(AIStudioStubProtocol.requests.count, 2)
+        AIStudioStubProtocol.reset { _, _ in .status(403, Data(#"{"error":"pro_required"}"#.utf8)) }
+        do {
+            _ = try await backend.generate(AIStudioCatalog.defaultSelection, requestID: "pro-00000000000000000", refresh: false)
+            XCTFail("expected a failure")
+        } catch {
+            XCTAssertEqual(error as? AIStudioFailure, .proRequired)
+        }
+        XCTAssertEqual(AIStudioStubProtocol.requests.count, 1)
     }
 
     // MARK: Renders
 
-    @MainActor func testRenderMainAndResultScreens() async throws {
+    @MainActor func testRenderScreens() async throws {
         guard let directory = ProcessInfo.processInfo.environment["AI_RENDER_DIR"], !directory.isEmpty else {
             throw XCTSkip("Set TEST_RUNNER_AI_RENDER_DIR to write renders.")
         }
@@ -207,22 +321,24 @@ final class AIStudioTests: XCTestCase {
         defer { UserDefaults.standard.removeObject(forKey: "demo-clock") }
         let purchases = PurchasesService()
 
-        let main = AIStudioModel(backend: FakeAIStudioBackend(), saver: FakeAIStudioSaver(), log: { _, _ in })
-        await main.loadQuota()
-        try await render(AIStudioView(model: main).environment(purchases), to: output.appending(path: "ai-studio-main.png"))
+        let free = model(FakeAIStudioBackend(isPro: false), isPro: false)
+        await free.loadQuota()
+        try await render(AIStudioView(model: free, proOverride: false).environment(purchases), to: output.appending(path: "ai-studio-main.png"))
 
-        let result = AIStudioModel(backend: FakeAIStudioBackend(plan: .pro, used: 4), saver: FakeAIStudioSaver(),
-                                   selection: AIStudioSelection(subject: "nebula", style: "painting", mood: "dreamy", depth: true),
-                                   log: { _, _ in })
+        let pro = model(FakeAIStudioBackend(used: 4))
+        await pro.loadQuota()
+        try await render(AIStudioView(model: pro, proOverride: true).environment(purchases), to: output.appending(path: "ai-studio-main-pro.png"))
+
+        let result = model(FakeAIStudioBackend(used: 4), selection: AIStudioSelection(subject: "nebula", style: "painting", mood: "dreamy", depth: true))
         await result.generate()
-        try await render(AIStudioView(model: result).environment(purchases), to: output.appending(path: "ai-studio-result.png"))
+        try await render(AIStudioView(model: result, proOverride: true).environment(purchases), to: output.appending(path: "ai-studio-result.png"))
 
-        let quota = AIStudioModel(backend: FakeAIStudioBackend(used: 2), saver: FakeAIStudioSaver(), log: { _, _ in })
-        await quota.loadQuota()
-        try await render(AIStudioView(model: quota).environment(purchases), to: output.appending(path: "ai-studio-quota.png"))
+        let limit = model(FakeAIStudioBackend(used: 20))
+        await limit.loadQuota()
+        try await render(AIStudioView(model: limit, proOverride: true).environment(purchases), to: output.appending(path: "ai-studio-limit.png"))
 
-        let offline = AIStudioModel(backend: nil, saver: FakeAIStudioSaver(), log: { _, _ in })
-        try await render(AIStudioView(model: offline).environment(purchases), to: output.appending(path: "ai-studio-unavailable.png"))
+        let off = model(nil)
+        try await render(AIStudioView(model: off, proOverride: true).environment(purchases), to: output.appending(path: "ai-studio-unavailable.png"))
     }
 
     @MainActor private func render(_ view: some View, to url: URL) async throws {
@@ -267,17 +383,24 @@ private actor StubTokens: AIStudioTokenProvider {
 }
 
 private final class AIStudioStubProtocol: URLProtocol {
-    typealias Handler = @Sendable (URLRequest, Int) -> (Int, Data)
+    enum Reply: Sendable {
+        case status(Int, Data)
+        case error(URLError)
+    }
+    typealias Handler = @Sendable (URLRequest, Int) -> Reply
     private static let lock = NSLock()
     nonisolated(unsafe) private static var handler: Handler?
-    nonisolated(unsafe) private(set) static var requests: [URLRequest] = []
-    nonisolated(unsafe) private(set) static var bodies: [Data] = []
+    nonisolated(unsafe) private static var storedRequests: [URLRequest] = []
+    nonisolated(unsafe) private static var storedBodies: [Data] = []
+
+    static var requests: [URLRequest] { lock.withLock { storedRequests } }
+    static var bodies: [Data] { lock.withLock { storedBodies } }
 
     static func reset(_ handler: @escaping Handler) {
         lock.withLock {
             self.handler = handler
-            requests = []
-            bodies = []
+            storedRequests = []
+            storedBodies = []
         }
     }
 
@@ -287,15 +410,19 @@ private final class AIStudioStubProtocol: URLProtocol {
     override func startLoading() {
         let body = request.httpBody ?? request.httpBodyStream.map(Self.read) ?? Data()
         let (attempt, handler) = Self.lock.withLock { () -> (Int, Handler?) in
-            Self.requests.append(request)
-            Self.bodies.append(body)
-            return (Self.requests.count - 1, Self.handler)
+            Self.storedRequests.append(request)
+            Self.storedBodies.append(body)
+            return (Self.storedRequests.count - 1, Self.handler)
         }
-        let (status, data) = handler?(request, attempt) ?? (500, Data())
-        let response = HTTPURLResponse(url: request.url ?? URL(fileURLWithPath: "/"), statusCode: status, httpVersion: nil, headerFields: nil)
-        if let response { client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed) }
-        client?.urlProtocol(self, didLoad: data)
-        client?.urlProtocolDidFinishLoading(self)
+        switch handler?(request, attempt) ?? .status(500, Data()) {
+        case .error(let error):
+            client?.urlProtocol(self, didFailWithError: error)
+        case .status(let status, let data):
+            let response = HTTPURLResponse(url: request.url ?? URL(fileURLWithPath: "/"), statusCode: status, httpVersion: nil, headerFields: nil)
+            if let response { client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed) }
+            client?.urlProtocol(self, didLoad: data)
+            client?.urlProtocolDidFinishLoading(self)
+        }
     }
 
     override func stopLoading() {}

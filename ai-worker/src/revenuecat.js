@@ -21,12 +21,15 @@ export function entitlementActive(payload, nowMs, entitlement = ENTITLEMENT) {
   return latest > nowMs;
 }
 
-export async function isProSubscriber(uid, { apiKey, fetchImpl = fetch, nowMs = Date.now() }) {
+export const LOOKUP_TIMEOUT_MS = 5000;
+
+export async function isProSubscriber(uid, { apiKey, fetchImpl = fetch, nowMs = Date.now(), timeoutMs = LOOKUP_TIMEOUT_MS }) {
   if (typeof apiKey !== "string" || apiKey.length === 0) throw new EntitlementLookupError("unconfigured");
   let response;
   try {
     response = await fetchImpl(`https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(uid)}`, {
       headers: { authorization: `Bearer ${apiKey}`, accept: "application/json", "x-platform": "ios" },
+      signal: AbortSignal.timeout(timeoutMs),
     });
   } catch {
     throw new EntitlementLookupError("network");

@@ -1,43 +1,53 @@
 import UIKit
 
-/// Offline stand-in for tests and previews. It enforces the same allowance arithmetic as the Worker
-/// and paints a gradient from the selected options instead of calling a model.
+/// Offline stand-in for tests and previews. It follows the Worker's rules (Pro only, 20 a month,
+/// one charge per request id) and paints a gradient from the selected options instead of calling a model.
 actor FakeAIStudioBackend: AIStudioBackend {
     enum Script: Sendable { case succeed, fail(AIStudioFailure) }
 
     private(set) var quotaState: AIStudioQuota
-    private(set) var requests: [AIStudioSelection] = []
+    private(set) var requestIDs: [String] = []
+    private(set) var refreshFlags: [Bool] = []
+    private var finished: [String: AIStudioImage] = [:]
+    private var isPro: Bool
     private var script: Script
     private let delay: Duration
 
-    init(plan: AIStudioQuota.Plan = .free, used: Int = 0, script: Script = .succeed, delay: Duration = .zero) {
-        let limit = plan == .pro ? 20 : 2
-        quotaState = AIStudioQuota(plan: plan, limit: limit, used: used, remaining: max(0, limit - used),
-                                   resetsAt: plan == .pro ? Date(timeIntervalSince1970: 1_798_761_600) : nil, available: true)
+    init(isPro: Bool = true, used: Int = 0, script: Script = .succeed, delay: Duration = .zero) {
+        quotaState = AIStudioQuota(plan: .pro, limit: 20, used: used, remaining: max(0, 20 - used),
+                                   resetsAt: Date(timeIntervalSince1970: 1_798_761_600), available: true)
+        self.isPro = isPro
         self.script = script
         self.delay = delay
     }
 
     func setScript(_ script: Script) { self.script = script }
+    func setPro(_ value: Bool) { isPro = value }
 
-    func quota() async throws -> AIStudioQuota {
-        if case .fail(let failure) = script, failure != .busy { throw failure }
-        return quotaState
+    func quota(refresh: Bool) async throws -> AIStudioQuota {
+        refreshFlags.append(refresh)
+        if case .fail(let failure) = script, failure == .offline { throw failure }
+        return isPro ? quotaState : AIStudioQuota(plan: .free, limit: 0, used: 0, remaining: 0, resetsAt: nil, available: true)
     }
 
-    func generate(_ selection: AIStudioSelection) async throws -> AIStudioImage {
-        requests.append(selection)
+    func generate(_ selection: AIStudioSelection, requestID: String, refresh: Bool) async throws -> AIStudioImage {
+        requestIDs.append(requestID)
+        refreshFlags.append(refresh)
         if delay > .zero { try await Task.sleep(for: delay) }
+        if let earlier = finished[requestID] { return earlier }
         if case .fail(let failure) = script { throw failure }
+        guard isPro else { throw AIStudioFailure.proRequired }
         guard quotaState.remaining > 0 else { throw AIStudioFailure.quotaReached(quotaState) }
         quotaState.used += 1
         quotaState.remaining -= 1
         guard let data = Self.paint(selection) else { throw AIStudioFailure.generationFailed }
-        return AIStudioImage(data: data, contentType: "image/jpeg", quota: quotaState)
+        let image = AIStudioImage(data: data, contentType: "image/jpeg", quota: quotaState)
+        finished[requestID] = image
+        return image
     }
 
     /// A deterministic placeholder wallpaper at the Worker's output size.
-    static func paint(_ selection: AIStudioSelection, size: CGSize = CGSize(width: 768, height: 1664)) -> Data? {
+    static func paint(_ selection: AIStudioSelection, size: CGSize = CGSize(width: 880, height: 1904)) -> Data? {
         let subject = AIStudioCatalog.subjects.first { $0.id == selection.subject }
         let mood = AIStudioCatalog.moods.first { $0.id == selection.mood }
         let top = UIColor(mood?.colors.first ?? .black)

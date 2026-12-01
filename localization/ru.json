@@ -293,7 +293,6 @@
   "ai.generate": "Создать обои",
   "ai.generating": "Рисуем ваши обои…",
   "ai.generating.detail": "Обычно это занимает 10–30 секунд.",
-  "ai.allowance.free": "Осталось бесплатных обоев: %1$lld из %2$lld",
   "ai.allowance.pro": "Осталось в этом месяце: %1$lld из %2$lld",
   "ai.save": "Сохранить в «Фото»",
   "ai.saved": "Сохранено в «Фото»",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Подключитесь к интернету, чтобы создать обои.",
   "ai.error.busy.title": "ИИ-студия перегружена",
   "ai.error.busy.detail": "Сейчас слишком много запросов. Попробуйте чуть позже.",
-  "ai.error.quota.title": "Бесплатные обои закончились",
-  "ai.error.quota.detail": "С Pro — новые ИИ-обои каждый месяц.",
   "ai.error.limit.title": "Месячный лимит исчерпан",
   "ai.error.limit.detail": "Лимит обновится %@.",
   "ai.error.failed.title": "Что-то пошло не так",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Яркое",
   "ai.mood.mysterious": "Загадочное",
   "ai.mood.golden": "Золотой час",
-  "ai.mood.midnight": "Полночь"
+  "ai.mood.midnight": "Полночь",
+  "ai.pro.note": "Входит в Pro: 20 ИИ-обоев каждый месяц.",
+  "ai.error.pro.title": "ИИ-студия входит в Pro"
 }

@@ -293,7 +293,6 @@
   "ai.generate": "Lav baggrund",
   "ai.generating": "Maler din baggrund…",
   "ai.generating.detail": "Det tager normalt 10 til 30 sekunder.",
-  "ai.allowance.free": "%1$lld af %2$lld gratis baggrunde tilbage",
   "ai.allowance.pro": "%1$lld af %2$lld tilbage denne måned",
   "ai.save": "Gem i Fotos",
   "ai.saved": "Gemt i Fotos",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Opret forbindelse til internettet for at lave en baggrund.",
   "ai.error.busy.title": "AI-studiet har travlt",
   "ai.error.busy.detail": "Mange laver baggrunde lige nu. Prøv igen lidt senere.",
-  "ai.error.quota.title": "Du har brugt dine gratis baggrunde",
-  "ai.error.quota.detail": "Pro giver nye AI-baggrunde hver måned.",
   "ai.error.limit.title": "Månedens grænse er nået",
   "ai.error.limit.detail": "Din kvote fornyes den %@.",
   "ai.error.failed.title": "Noget gik galt",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Livlig",
   "ai.mood.mysterious": "Mystisk",
   "ai.mood.golden": "Gyldne time",
-  "ai.mood.midnight": "Midnat"
+  "ai.mood.midnight": "Midnat",
+  "ai.pro.note": "Med Pro: 20 AI-baggrunde hver måned.",
+  "ai.error.pro.title": "AI-studiet er en del af Pro"
 }

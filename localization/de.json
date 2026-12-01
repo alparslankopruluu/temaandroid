@@ -293,7 +293,6 @@
   "ai.generate": "Hintergrund erstellen",
   "ai.generating": "Dein Hintergrund wird gemalt …",
   "ai.generating.detail": "Das dauert meist 10 bis 30 Sekunden.",
-  "ai.allowance.free": "Noch %1$lld von %2$lld kostenlosen Hintergründen",
   "ai.allowance.pro": "Noch %1$lld von %2$lld in diesem Monat",
   "ai.save": "In Fotos sichern",
   "ai.saved": "In Fotos gesichert",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Verbinde dich mit dem Internet, um einen Hintergrund zu erstellen.",
   "ai.error.busy.title": "KI-Studio ist ausgelastet",
   "ai.error.busy.detail": "Gerade erstellen sehr viele. Bitte versuche es etwas später erneut.",
-  "ai.error.quota.title": "Deine kostenlosen Hintergründe sind aufgebraucht",
-  "ai.error.quota.detail": "Mit Pro bekommst du jeden Monat neue KI-Hintergründe.",
   "ai.error.limit.title": "Monatslimit erreicht",
   "ai.error.limit.detail": "Dein Kontingent erneuert sich am %@.",
   "ai.error.failed.title": "Etwas ist schiefgelaufen",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Lebendig",
   "ai.mood.mysterious": "Geheimnisvoll",
   "ai.mood.golden": "Goldene Stunde",
-  "ai.mood.midnight": "Mitternacht"
+  "ai.mood.midnight": "Mitternacht",
+  "ai.pro.note": "Mit Pro: 20 KI-Hintergründe pro Monat.",
+  "ai.error.pro.title": "KI-Studio gehört zu Pro"
 }

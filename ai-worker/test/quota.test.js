@@ -1,78 +1,39 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import {
-  CapError, allowance, dailyCapOpen, dayKey, monthKey, nextMonthStart, parseCap, parseCount, readAllowance,
-  reserveDailySlot, usageKey, writeUsage,
-} from "../src/quota.js";
+import { allowance, dayKey, freeAllowance, monthKey, nextMonthStart, parsePositive } from "../src/quota.js";
 import { entitlementActive } from "../src/revenuecat.js";
-import { MemoryKV } from "./helpers.js";
 
 const DEC = new Date("2026-12-31T23:30:00Z");
-const JAN = new Date("2027-01-01T00:10:00Z");
 
-test("free users get two generations in total", () => {
-  assert.deepEqual(allowance({ isPro: false, used: 0, now: DEC }), { plan: "free", limit: 2, used: 0, remaining: 2, resetsAt: null });
-  assert.equal(allowance({ isPro: false, used: 1, now: DEC }).remaining, 1);
-  assert.equal(allowance({ isPro: false, used: 2, now: DEC }).remaining, 0);
-  assert.equal(allowance({ isPro: false, used: 7, now: DEC }).remaining, 0);
-  assert.equal(allowance({ isPro: false, used: 7, now: DEC }).used, 2);
+test("Pro gets twenty per calendar month", () => {
+  assert.deepEqual(allowance({ used: 3, limit: 20, now: DEC }), {
+    plan: "pro", limit: 20, used: 3, remaining: 17, resetsAt: "2027-01-01T00:00:00.000Z",
+  });
+  assert.equal(allowance({ used: 20, limit: 20, now: DEC }).remaining, 0);
+  assert.equal(allowance({ used: 25, limit: 20, now: DEC }).used, 20);
 });
 
-test("Pro users get twenty per calendar month and the bucket rolls over", () => {
-  const december = allowance({ isPro: true, used: 20, now: DEC });
-  assert.equal(december.remaining, 0);
-  assert.equal(december.resetsAt, "2027-01-01T00:00:00.000Z");
-  assert.notEqual(usageKey({ project: "p", uid: "u", isPro: true, now: DEC }), usageKey({ project: "p", uid: "u", isPro: true, now: JAN }));
-  assert.equal(usageKey({ project: "p", uid: "u", isPro: false, now: DEC }), usageKey({ project: "p", uid: "u", isPro: false, now: JAN }));
+test("corrupt counters count as used up", () => {
+  assert.equal(allowance({ used: -1, limit: 20, now: DEC }).remaining, 0);
+  assert.equal(allowance({ used: "abc", limit: 20, now: DEC }).remaining, 0);
+});
+
+test("users without Pro have no allowance", () => {
+  assert.deepEqual(freeAllowance(), { plan: "free", limit: 0, used: 0, remaining: 0, resetsAt: null });
 });
 
 test("calendar keys use UTC", () => {
   assert.equal(monthKey(DEC), "2026-12");
-  assert.equal(dayKey(JAN), "2027-01-01");
+  assert.equal(dayKey(new Date("2027-01-01T00:10:00Z")), "2027-01-01");
   assert.equal(nextMonthStart(new Date("2027-02-14T12:00:00Z")).toISOString(), "2027-03-01T00:00:00.000Z");
 });
 
-test("corrupt counters count as used up", () => {
-  assert.equal(parseCount(null, 2), 0);
-  assert.equal(parseCount("1", 2), 1);
-  assert.equal(parseCount("-1", 2), 2);
-  assert.equal(parseCount("abc", 20), 20);
-});
-
-test("usage round-trips through KV per project and user", async () => {
-  const kv = new MemoryKV();
-  await writeUsage(kv, { project: "screenmotion-prod", uid: "u1", isPro: true, now: DEC, used: 3 });
-  assert.equal((await readAllowance(kv, { project: "screenmotion-prod", uid: "u1", isPro: true, now: DEC })).remaining, 17);
-  assert.equal((await readAllowance(kv, { project: "screenmotion-dev", uid: "u1", isPro: true, now: DEC })).remaining, 20);
-  assert.equal((await readAllowance(kv, { project: "screenmotion-prod", uid: "u1", isPro: true, now: JAN })).remaining, 20);
-  assert.ok(kv.puts[0].options.expirationTtl > 31 * 24 * 3600);
-});
-
-test("the daily cap counts up, stops at the cap and fails closed", async () => {
-  const kv = new MemoryKV();
-  assert.equal(await reserveDailySlot(kv, { cap: 2, now: DEC }), 1);
-  assert.equal(await reserveDailySlot(kv, { cap: 2, now: DEC }), 2);
-  await assert.rejects(reserveDailySlot(kv, { cap: 2, now: DEC }), (e) => e instanceof CapError && e.reason === "reached");
-  assert.equal(await reserveDailySlot(kv, { cap: 2, now: JAN }), 1);
-  assert.equal(await dailyCapOpen(kv, { cap: 2, now: DEC }), false);
-
-  await assert.rejects(reserveDailySlot(kv, { cap: 0, now: DEC }), (e) => e.reason === "unconfigured");
-  await assert.rejects(reserveDailySlot(undefined, { cap: 5, now: DEC }), (e) => e.reason === "unconfigured");
-  const broken = new MemoryKV();
-  broken.failGet = true;
-  await assert.rejects(reserveDailySlot(broken, { cap: 5, now: DEC }), (e) => e.reason === "storage");
-  assert.equal(await dailyCapOpen(broken, { cap: 5, now: DEC }), false);
-  const readOnly = new MemoryKV();
-  readOnly.failPut = true;
-  await assert.rejects(reserveDailySlot(readOnly, { cap: 5, now: DEC }), (e) => e.reason === "storage");
-});
-
 test("cap configuration parses strictly", () => {
-  assert.equal(parseCap("300"), 300);
-  assert.equal(parseCap(undefined), 0);
-  assert.equal(parseCap("-4"), 0);
-  assert.equal(parseCap("1.5"), 0);
-  assert.equal(parseCap("lots"), 0);
+  assert.equal(parsePositive("60"), 60);
+  assert.equal(parsePositive(undefined), 0);
+  assert.equal(parsePositive("-4"), 0);
+  assert.equal(parsePositive("1.5"), 0);
+  assert.equal(parsePositive("lots"), 0);
 });
 
 test("RevenueCat entitlement check honours expiry, grace and lifetime", () => {

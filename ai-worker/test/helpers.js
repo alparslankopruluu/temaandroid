@@ -1,24 +1,58 @@
-// Test helpers: an in-memory KV and a locally generated RSA key that signs Firebase-shaped tokens.
+// Test helpers: Durable Object stand-ins, and a locally generated RSA key that signs Firebase-shaped tokens.
 
-export class MemoryKV {
+import { DailyLedger, UserLedger } from "../src/ledger.js";
+
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+
+/** Async storage that yields on every call, so unserialized callers really interleave. */
+export class MemoryStorage {
   constructor() {
     this.map = new Map();
-    this.puts = [];
-    this.failGet = false;
-    this.failPut = false;
   }
   async get(key) {
-    if (this.failGet) throw new Error("kv down");
-    return this.map.has(key) ? this.map.get(key) : null;
+    await tick();
+    return this.map.has(key) ? structuredClone(this.map.get(key)) : undefined;
   }
-  async put(key, value, options) {
-    if (this.failPut) throw new Error("kv down");
-    this.puts.push({ key, value, options });
-    this.map.set(key, value);
+  async put(key, value) {
+    await tick();
+    this.map.set(key, structuredClone(value));
   }
   async delete(key) {
-    this.map.delete(key);
+    await tick();
+    return this.map.delete(key);
   }
+}
+
+/**
+ * Mirrors objects.js: every method runs one at a time, as blockConcurrencyWhile guarantees.
+ * `serialized: false` gives the racy behaviour plain read-then-write storage would have.
+ */
+export function objectStub(ledger, { serialized = true } = {}) {
+  let queue = Promise.resolve();
+  return new Proxy({}, {
+    get(_, method) {
+      return (...args) => {
+        if (!serialized) return ledger[method](...args);
+        const run = queue.then(() => ledger[method](...args));
+        queue = run.catch(() => {});
+        return run;
+      };
+    },
+  });
+}
+
+/** One stub per object name, as Durable Object ids work. */
+export function objectNamespace() {
+  const users = new Map();
+  const daily = objectStub(new DailyLedger(new MemoryStorage()));
+  return {
+    users,
+    userState: (_env, name) => {
+      if (!users.has(name)) users.set(name, objectStub(new UserLedger(new MemoryStorage())));
+      return users.get(name);
+    },
+    dailyCap: () => daily,
+  };
 }
 
 const encoder = new TextEncoder();

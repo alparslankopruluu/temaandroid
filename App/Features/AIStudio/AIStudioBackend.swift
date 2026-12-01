@@ -22,8 +22,10 @@ enum AIStudioFailure: Error, Equatable, Sendable {
     case unavailable
     case offline
     case unauthorized
+    case proRequired
     case quotaReached(AIStudioQuota?)
     case busy
+    case inProgress
     case generationFailed
     case invalidResponse
 
@@ -33,17 +35,28 @@ enum AIStudioFailure: Error, Equatable, Sendable {
         case .unavailable: "unavailable"
         case .offline: "offline"
         case .unauthorized: "unauthorized"
+        case .proRequired: "pro_required"
         case .quotaReached: "quota"
         case .busy: "busy"
+        case .inProgress: "in_progress"
         case .generationFailed: "generation"
         case .invalidResponse: "response"
+        }
+    }
+
+    /// Failures after which the server may still finish or hold the image, so a retry must reuse the request id.
+    var keepsRequestID: Bool {
+        switch self {
+        case .offline, .busy, .inProgress, .invalidResponse, .unauthorized: true
+        case .unavailable, .proRequired, .quotaReached, .generationFailed: false
         }
     }
 }
 
 protocol AIStudioBackend: Sendable {
-    func quota() async throws -> AIStudioQuota
-    func generate(_ selection: AIStudioSelection) async throws -> AIStudioImage
+    /// `refresh` asks the server to re-check a cached "not Pro" (the app sends it when it believes the user is Pro).
+    func quota(refresh: Bool) async throws -> AIStudioQuota
+    func generate(_ selection: AIStudioSelection, requestID: String, refresh: Bool) async throws -> AIStudioImage
 }
 
 protocol AIStudioTokenProvider: Sendable {
@@ -96,9 +109,11 @@ enum AIStudioResponseRules {
     static func failure(status: Int, body: Data) -> AIStudioFailure {
         let parsed = try? decoder().decode(ErrorBody.self, from: body)
         switch (status, parsed?.error) {
+        case (403, "pro_required"): return .proRequired
         case (401, _), (403, _): return .unauthorized
         case (429, "quota_exceeded"): return .quotaReached(parsed?.quota)
-        case (409, _), (429, _), (503, _): return .busy
+        case (409, _): return .inProgress
+        case (429, _), (503, _): return .busy
         case (502, _), (500, _), (504, _): return .generationFailed
         default: return .invalidResponse
         }
@@ -108,12 +123,17 @@ enum AIStudioResponseRules {
         if let failure = error as? AIStudioFailure { return failure }
         guard let urlError = error as? URLError else { return .invalidResponse }
         switch urlError.code {
-        case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff,
+        case .notConnectedToInternet, .dataNotAllowed, .internationalRoamingOff,
              .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed:
             return .offline
-        case .timedOut: return .busy
+        case .timedOut, .networkConnectionLost: return .busy
         default: return .invalidResponse
         }
+    }
+
+    /// Whether the HTTP client should repeat a generate call with the same request id.
+    static func shouldRetry(_ failure: AIStudioFailure) -> Bool {
+        failure == .busy || failure == .inProgress || failure == .invalidResponse
     }
 
     private struct GenerateBody: Decodable {
@@ -139,32 +159,58 @@ enum AIStudioResponseRules {
     }
 }
 
+/// The generate body: curated ids, the depth flag and the idempotency key.
+private struct AIStudioGenerateRequest: Encodable {
+    let subject: String
+    let style: String
+    let mood: String
+    let depth: Bool
+    let requestId: String
+}
+
 struct HTTPAIStudioBackend: AIStudioBackend {
     let baseURL: URL
     let tokens: AIStudioTokenProvider
     var session: URLSession = .shared
+    var attempts = 3
+    var retryDelay: Duration = .seconds(3)
 
-    func quota() async throws -> AIStudioQuota {
-        let body = try await send(path: "v1/quota", method: "GET", payload: nil, timeout: 20)
+    func quota(refresh: Bool) async throws -> AIStudioQuota {
+        let body = try await send(path: "v1/quota", refresh: refresh, method: "GET", payload: nil, timeout: 20)
         return try AIStudioResponseRules.quota(from: body)
     }
 
-    func generate(_ selection: AIStudioSelection) async throws -> AIStudioImage {
+    /// Retries a timeout, an unreadable answer or a still-running request with the same id, so a lost
+    /// response is fetched again from the server's 15-minute result cache instead of being paid twice.
+    func generate(_ selection: AIStudioSelection, requestID: String, refresh: Bool) async throws -> AIStudioImage {
         guard selection.isValid else { throw AIStudioFailure.invalidResponse }
-        let payload = try JSONEncoder().encode(selection)
-        let body = try await send(path: "v1/generate", method: "POST", payload: payload, timeout: 90)
-        return try AIStudioResponseRules.image(from: body)
+        let payload = try JSONEncoder().encode(AIStudioGenerateRequest(
+            subject: selection.subject, style: selection.style, mood: selection.mood, depth: selection.depth, requestId: requestID))
+        var attempt = 0
+        while true {
+            attempt += 1
+            do {
+                let body = try await send(path: "v1/generate", refresh: refresh, method: "POST", payload: payload, timeout: 90)
+                return try AIStudioResponseRules.image(from: body)
+            } catch {
+                let failure = AIStudioResponseRules.failure(for: error)
+                guard attempt < attempts, AIStudioResponseRules.shouldRetry(failure) else { throw failure }
+                try await Task.sleep(for: retryDelay)
+            }
+        }
     }
 
     /// Sends one request, refreshing the Firebase token once if the server rejects it.
-    private func send(path: String, method: String, payload: Data?, timeout: TimeInterval) async throws -> Data {
-        var refreshed = false
+    private func send(path: String, refresh: Bool, method: String, payload: Data?, timeout: TimeInterval) async throws -> Data {
+        var url = baseURL.appending(path: path)
+        if refresh { url.append(queryItems: [URLQueryItem(name: "refresh", value: "1")]) }
+        var refreshedToken = false
         while true {
             let token: String
-            do { token = try await tokens.idToken(forceRefresh: refreshed) } catch {
+            do { token = try await tokens.idToken(forceRefresh: refreshedToken) } catch {
                 throw AIStudioResponseRules.failure(for: error) == .offline ? AIStudioFailure.offline : AIStudioFailure.unauthorized
             }
-            var request = URLRequest(url: baseURL.appending(path: path), timeoutInterval: timeout)
+            var request = URLRequest(url: url, timeoutInterval: timeout)
             request.httpMethod = method
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
             request.setValue("application/json", forHTTPHeaderField: "Accept")
@@ -180,8 +226,8 @@ struct HTTPAIStudioBackend: AIStudioBackend {
             guard let http = response as? HTTPURLResponse else { throw AIStudioFailure.invalidResponse }
             if http.statusCode == 200 { return data }
             let failure = AIStudioResponseRules.failure(status: http.statusCode, body: data)
-            if failure == .unauthorized, !refreshed {
-                refreshed = true
+            if failure == .unauthorized, !refreshedToken {
+                refreshedToken = true
                 continue
             }
             throw failure

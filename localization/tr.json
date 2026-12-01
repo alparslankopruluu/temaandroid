@@ -293,7 +293,6 @@
   "ai.generate": "Duvar kâğıdı oluştur",
   "ai.generating": "Duvar kâğıdın çiziliyor…",
   "ai.generating.detail": "Bu genellikle 10 ila 30 saniye sürer.",
-  "ai.allowance.free": "%2$lld ücretsiz duvar kâğıdından %1$lld kaldı",
   "ai.allowance.pro": "Bu ay %2$lld hakkından %1$lld kaldı",
   "ai.save": "Fotoğraflar’a kaydet",
   "ai.saved": "Fotoğraflar’a kaydedildi",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Duvar kâğıdı oluşturmak için internete bağlan.",
   "ai.error.busy.title": "AI Stüdyo şu an yoğun",
   "ai.error.busy.detail": "Şu an çok kişi oluşturuyor. Biraz sonra tekrar dene.",
-  "ai.error.quota.title": "Ücretsiz duvar kâğıtlarını kullandın",
-  "ai.error.quota.detail": "Pro ile her ay yeni yapay zekâ duvar kâğıtları.",
   "ai.error.limit.title": "Aylık sınıra ulaşıldı",
   "ai.error.limit.detail": "Hakkın %@ tarihinde yenilenir.",
   "ai.error.failed.title": "Bir sorun oluştu",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Canlı",
   "ai.mood.mysterious": "Gizemli",
   "ai.mood.golden": "Altın saat",
-  "ai.mood.midnight": "Gece yarısı"
+  "ai.mood.midnight": "Gece yarısı",
+  "ai.pro.note": "Pro’ya dahil: her ay 20 yapay zekâ duvar kâğıdı.",
+  "ai.error.pro.title": "AI Stüdyo Pro’nun bir parçası"
 }

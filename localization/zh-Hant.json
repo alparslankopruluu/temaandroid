@@ -293,7 +293,6 @@
   "ai.generate": "產生背景圖片",
   "ai.generating": "正在繪製背景圖片…",
   "ai.generating.detail": "通常需要 10 到 30 秒。",
-  "ai.allowance.free": "免費背景圖片剩餘 %1$lld/%2$lld",
   "ai.allowance.pro": "本月剩餘 %1$lld/%2$lld",
   "ai.save": "儲存到「照片」",
   "ai.saved": "已儲存到「照片」",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "連線至網際網路即可產生背景圖片。",
   "ai.error.busy.title": "AI 工作室忙碌中",
   "ai.error.busy.detail": "目前使用人數較多，請稍後再試。",
-  "ai.error.quota.title": "免費背景圖片已用完",
-  "ai.error.quota.detail": "Pro 每月提供新的 AI 背景圖片。",
   "ai.error.limit.title": "已達本月上限",
   "ai.error.limit.detail": "額度將於%@恢復。",
   "ai.error.failed.title": "發生問題",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "鮮豔",
   "ai.mood.mysterious": "神秘",
   "ai.mood.golden": "黃金時刻",
-  "ai.mood.midnight": "午夜"
+  "ai.mood.midnight": "午夜",
+  "ai.pro.note": "Pro 包含：每月 20 張 AI 背景圖片。",
+  "ai.error.pro.title": "AI 工作室屬於 Pro 功能"
 }

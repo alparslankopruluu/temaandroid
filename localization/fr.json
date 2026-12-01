@@ -293,7 +293,6 @@
   "ai.generate": "Créer le fond d’écran",
   "ai.generating": "Ton fond d’écran se peint…",
   "ai.generating.detail": "Cela prend en général 10 à 30 secondes.",
-  "ai.allowance.free": "Encore %1$lld fonds gratuits sur %2$lld",
   "ai.allowance.pro": "Encore %1$lld sur %2$lld ce mois-ci",
   "ai.save": "Enregistrer dans Photos",
   "ai.saved": "Enregistré dans Photos",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Connecte-toi à Internet pour créer un fond d’écran.",
   "ai.error.busy.title": "Le studio est occupé",
   "ai.error.busy.detail": "Beaucoup de monde crée en ce moment. Réessaie un peu plus tard.",
-  "ai.error.quota.title": "Tu as utilisé tes fonds gratuits",
-  "ai.error.quota.detail": "Pro t’offre de nouveaux fonds IA chaque mois.",
   "ai.error.limit.title": "Limite mensuelle atteinte",
   "ai.error.limit.detail": "Ton quota se renouvelle le %@.",
   "ai.error.failed.title": "Un problème est survenu",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Éclatant",
   "ai.mood.mysterious": "Mystérieux",
   "ai.mood.golden": "Heure dorée",
-  "ai.mood.midnight": "Minuit"
+  "ai.mood.midnight": "Minuit",
+  "ai.pro.note": "Inclus avec Pro : 20 fonds d’écran IA par mois.",
+  "ai.error.pro.title": "Le studio IA fait partie de Pro"
 }

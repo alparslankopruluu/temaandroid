@@ -293,7 +293,6 @@
   "ai.generate": "生成壁纸",
   "ai.generating": "正在绘制壁纸…",
   "ai.generating.detail": "通常需要 10 到 30 秒。",
-  "ai.allowance.free": "免费壁纸剩余 %1$lld/%2$lld",
   "ai.allowance.pro": "本月剩余 %1$lld/%2$lld",
   "ai.save": "存储到“照片”",
   "ai.saved": "已存储到“照片”",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "连接互联网后即可生成壁纸。",
   "ai.error.busy.title": "AI 工作室繁忙",
   "ai.error.busy.detail": "当前使用人数较多，请稍后再试。",
-  "ai.error.quota.title": "免费壁纸已用完",
-  "ai.error.quota.detail": "Pro 每月提供新的 AI 壁纸。",
   "ai.error.limit.title": "已达到本月上限",
   "ai.error.limit.detail": "额度将于%@恢复。",
   "ai.error.failed.title": "出了点问题",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "鲜艳",
   "ai.mood.mysterious": "神秘",
   "ai.mood.golden": "黄金时刻",
-  "ai.mood.midnight": "午夜"
+  "ai.mood.midnight": "午夜",
+  "ai.pro.note": "Pro 包含：每月 20 张 AI 壁纸。",
+  "ai.error.pro.title": "AI 工作室属于 Pro 功能"
 }

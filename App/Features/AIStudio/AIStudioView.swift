@@ -8,15 +8,18 @@ struct AIStudioView: View {
     @State private var model: AIStudioModel
     @State private var showPaywall = false
     private let showsClose: Bool
+    private var proOverride: Bool?
 
     init(showsClose: Bool = true) {
         _model = State(initialValue: AIStudioModel.live())
         self.showsClose = showsClose
     }
 
-    init(model: AIStudioModel, showsClose: Bool = true) {
+    /// For tests and previews: an injected model, and optionally a fixed Pro state.
+    init(model: AIStudioModel, showsClose: Bool = true, proOverride: Bool? = nil) {
         _model = State(initialValue: model)
         self.showsClose = showsClose
+        self.proOverride = proOverride
     }
 
     var body: some View {
@@ -38,10 +41,17 @@ struct AIStudioView: View {
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $showPaywall) { ProPaywallView(source: .discover) }
         .task {
+            model.isPro = proOverride ?? purchases.isPro
+            // The Worker checks Pro by Firebase UID, so RevenueCat must be logged in with it first.
+            if model.prepare == nil {
+                let purchases = purchases
+                model.prepare = { await purchases.identifyAnonymousUser() }
+            }
             model.opened()
             await model.loadQuota()
         }
         .onChange(of: purchases.isPro) {
+            model.isPro = proOverride ?? purchases.isPro
             Task { await model.loadQuota() }
         }
     }
@@ -144,7 +154,8 @@ struct AIStudioComposerView: View {
         case .generate:
             PrimaryButton(title: "ai.generate", symbol: "wand.and.stars") { Task { await model.generate() } }
         case .upgrade:
-            PrimaryButton(title: "ai.goPro", symbol: "crown.fill", action: onUpgrade)
+            // Everyone can choose picks; Generate offers Pro to users without it.
+            PrimaryButton(title: "ai.generate", symbol: "crown.fill", action: onUpgrade)
         case .exhausted, .unavailable:
             PrimaryButton(title: "ai.generate", symbol: "wand.and.stars") {}
                 .disabled(true).opacity(0.4)
@@ -153,9 +164,9 @@ struct AIStudioComposerView: View {
 
     private func retry(for failure: AIStudioFailure) -> (() -> Void)? {
         switch failure {
-        case .offline, .busy, .generationFailed, .invalidResponse, .unauthorized:
+        case .offline, .busy, .inProgress, .generationFailed, .invalidResponse, .unauthorized:
             return { Task { await model.loadQuota() } }
-        case .quotaReached, .unavailable:
+        case .quotaReached, .unavailable, .proRequired:
             return nil
         }
     }

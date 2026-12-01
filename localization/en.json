@@ -293,7 +293,6 @@
   "ai.generate": "Generate wallpaper",
   "ai.generating": "Painting your wallpaper…",
   "ai.generating.detail": "This usually takes 10 to 30 seconds.",
-  "ai.allowance.free": "%1$lld of %2$lld free wallpapers left",
   "ai.allowance.pro": "%1$lld of %2$lld left this month",
   "ai.save": "Save to Photos",
   "ai.saved": "Saved to Photos",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Connect to the internet to create a wallpaper.",
   "ai.error.busy.title": "AI Studio is busy",
   "ai.error.busy.detail": "Many people are creating right now. Please try again a little later.",
-  "ai.error.quota.title": "You’ve used your free wallpapers",
-  "ai.error.quota.detail": "Pro adds new AI wallpapers every month.",
   "ai.error.limit.title": "Monthly limit reached",
   "ai.error.limit.detail": "Your allowance renews on %@.",
   "ai.error.failed.title": "Something went wrong",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Vibrant",
   "ai.mood.mysterious": "Mysterious",
   "ai.mood.golden": "Golden hour",
-  "ai.mood.midnight": "Midnight"
+  "ai.mood.midnight": "Midnight",
+  "ai.pro.note": "Included with Pro: 20 AI wallpapers every month.",
+  "ai.error.pro.title": "AI Studio is part of Pro"
 }

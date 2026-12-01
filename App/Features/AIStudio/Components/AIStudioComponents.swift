@@ -101,25 +101,21 @@ struct AIStudioFailureCard: View {
         .accessibilityElement(children: .combine)
     }
 
-    private var isFreeQuota: Bool {
-        if case .quotaReached(let quota) = failure { return (quota ?? self.quota)?.plan != .pro }
-        return false
-    }
-
-    private var isUpgrade: Bool { isFreeQuota && onUpgrade != nil }
+    private var isUpgrade: Bool { failure == .proRequired && onUpgrade != nil }
 
     private var copy: (title: String, detail: String) {
         switch failure {
         case .offline: ("ai.error.offline.title", "ai.error.offline.detail")
-        case .busy: ("ai.error.busy.title", "ai.error.busy.detail")
+        case .busy, .inProgress: ("ai.error.busy.title", "ai.error.busy.detail")
         case .unavailable: ("ai.error.unavailable.title", "ai.error.unavailable.detail")
-        case .quotaReached: isFreeQuota ? ("ai.error.quota.title", "ai.error.quota.detail") : ("ai.error.limit.title", "ai.error.limit.detail")
+        case .proRequired: ("ai.error.pro.title", "ai.pro.note")
+        case .quotaReached: ("ai.error.limit.title", "ai.error.limit.detail")
         case .generationFailed, .invalidResponse, .unauthorized: ("ai.error.failed.title", "ai.error.failed.detail")
         }
     }
 
     private var detail: String {
-        if case .quotaReached(let latest) = failure, !isFreeQuota {
+        if case .quotaReached(let latest) = failure {
             return AIStudioRules.renewalText(latest ?? quota) ?? L("ai.error.busy.detail")
         }
         return L(copy.detail)
@@ -133,17 +129,18 @@ struct AIStudioFailureCard: View {
     private var symbol: String {
         switch failure {
         case .offline: "wifi.slash"
-        case .busy: "hourglass"
+        case .busy, .inProgress: "hourglass"
         case .unavailable: "clock.badge.exclamationmark"
-        case .quotaReached: isFreeQuota ? "crown.fill" : "calendar"
+        case .proRequired: "crown.fill"
+        case .quotaReached: "calendar"
         case .generationFailed, .invalidResponse, .unauthorized: "exclamationmark.triangle.fill"
         }
     }
 
     private var tint: Color {
         switch failure {
-        case .quotaReached: Design.accent
-        case .offline, .busy, .unavailable: .orange
+        case .quotaReached, .proRequired: Design.accent
+        case .offline, .busy, .inProgress, .unavailable: .orange
         case .generationFailed, .invalidResponse, .unauthorized: .red
         }
     }

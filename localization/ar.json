@@ -293,7 +293,6 @@
   "ai.generate": "إنشاء خلفية",
   "ai.generating": "جارٍ رسم خلفيتك…",
   "ai.generating.detail": "يستغرق ذلك عادةً من 10 إلى 30 ثانية.",
-  "ai.allowance.free": "تبقّى %1$lld من %2$lld خلفيات مجانية",
   "ai.allowance.pro": "تبقّى %1$lld من %2$lld هذا الشهر",
   "ai.save": "حفظ في الصور",
   "ai.saved": "تم الحفظ في الصور",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "اتصل بالإنترنت لإنشاء خلفية.",
   "ai.error.busy.title": "الاستوديو مشغول",
   "ai.error.busy.detail": "الكثيرون يُنشئون الآن. حاول مرة أخرى بعد قليل.",
-  "ai.error.quota.title": "استخدمت خلفياتك المجانية",
-  "ai.error.quota.detail": "يضيف Pro خلفيات ذكاء اصطناعي جديدة كل شهر.",
   "ai.error.limit.title": "بلغت الحد الشهري",
   "ai.error.limit.detail": "يتجدد رصيدك في %@.",
   "ai.error.failed.title": "حدث خطأ ما",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "نابض بالحياة",
   "ai.mood.mysterious": "غامض",
   "ai.mood.golden": "الساعة الذهبية",
-  "ai.mood.midnight": "منتصف الليل"
+  "ai.mood.midnight": "منتصف الليل",
+  "ai.pro.note": "مضمّن في Pro: ‏20 خلفية بالذكاء الاصطناعي كل شهر.",
+  "ai.error.pro.title": "استوديو الذكاء الاصطناعي جزء من Pro"
 }

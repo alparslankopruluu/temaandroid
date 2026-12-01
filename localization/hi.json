@@ -293,7 +293,6 @@
   "ai.generate": "वॉलपेपर बनाएं",
   "ai.generating": "आपका वॉलपेपर बन रहा है…",
   "ai.generating.detail": "आमतौर पर 10 से 30 सेकंड लगते हैं।",
-  "ai.allowance.free": "%2$lld में से %1$lld मुफ़्त वॉलपेपर बचे हैं",
   "ai.allowance.pro": "इस महीने %2$lld में से %1$lld बचे हैं",
   "ai.save": "Photos में सहेजें",
   "ai.saved": "Photos में सहेजा गया",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "वॉलपेपर बनाने के लिए इंटरनेट से जुड़ें।",
   "ai.error.busy.title": "AI स्टूडियो व्यस्त है",
   "ai.error.busy.detail": "अभी बहुत लोग बना रहे हैं। कृपया थोड़ी देर बाद कोशिश करें।",
-  "ai.error.quota.title": "आपने अपने मुफ़्त वॉलपेपर इस्तेमाल कर लिए",
-  "ai.error.quota.detail": "Pro हर महीने नए AI वॉलपेपर देता है।",
   "ai.error.limit.title": "मासिक सीमा पूरी हुई",
   "ai.error.limit.detail": "आपकी सीमा %@ को फिर शुरू होगी।",
   "ai.error.failed.title": "कुछ गलत हो गया",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "जीवंत",
   "ai.mood.mysterious": "रहस्यमय",
   "ai.mood.golden": "गोल्डन आवर",
-  "ai.mood.midnight": "आधी रात"
+  "ai.mood.midnight": "आधी रात",
+  "ai.pro.note": "Pro में शामिल: हर महीने 20 AI वॉलपेपर।",
+  "ai.error.pro.title": "AI स्टूडियो Pro का हिस्सा है"
 }

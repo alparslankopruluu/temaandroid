@@ -293,7 +293,6 @@
   "ai.generate": "Lag bakgrunn",
   "ai.generating": "Maler bakgrunnen din …",
   "ai.generating.detail": "Det tar vanligvis 10 til 30 sekunder.",
-  "ai.allowance.free": "%1$lld av %2$lld gratis bakgrunner igjen",
   "ai.allowance.pro": "%1$lld av %2$lld igjen denne måneden",
   "ai.save": "Lagre i Bilder",
   "ai.saved": "Lagret i Bilder",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Koble til internett for å lage en bakgrunn.",
   "ai.error.busy.title": "AI-studioet er opptatt",
   "ai.error.busy.detail": "Mange lager bakgrunner nå. Prøv igjen litt senere.",
-  "ai.error.quota.title": "Du har brukt gratisbakgrunnene dine",
-  "ai.error.quota.detail": "Pro gir nye AI-bakgrunner hver måned.",
   "ai.error.limit.title": "Månedsgrensen er nådd",
   "ai.error.limit.detail": "Kvoten fornyes %@.",
   "ai.error.failed.title": "Noe gikk galt",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Livlig",
   "ai.mood.mysterious": "Mystisk",
   "ai.mood.golden": "Gyllen time",
-  "ai.mood.midnight": "Midnatt"
+  "ai.mood.midnight": "Midnatt",
+  "ai.pro.note": "Med Pro: 20 AI-bakgrunner hver måned.",
+  "ai.error.pro.title": "AI-studioet er en del av Pro"
 }

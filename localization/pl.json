@@ -293,7 +293,6 @@
   "ai.generate": "Utwórz tapetę",
   "ai.generating": "Malujemy Twoją tapetę…",
   "ai.generating.detail": "Zwykle trwa to od 10 do 30 sekund.",
-  "ai.allowance.free": "Pozostało %1$lld z %2$lld darmowych tapet",
   "ai.allowance.pro": "Pozostało %1$lld z %2$lld w tym miesiącu",
   "ai.save": "Zapisz w Zdjęciach",
   "ai.saved": "Zapisano w Zdjęciach",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Połącz się z internetem, aby utworzyć tapetę.",
   "ai.error.busy.title": "Studio AI jest zajęte",
   "ai.error.busy.detail": "Wiele osób tworzy teraz tapety. Spróbuj ponownie za chwilę.",
-  "ai.error.quota.title": "Wykorzystano darmowe tapety",
-  "ai.error.quota.detail": "Pro daje nowe tapety AI co miesiąc.",
   "ai.error.limit.title": "Osiągnięto limit miesięczny",
   "ai.error.limit.detail": "Limit odnowi się %@.",
   "ai.error.failed.title": "Coś poszło nie tak",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Żywy",
   "ai.mood.mysterious": "Tajemniczy",
   "ai.mood.golden": "Złota godzina",
-  "ai.mood.midnight": "Północ"
+  "ai.mood.midnight": "Północ",
+  "ai.pro.note": "W ramach Pro: 20 tapet AI co miesiąc.",
+  "ai.error.pro.title": "Studio AI jest częścią Pro"
 }

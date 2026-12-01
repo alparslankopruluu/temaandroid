@@ -293,7 +293,6 @@
   "ai.generate": "Skapa bakgrund",
   "ai.generating": "Målar din bakgrund …",
   "ai.generating.detail": "Det tar oftast 10 till 30 sekunder.",
-  "ai.allowance.free": "%1$lld av %2$lld gratis bakgrunder kvar",
   "ai.allowance.pro": "%1$lld av %2$lld kvar den här månaden",
   "ai.save": "Spara i Bilder",
   "ai.saved": "Sparad i Bilder",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Anslut till internet för att skapa en bakgrund.",
   "ai.error.busy.title": "AI-studion är upptagen",
   "ai.error.busy.detail": "Många skapar just nu. Försök igen lite senare.",
-  "ai.error.quota.title": "Du har använt dina gratis bakgrunder",
-  "ai.error.quota.detail": "Pro ger nya AI-bakgrunder varje månad.",
   "ai.error.limit.title": "Månadsgränsen är nådd",
   "ai.error.limit.detail": "Din kvot förnyas %@.",
   "ai.error.failed.title": "Något gick fel",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Livfull",
   "ai.mood.mysterious": "Mystisk",
   "ai.mood.golden": "Gyllene timmen",
-  "ai.mood.midnight": "Midnatt"
+  "ai.mood.midnight": "Midnatt",
+  "ai.pro.note": "Ingår i Pro: 20 AI-bakgrunder varje månad.",
+  "ai.error.pro.title": "AI-studion ingår i Pro"
 }

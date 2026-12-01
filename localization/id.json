@@ -293,7 +293,6 @@
   "ai.generate": "Buat wallpaper",
   "ai.generating": "Melukis wallpaper Anda…",
   "ai.generating.detail": "Biasanya butuh 10 hingga 30 detik.",
-  "ai.allowance.free": "Sisa %1$lld dari %2$lld wallpaper gratis",
   "ai.allowance.pro": "Sisa %1$lld dari %2$lld bulan ini",
   "ai.save": "Simpan ke Foto",
   "ai.saved": "Tersimpan di Foto",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Sambungkan ke internet untuk membuat wallpaper.",
   "ai.error.busy.title": "Studio AI sedang sibuk",
   "ai.error.busy.detail": "Banyak orang sedang membuat. Coba lagi sebentar lagi.",
-  "ai.error.quota.title": "Wallpaper gratis Anda sudah terpakai",
-  "ai.error.quota.detail": "Pro memberi wallpaper AI baru setiap bulan.",
   "ai.error.limit.title": "Batas bulanan tercapai",
   "ai.error.limit.detail": "Kuota Anda diperbarui pada %@.",
   "ai.error.failed.title": "Terjadi kesalahan",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Cerah",
   "ai.mood.mysterious": "Misterius",
   "ai.mood.golden": "Jam emas",
-  "ai.mood.midnight": "Tengah malam"
+  "ai.mood.midnight": "Tengah malam",
+  "ai.pro.note": "Termasuk di Pro: 20 wallpaper AI setiap bulan.",
+  "ai.error.pro.title": "Studio AI adalah bagian dari Pro"
 }

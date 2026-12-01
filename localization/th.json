@@ -293,7 +293,6 @@
   "ai.generate": "สร้างภาพพื้นหลัง",
   "ai.generating": "กำลังวาดภาพพื้นหลัง…",
   "ai.generating.detail": "โดยปกติใช้เวลา 10 ถึง 30 วินาที",
-  "ai.allowance.free": "เหลือภาพฟรี %1$lld จาก %2$lld",
   "ai.allowance.pro": "เดือนนี้เหลือ %1$lld จาก %2$lld",
   "ai.save": "บันทึกลงในรูปภาพ",
   "ai.saved": "บันทึกลงในรูปภาพแล้ว",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "เชื่อมต่ออินเทอร์เน็ตเพื่อสร้างภาพพื้นหลัง",
   "ai.error.busy.title": "สตูดิโอ AI ไม่ว่าง",
   "ai.error.busy.detail": "ขณะนี้มีผู้ใช้จำนวนมาก โปรดลองอีกครั้งในภายหลัง",
-  "ai.error.quota.title": "คุณใช้ภาพฟรีครบแล้ว",
-  "ai.error.quota.detail": "Pro ให้ภาพพื้นหลัง AI ใหม่ทุกเดือน",
   "ai.error.limit.title": "ครบโควตารายเดือนแล้ว",
   "ai.error.limit.detail": "โควตาจะต่ออายุวันที่ %@",
   "ai.error.failed.title": "เกิดข้อผิดพลาด",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "สดใส",
   "ai.mood.mysterious": "ลึกลับ",
   "ai.mood.golden": "แสงยามเย็น",
-  "ai.mood.midnight": "เที่ยงคืน"
+  "ai.mood.midnight": "เที่ยงคืน",
+  "ai.pro.note": "รวมอยู่ใน Pro: ภาพพื้นหลัง AI 20 ภาพทุกเดือน",
+  "ai.error.pro.title": "สตูดิโอ AI เป็นส่วนหนึ่งของ Pro"
 }

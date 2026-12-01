@@ -293,7 +293,6 @@
   "ai.generate": "Crea sfondo",
   "ai.generating": "Sto dipingendo il tuo sfondo…",
   "ai.generating.detail": "Di solito servono da 10 a 30 secondi.",
-  "ai.allowance.free": "Ti restano %1$lld sfondi gratis su %2$lld",
   "ai.allowance.pro": "Ne restano %1$lld su %2$lld questo mese",
   "ai.save": "Salva in Foto",
   "ai.saved": "Salvato in Foto",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Connettiti a internet per creare uno sfondo.",
   "ai.error.busy.title": "Lo studio è occupato",
   "ai.error.busy.detail": "Molte persone stanno creando ora. Riprova tra poco.",
-  "ai.error.quota.title": "Hai usato gli sfondi gratis",
-  "ai.error.quota.detail": "Pro ti dà nuovi sfondi IA ogni mese.",
   "ai.error.limit.title": "Limite mensile raggiunto",
   "ai.error.limit.detail": "La tua quota si rinnova il %@.",
   "ai.error.failed.title": "Qualcosa è andato storto",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Vivace",
   "ai.mood.mysterious": "Misterioso",
   "ai.mood.golden": "Ora d’oro",
-  "ai.mood.midnight": "Mezzanotte"
+  "ai.mood.midnight": "Mezzanotte",
+  "ai.pro.note": "Incluso in Pro: 20 sfondi IA ogni mese.",
+  "ai.error.pro.title": "Lo studio IA fa parte di Pro"
 }

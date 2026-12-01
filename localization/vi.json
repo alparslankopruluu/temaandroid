@@ -293,7 +293,6 @@
   "ai.generate": "Tạo hình nền",
   "ai.generating": "Đang vẽ hình nền…",
   "ai.generating.detail": "Thường mất khoảng 10 đến 30 giây.",
-  "ai.allowance.free": "Còn %1$lld/%2$lld hình nền miễn phí",
   "ai.allowance.pro": "Còn %1$lld/%2$lld trong tháng này",
   "ai.save": "Lưu vào Ảnh",
   "ai.saved": "Đã lưu vào Ảnh",
@@ -307,8 +306,6 @@
   "ai.error.offline.detail": "Kết nối internet để tạo hình nền.",
   "ai.error.busy.title": "Studio AI đang bận",
   "ai.error.busy.detail": "Đang có nhiều người tạo. Vui lòng thử lại sau ít phút.",
-  "ai.error.quota.title": "Bạn đã dùng hết hình nền miễn phí",
-  "ai.error.quota.detail": "Pro cho bạn hình nền AI mới mỗi tháng.",
   "ai.error.limit.title": "Đã đạt giới hạn tháng",
   "ai.error.limit.detail": "Lượt của bạn sẽ được làm mới vào %@.",
   "ai.error.failed.title": "Đã xảy ra lỗi",
@@ -344,5 +341,7 @@
   "ai.mood.vibrant": "Rực rỡ",
   "ai.mood.mysterious": "Bí ẩn",
   "ai.mood.golden": "Giờ vàng",
-  "ai.mood.midnight": "Nửa đêm"
+  "ai.mood.midnight": "Nửa đêm",
+  "ai.pro.note": "Có trong Pro: 20 hình nền AI mỗi tháng.",
+  "ai.error.pro.title": "Studio AI thuộc gói Pro"
 }
