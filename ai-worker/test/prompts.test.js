@@ -37,7 +37,16 @@ test("assembles the prompt from table text with the safety clause", () => {
   assert.ok(prompt.includes(MOODS.dramatic));
   assert.ok(prompt.includes("no text"));
   assert.ok(prompt.includes("no people"));
-  assert.ok(prompt.includes("upper third so a lock screen clock stays readable"));
+  assert.ok(prompt.includes("the upper third calm and uncluttered"));
+});
+
+// Live runs on 2026-12-01 drew a fake clock, status icons and a home-indicator bar whenever the prompt
+// named the device ("phone wallpaper", "lock screen clock", "OLED screen"). Describe the picture, never the phone.
+test("no prompt names the device it will be shown on", () => {
+  const deviceWords = /\b(phone|wallpaper|lock ?screen|screen|clock|status bar|home indicator)\b/i;
+  for (const subject of Object.keys(SUBJECTS)) for (const style of Object.keys(STYLES)) for (const mood of Object.keys(MOODS)) {
+    for (const depth of [false, true]) assert.doesNotMatch(assemblePrompt({ subject, style, mood, depth }), deviceWords);
+  }
 });
 
 test("depth composition changes only the layout clause", () => {

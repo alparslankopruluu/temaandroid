@@ -36,14 +36,14 @@ export const MOODS = Object.freeze({
   vibrant: "vibrant energetic atmosphere, saturated bold colors, crisp light",
   mysterious: "mysterious atmosphere, low fog, cool dark tones with one point of light",
   golden: "warm golden-hour light, long soft shadows, amber and rose tones",
-  midnight: "night scene, deep blues and blacks, subtle glow, suitable for an OLED screen",
+  midnight: "night scene, deep blues and true black shadows, subtle glow",
 });
 
 const LAYOUT =
-  "vertical phone wallpaper composition, full-bleed, the main subject centered in the lower two thirds, " +
-  "a calm uncluttered upper third so a lock screen clock stays readable";
+  "tall vertical composition, full-bleed edge to edge, the main subject centered in the lower two thirds, " +
+  "the upper third calm and uncluttered, only plain sky or soft background";
 const DEPTH_LAYOUT =
-  "vertical phone wallpaper composition, full-bleed, one clearly separated main subject whose top rises " +
+  "tall vertical composition, full-bleed edge to edge, one clearly separated main subject whose top rises " +
   "into the upper third against a simple, softly blurred background, strong foreground-background separation";
 const SAFETY =
   "no text, no letters, no numbers, no logos, no watermark, no signature, no people, no faces, " +
