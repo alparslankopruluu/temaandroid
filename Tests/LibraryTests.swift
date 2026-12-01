@@ -131,21 +131,6 @@ final class LibraryTests: XCTestCase {
         XCTAssertEqual(ThemeCatalog.showcase(around: hero, in: themes).map(\.id), sides.map(\.id), "stable across calls")
         XCTAssertTrue(ThemeCatalog.showcase(around: nil, in: themes.filter(\.isFree)).isEmpty)
     }
-    @MainActor func testReviewIsQueuedBySaveAndTakenOnce() throws {
-        let suite = "review-\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let library = LibraryStore(defaults: defaults)
-        XCTAssertFalse(library.takePendingReview(), "nothing is asked before a save")
-        library.queueReview(afterSave: library.recordSuccessfulExport())
-        XCTAssertTrue(LibraryStore(defaults: defaults).reviewPending, "survives a relaunch until the user returns")
-        XCTAssertTrue(library.takePendingReview())
-        XCTAssertFalse(library.takePendingReview(), "one save, one prompt")
-        library.queueReview(afterSave: library.recordSuccessfulExport())
-        XCTAssertFalse(library.reviewPending, "the 2nd save belongs to the notification question")
-        library.queueReview(afterSave: library.recordSuccessfulExport())
-        XCTAssertTrue(library.reviewPending)
-    }
     func testYearlySavingsBadgeMath() {
         XCTAssertEqual(PaywallMath.yearlySavingsPercent(yearly: Decimal(string: "29.99")!, monthly: Decimal(string: "6.99")!), 64)
         XCTAssertNil(PaywallMath.yearlySavingsPercent(yearly: Decimal(string: "79.99")!, monthly: Decimal(string: "6.99")!))

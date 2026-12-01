@@ -288,5 +288,17 @@
   "trial.reminder.title": "Din prøveperiode med ScreenMotion slutter i morgen",
   "trial.reminder.body": "Du kan administrere den i Indstillinger: tryk på dit navn og derefter Abonnementer.",
   "pro.bestValue": "Bedste værdi",
-  "pro.trial.switch": "Vil du hellere prøve først? %d dage gratis med Årligt"
+  "pro.trial.switch": "Vil du hellere prøve først? %d dage gratis med Årligt",
+  "motion.question": "Bevægede din baggrund sig?",
+  "motion.question.detail": "Lås din iPhone, og væk den: Låseskærmen afspiller bevægelsen én gang.",
+  "motion.yes": "Ja, den bevæger sig",
+  "motion.no": "Nej",
+  "motion.thanks": "Fint. Nye gemte billeder bruger samme format.",
+  "motion.trouble.title": "Lad os få den til at bevæge sig",
+  "motion.trouble.body": "Slå Strømsparetilstand og Reducer bevægelse fra (Indstillinger › Tilgængelighed › Bevægelse), og vælg Live Photo-billedet igen. Sørg for, at Live Photo-afspilningsknappen er slået til i baggrundseditoren. Brug det gemte billede, som det er: Redigerede kopier, Loop- eller Bounce-effekter og kopier fra delte album mister bevægelsen.",
+  "motion.resave": "Gem en kompatibel version",
+  "motion.saving": "Gemmer en kompatibel version …",
+  "motion.resaved": "Gemt i Fotos. Brug det som baggrund igen, og kom så tilbage hertil.",
+  "motion.closing.title": "Denne forbliver stille på din iPhone",
+  "motion.closing.body": "Vi har prøvet alle vores formater. iOS bestemmer, hvilke Live Photo-billeder der bevæger sig, og siger ikke hvorfor, så denne forbliver en stillestående baggrund. Andre scener eller dine egne videoer kan stadig bevæge sig."
 }

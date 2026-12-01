@@ -288,5 +288,17 @@
   "trial.reminder.title": "Je ScreenMotion-proefperiode eindigt morgen",
   "trial.reminder.body": "Beheer het via Instellingen: tik op je naam en dan op Abonnementen.",
   "pro.bestValue": "Beste koop",
-  "pro.trial.switch": "Liever eerst proberen? %d dagen gratis met Jaarlijks"
+  "pro.trial.switch": "Liever eerst proberen? %d dagen gratis met Jaarlijks",
+  "motion.question": "Bewoog je achtergrond?",
+  "motion.question.detail": "Vergrendel je iPhone en activeer hem: het toegangsscherm speelt de beweging één keer af.",
+  "motion.yes": "Ja, hij beweegt",
+  "motion.no": "Nee",
+  "motion.thanks": "Top. Volgende bewaringen gebruiken hetzelfde formaat.",
+  "motion.trouble.title": "Zo krijg je beweging",
+  "motion.trouble.body": "Zet de energiebesparingsmodus en 'Verminder beweging' uit (Instellingen › Toegankelijkheid › Beweging) en kies de Live Photo opnieuw. Zorg in de achtergrondeditor dat de Live Photo-afspeelknop aan staat. Gebruik de bewaarde foto zoals hij is: bewerkte kopieën, Herhaal- of Stuiter-effecten en kopieën uit gedeelde albums verliezen de beweging.",
+  "motion.resave": "Bewaar een compatibele versie",
+  "motion.saving": "Compatibele versie bewaren…",
+  "motion.resaved": "Bewaard in Foto’s. Stel hem opnieuw in als achtergrond en kom dan hier terug.",
+  "motion.closing.title": "Deze blijft stil op je iPhone",
+  "motion.closing.body": "We hebben al onze formaten geprobeerd. iOS bepaalt welke Live Photos bewegen en zegt niet waarom, dus deze blijft een stilstaande achtergrond. Andere scènes of je eigen video’s kunnen wel bewegen."
 }

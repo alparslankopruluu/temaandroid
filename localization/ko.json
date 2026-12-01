@@ -288,5 +288,17 @@
   "trial.reminder.title": "ScreenMotion 체험이 내일 끝납니다",
   "trial.reminder.body": "관리하려면 설정을 열고 이름을 탭한 다음 구독을 선택하세요.",
   "pro.bestValue": "가성비 최고",
-  "pro.trial.switch": "먼저 써 보고 싶다면? 연간 플랜으로 %d일 무료"
+  "pro.trial.switch": "먼저 써 보고 싶다면? 연간 플랜으로 %d일 무료",
+  "motion.question": "배경화면이 움직였나요?",
+  "motion.question.detail": "iPhone을 잠갔다가 깨우면 잠금 화면에서 움직임이 한 번 재생됩니다.",
+  "motion.yes": "네, 움직여요",
+  "motion.no": "아니요",
+  "motion.thanks": "좋아요. 앞으로도 같은 형식으로 저장할게요.",
+  "motion.trouble.title": "움직이게 해 볼게요",
+  "motion.trouble.body": "저전력 모드와 동작 줄이기(설정 › 손쉬운 사용 › 동작)를 끈 다음 Live Photo를 다시 선택하세요. 배경화면 편집기에서 Live Photo 재생 버튼이 켜져 있는지 확인하세요. 저장된 사진을 그대로 사용하세요. 편집한 사본, 루프나 바운스 효과, 공유 앨범의 사본은 움직임이 사라집니다.",
+  "motion.resave": "호환 버전 저장",
+  "motion.saving": "호환 버전 저장 중…",
+  "motion.resaved": "사진에 저장했어요. 다시 배경화면으로 설정한 다음 여기로 돌아오세요.",
+  "motion.closing.title": "이 배경화면은 iPhone에서 정지 화면으로 보여요",
+  "motion.closing.body": "가지고 있는 모든 형식을 시도했어요. 어떤 Live Photo가 움직일지는 iOS가 이유 없이 정하기 때문에 이 배경화면은 정지 화면으로 남아요. 다른 장면이나 직접 찍은 동영상은 움직일 수 있어요."
 }

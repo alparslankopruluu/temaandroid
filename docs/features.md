@@ -21,7 +21,7 @@
 | Tappable widget (day → dusk → night + effect) | Widget extension | None | widget.tap | iOS 1.0.4 (M6) |
 | Lock Screen cards, pill filters, free featured scene | Discover | None | discover.video*, filter.* | iOS 1.0.4 (M6) |
 | Paywall v2: trial timeline, per-week price, welcome offer, locked-scene offer with free preview | Paywall | pro_paywall_viewed(source), pro_paywall_closed, pro_preview_chosen | pro.* | iOS 1.0.4 (M6) |
-| Rating prompt after 1st and 3rd successful save (1.0.5: shown when the user returns to the app) | Export / VideoLive | review_requested | None | iOS 1.0.4 (M6) |
+| Rating prompt after 1st and 3rd successful save (1.0.5: only after a Yes to "Did your wallpaper move?") | Export / VideoLive | review_requested | None | iOS 1.0.4 (M6) |
 | Onboarding v2: 3 value pages, interest pick, personalized offer (Skip always visible); one-time trial offer for upgraders | Welcome / Root | onboarding_step, onboarding_interests, onboarding_completed, pro_paywall_viewed(source=welcome/upgrade) | onboarding.*, welcome.* | iOS 1.0.4 (M6) |
 | Paywall v3: lifetime plan, yearly savings badge, pinned CTA with trial price line, plan-aware terms, Pro loop header | Paywall | pro_plan_selected, pro_purchase_completed/cancelled(source, plan) | pro.lifetime*, pro.save, pro.trial.then, pro.terms.lifetime | iOS 1.0.4 (M6) |
 | Halloween season: 3 code-rendered Pro loops, Halloween filter, season-first Discover order, `screenmotion://discover/halloween` | Discover / Onboarding | None | theme.halloween-*, filter.halloween | iOS 1.0.4 (M6) |
@@ -30,7 +30,7 @@
 | Paywall v4: moonlit ambient sky (seeded Canvas: stars, nebula drift, breathing moon, shooting star), three-phone Lock Screen fan with the live hero scene, translucent plan cards (no live blur; sky 24 fps, 12 in Low Power Mode), buy button armed 0.7 s after appearing | Paywall | unchanged | unchanged | iOS 1.0.5 (M7) |
 | Paywall opens on Lifetime (offering metadata `default_plan` can switch it) with a Best value badge and a one-tap "Prefer to try first?" line to the Yearly trial; the price line always shows the selected plan's billed amount; trial timeline adds a reminder step, and a trial purchase schedules one local reminder 24 h before the trial ends (provisional authorization; step hidden when notifications are denied) | Paywall / TrialReminderService | trial_reminder_scheduled(trial_days) | pro.price.lifetimeNote, pro.bestValue, pro.trial.switch, pro.timeline.reminder*, trial.reminder.* | iOS 1.0.5 (M7) |
 | Scene previews pause under sheets/covers/pushed screens and when the Discover hero or an onboarding page is off screen | Discover / Welcome / Paywall / Editor | None | None | iOS 1.0.5 (M7) |
-| Three-step wallpaper handoff on the saved screen with Open Photos; rating asked on return to the app instead of on top of the save | Export / VideoLive / Discover | setup_photos_opened, review_requested | setup.* | iOS 1.0.5 (M7) |
+| Three-step wallpaper handoff on the saved screen with Open Photos; rating follows a Yes to the motion question | Export / VideoLive / Discover | setup_photos_opened, review_requested | setup.* | iOS 1.0.5 (M7) |
 | Halloween pill and onboarding interest shown only in season; Discover hero swaps its loop when the featured scene changes | Discover / Onboarding | None | None | iOS 1.0.5 (M7) |
 | Android paywall shows the Play free trial (badge, Start my free trial, price line) when the yearly base plan carries one | Android Paywall | None | pro.trial.*, pro.startTrial | Android source (unreleased) |
 | 22 languages | All screens and widget | None | all | iOS baseline |
@@ -48,6 +48,7 @@
 | Rainfire cabin pixel scene | Discover / Editor / export | None | theme.pixel-rainfire | iOS M5 sample |
 | Google Play Internal Testing release | Play Console | None | release metadata | Android 1.0 |
 | Google Play subscriptions | Play Console / Paywall | None | pro.*, purchase.* | Android 1.0 |
+| Lock Screen-ready Live Photos (camera timed metadata, HEVC, key frame = still) with three compatibility versions; "Did your wallpaper move?" on return from Photos (saved screen or Discover card): Yes remembers the recipe for this device and earns the rating on the 1st/3rd save, No shows troubleshooting and re-saves with the next version, then an honest closing note; default recipe = confirmed, else manifest `livePhotoRecipe` (`WallpaperMotionStore.setRemoteRecipe`), else standard | Export / VideoLive / Discover | wallpaper_motion_confirmed, wallpaper_motion_failed, wallpaper_motion_resaved, wallpaper_motion_exhausted (recipe, kind, ios, model) | motion.* | iOS 1.0.5 (M7) |
 
 Firebase Anonymous Auth, Analytics and Crashlytics are integrated into both native apps under M5. RevenueCat remains isolated to purchases and entitlement management, with Firebase anonymous UID linked through its wrapper. Realtime event and crash receipt validation remains a device/provider gate. Android delivery evidence and remaining device/provider gates are recorded in
 [`android-parity.md`](android-parity.md); iOS release evidence remains in the platform release

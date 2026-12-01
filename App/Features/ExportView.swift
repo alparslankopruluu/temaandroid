@@ -36,6 +36,7 @@ struct ExportView: View {
                     }
                     if let exported {
                         Label("export.success", systemImage: "checkmark.circle.fill").font(.title2.bold()).foregroundStyle(Design.accent)
+                        WallpaperMotionCard()
                         WallpaperSetupSteps { showGuide = true }
                         // The "theme saved" moment: matching icons, Home and Lock Screen widgets for the same world.
                         NavigationLink { PackageView(collection: theme.collection) } label: {
@@ -86,12 +87,15 @@ struct ExportView: View {
         AppTelemetry.log(.exportStarted, ["kind": theme.loopResource == nil ? "scene" : "loop"])
         task = Task {
             do {
-                exported = try await service.export(theme: theme, configuration: configuration, format: .livePhoto)
+                let recipe = WallpaperMotionStore.shared.defaultRecipe
+                exported = try await service.export(theme: theme, configuration: configuration, format: .livePhoto, compatibility: recipe)
                 AppTelemetry.log(.exportCompleted, ["kind": theme.loopResource == nil ? "scene" : "loop"])
                 library.save(theme, configuration: configuration)
-                // A rating is queued for the user's return; the notification question waits for the 2nd save so prompts never stack.
+                // The motion question waits for the user's return from Photos and a Yes earns the rating;
+                // the notification question waits for the 2nd save so prompts never stack.
                 let saves = library.recordSuccessfulExport()
-                library.queueReview(afterSave: saves)
+                WallpaperMotionStore.shared.registerSave(.scene(themeID: theme.id, configuration: configuration), recipe: recipe,
+                                                         kind: theme.isPixel ? "pixel" : (theme.loopResource == nil ? "scene" : "loop"), save: saves)
                 if saves == 2 { Task { await PushService.shared.requestPermission(source: "second_save") } }
                 library.markExported(.wallpaper, themeID: theme.id, configuration: configuration)
 #if DEBUG

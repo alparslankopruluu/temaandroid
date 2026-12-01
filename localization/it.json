@@ -288,5 +288,17 @@
   "trial.reminder.title": "La tua prova di ScreenMotion termina domani",
   "trial.reminder.body": "Per gestirla, apri Impostazioni, tocca il tuo nome e poi Abbonamenti.",
   "pro.bestValue": "Più conveniente",
-  "pro.trial.switch": "Preferisci provare prima? %d giorni gratis con Annuale"
+  "pro.trial.switch": "Preferisci provare prima? %d giorni gratis con Annuale",
+  "motion.question": "Il tuo sfondo si è mosso?",
+  "motion.question.detail": "Blocca l’iPhone e riattivalo: la schermata di blocco riproduce il movimento una volta.",
+  "motion.yes": "Sì, si muove",
+  "motion.no": "No",
+  "motion.thanks": "Ottimo. I prossimi salvataggi useranno lo stesso formato.",
+  "motion.trouble.title": "Facciamolo muovere",
+  "motion.trouble.body": "Disattiva Risparmio energetico e Riduci movimento (Impostazioni › Accessibilità › Movimento), poi scegli di nuovo la Live Photo. Nell’editor dello sfondo, assicurati che il pulsante di riproduzione Live Photo sia attivo. Usa la foto salvata così com’è: copie modificate, effetti Loop o Rimbalzo e copie da album condivisi perdono il movimento.",
+  "motion.resave": "Salva una versione compatibile",
+  "motion.saving": "Salvataggio della versione compatibile…",
+  "motion.resaved": "Salvato in Foto. Impostalo di nuovo come sfondo, poi torna qui.",
+  "motion.closing.title": "Questo resta fermo sul tuo iPhone",
+  "motion.closing.body": "Abbiamo provato tutti i formati disponibili. iOS decide quali Live Photo si muovono senza spiegare perché, quindi questo resta uno sfondo fisso. Altre scene o i tuoi video potrebbero muoversi."
 }

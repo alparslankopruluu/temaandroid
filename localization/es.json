@@ -288,5 +288,17 @@
   "trial.reminder.title": "Tu prueba de ScreenMotion termina mañana",
   "trial.reminder.body": "Para gestionarla, abre Ajustes, toca tu nombre y luego Suscripciones.",
   "pro.bestValue": "Mejor valor",
-  "pro.trial.switch": "¿Prefieres probar primero? %d días gratis con Anual"
+  "pro.trial.switch": "¿Prefieres probar primero? %d días gratis con Anual",
+  "motion.question": "¿Se movió tu fondo de pantalla?",
+  "motion.question.detail": "Bloquea tu iPhone y actívalo: la pantalla bloqueada reproduce el movimiento una vez.",
+  "motion.yes": "Sí, se mueve",
+  "motion.no": "No",
+  "motion.thanks": "Genial. Lo próximo que guardes usará el mismo formato.",
+  "motion.trouble.title": "Hagamos que se mueva",
+  "motion.trouble.body": "Desactiva el modo de bajo consumo y Reducir movimiento (Ajustes › Accesibilidad › Movimiento) y vuelve a elegir la Live Photo. En el editor de fondos, asegúrate de que el botón de reproducción de Live Photo esté activado. Usa la foto guardada tal cual: las copias editadas, los efectos Bucle o Rebote y las copias de álbumes compartidos pierden el movimiento.",
+  "motion.resave": "Guardar una versión compatible",
+  "motion.saving": "Guardando una versión compatible…",
+  "motion.resaved": "Guardado en Fotos. Configúralo de nuevo como fondo y vuelve aquí.",
+  "motion.closing.title": "Este se queda quieto en tu iPhone",
+  "motion.closing.body": "Probamos todos los formatos que tenemos. iOS decide qué Live Photos se mueven y no explica por qué, así que este se queda como fondo fijo. Otras escenas o tus propios videos pueden moverse."
 }

@@ -288,5 +288,17 @@
   "trial.reminder.title": "Seu teste do ScreenMotion termina amanhã",
   "trial.reminder.body": "Para gerenciar, abra Ajustes, toque no seu nome e depois em Assinaturas.",
   "pro.bestValue": "Melhor custo-benefício",
-  "pro.trial.switch": "Prefere testar antes? %d dias grátis com o Anual"
+  "pro.trial.switch": "Prefere testar antes? %d dias grátis com o Anual",
+  "motion.question": "Seu papel de parede se mexeu?",
+  "motion.question.detail": "Bloqueie o iPhone e desperte-o: a Tela Bloqueada reproduz o movimento uma vez.",
+  "motion.yes": "Sim, se mexe",
+  "motion.no": "Não",
+  "motion.thanks": "Ótimo. Os próximos salvamentos usarão o mesmo formato.",
+  "motion.trouble.title": "Vamos fazer ele se mexer",
+  "motion.trouble.body": "Desative o Modo de Pouca Energia e Reduzir Movimento (Ajustes › Acessibilidade › Movimento) e escolha a Live Photo de novo. No editor de papel de parede, verifique se o botão de reprodução da Live Photo está ativado. Use a foto salva como está: cópias editadas, efeitos Repetição ou Ricochete e cópias de álbuns compartilhados perdem o movimento.",
+  "motion.resave": "Salvar uma versão compatível",
+  "motion.saving": "Salvando uma versão compatível…",
+  "motion.resaved": "Salvo no Fotos. Defina como papel de parede de novo e volte aqui.",
+  "motion.closing.title": "Este fica parado no seu iPhone",
+  "motion.closing.body": "Testamos todos os formatos que temos. O iOS decide quais Live Photos se mexem e não diz por quê, então este fica como papel de parede parado. Outras cenas ou seus próprios vídeos ainda podem se mexer."
 }

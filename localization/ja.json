@@ -288,5 +288,17 @@
   "trial.reminder.title": "ScreenMotionのトライアルは明日終了します",
   "trial.reminder.body": "管理するには「設定」を開き、自分の名前をタップしてから「サブスクリプション」を選びます。",
   "pro.bestValue": "いちばんお得",
-  "pro.trial.switch": "まず試したい方は、年額プランで%d日間無料"
+  "pro.trial.switch": "まず試したい方は、年額プランで%d日間無料",
+  "motion.question": "壁紙は動きましたか？",
+  "motion.question.detail": "iPhoneをロックしてからスリープ解除すると、ロック画面で動きが1回再生されます。",
+  "motion.yes": "はい、動きます",
+  "motion.no": "いいえ",
+  "motion.thanks": "よかったです。次からも同じ形式で保存します。",
+  "motion.trouble.title": "動かすには",
+  "motion.trouble.body": "低電力モードと「視差効果を減らす」（設定 › アクセシビリティ › 動作）をオフにしてから、Live Photosを選び直してください。壁紙エディタでLive Photosの再生ボタンがオンになっていることを確認してください。保存した写真はそのまま使ってください。編集したコピー、ループやバウンスのエフェクト、共有アルバムからのコピーは動きが失われます。",
+  "motion.resave": "互換バージョンを保存",
+  "motion.saving": "互換バージョンを保存中…",
+  "motion.resaved": "写真に保存しました。もう一度壁紙に設定してから、ここに戻ってください。",
+  "motion.closing.title": "この壁紙はお使いのiPhoneでは静止画になります",
+  "motion.closing.body": "用意しているすべての形式を試しました。どのLive Photosが動くかはiOSが理由を示さずに決めるため、この壁紙は静止画のままになります。ほかのシーンやご自身の動画なら動く場合があります。"
 }

@@ -288,5 +288,17 @@
   "trial.reminder.title": "你的 ScreenMotion 試用明天結束",
   "trial.reminder.body": "如需管理，請打開「設定」，點一下你的名稱，然後點一下「訂閱」。",
   "pro.bestValue": "最划算",
-  "pro.trial.switch": "想先試用？選擇每年方案可免費 %d 天"
+  "pro.trial.switch": "想先試用？選擇每年方案可免費 %d 天",
+  "motion.question": "你的背景圖片有動起來嗎？",
+  "motion.question.detail": "鎖定 iPhone 後再喚醒，鎖定畫面會播放一次動態效果。",
+  "motion.yes": "有動",
+  "motion.no": "沒有",
+  "motion.thanks": "太好了。之後儲存會沿用這個格式。",
+  "motion.trouble.title": "讓它動起來",
+  "motion.trouble.body": "請關閉低耗電模式和「減少動態效果」（設定 › 輔助使用 › 動態效果），然後重新選擇這張原況照片。在背景圖片編輯器中，確認原況照片的播放按鈕已開啟。請直接使用儲存的照片：編輯過的副本、重複播放或來回彈跳效果，以及共享相簿中的副本都會失去動態效果。",
+  "motion.resave": "儲存相容版本",
+  "motion.saving": "正在儲存相容版本…",
+  "motion.resaved": "已存入「照片」。請再次設為背景圖片，然後回到這裡。",
+  "motion.closing.title": "這張背景圖片在你的 iPhone 上會保持靜止",
+  "motion.closing.body": "我們已經試過所有格式。哪些原況照片能動由 iOS 決定，且不會說明原因，所以這張會保持為靜態背景圖片。其他場景或你自己的影片仍可能動起來。"
 }

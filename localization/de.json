@@ -288,5 +288,17 @@
   "trial.reminder.title": "Deine ScreenMotion-Testphase endet morgen",
   "trial.reminder.body": "Verwalten kannst du sie in „Einstellungen“: Tippe auf deinen Namen und dann auf „Abonnements“.",
   "pro.bestValue": "Bestes Angebot",
-  "pro.trial.switch": "Lieber erst testen? %d Tage gratis mit Jährlich"
+  "pro.trial.switch": "Lieber erst testen? %d Tage gratis mit Jährlich",
+  "motion.question": "Hat sich dein Hintergrundbild bewegt?",
+  "motion.question.detail": "Sperre dein iPhone und wecke es: Der Sperrbildschirm spielt die Bewegung einmal ab.",
+  "motion.yes": "Ja, es bewegt sich",
+  "motion.no": "Nein",
+  "motion.thanks": "Super. Neue Sicherungen nutzen dasselbe Format.",
+  "motion.trouble.title": "So kommt Bewegung hinein",
+  "motion.trouble.body": "Deaktiviere den Stromsparmodus und „Bewegung reduzieren“ (Einstellungen › Bedienungshilfen › Bewegung) und wähle das Live Photo erneut. Achte im Hintergrund-Editor darauf, dass die Live Photo-Wiedergabetaste aktiviert ist. Nutze das gesicherte Foto unverändert: Bearbeitete Kopien, Endlos- oder Abprallen-Effekte und Kopien aus geteilten Alben verlieren die Bewegung.",
+  "motion.resave": "Kompatible Version sichern",
+  "motion.saving": "Kompatible Version wird gesichert …",
+  "motion.resaved": "In Fotos gesichert. Lege es erneut als Hintergrundbild fest und komm dann hierher zurück.",
+  "motion.closing.title": "Dieses bleibt auf deinem iPhone unbewegt",
+  "motion.closing.body": "Wir haben jedes Format ausprobiert. iOS entscheidet ohne Begründung, welche Live Photos sich bewegen, daher bleibt dieses ein Standbild. Andere Szenen oder deine eigenen Videos bewegen sich vielleicht trotzdem."
 }

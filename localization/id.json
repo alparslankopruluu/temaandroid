@@ -288,5 +288,17 @@
   "trial.reminder.title": "Uji coba ScreenMotion Anda berakhir besok",
   "trial.reminder.body": "Untuk mengelolanya, buka Pengaturan, ketuk nama Anda, lalu Langganan.",
   "pro.bestValue": "Paling hemat",
-  "pro.trial.switch": "Ingin coba dulu? Gratis %d hari dengan Tahunan"
+  "pro.trial.switch": "Ingin coba dulu? Gratis %d hari dengan Tahunan",
+  "motion.question": "Apakah wallpaper Anda bergerak?",
+  "motion.question.detail": "Kunci iPhone Anda lalu bangunkan: Layar Terkunci memutar gerakannya sekali.",
+  "motion.yes": "Ya, bergerak",
+  "motion.no": "Tidak",
+  "motion.thanks": "Bagus. Simpanan berikutnya memakai format yang sama.",
+  "motion.trouble.title": "Ayo buat bergerak",
+  "motion.trouble.body": "Matikan Mode Daya Rendah dan Kurangi Gerakan (Pengaturan › Aksesibilitas › Gerakan), lalu pilih Live Photo lagi. Di editor wallpaper, pastikan tombol putar Live Photo menyala. Gunakan foto yang tersimpan apa adanya: salinan yang diedit, efek Loop atau Pantul, dan salinan dari album bersama kehilangan gerakan.",
+  "motion.resave": "Simpan versi kompatibel",
+  "motion.saving": "Menyimpan versi kompatibel…",
+  "motion.resaved": "Tersimpan di Foto. Jadikan wallpaper lagi, lalu kembali ke sini.",
+  "motion.closing.title": "Yang ini tetap diam di iPhone Anda",
+  "motion.closing.body": "Kami sudah mencoba semua format yang ada. iOS menentukan Live Photo mana yang bergerak tanpa menjelaskan alasannya, jadi yang ini tetap menjadi wallpaper diam. Adegan lain atau video Anda sendiri mungkin tetap bergerak."
 }

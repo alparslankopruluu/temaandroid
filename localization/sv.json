@@ -288,5 +288,17 @@
   "trial.reminder.title": "Din provperiod för ScreenMotion tar slut i morgon",
   "trial.reminder.body": "Hantera den i Inställningar: tryck på ditt namn och sedan på Prenumerationer.",
   "pro.bestValue": "Mest prisvärd",
-  "pro.trial.switch": "Vill du hellre testa först? %d dagar gratis med Årsvis"
+  "pro.trial.switch": "Vill du hellre testa först? %d dagar gratis med Årsvis",
+  "motion.question": "Rörde sig din bakgrund?",
+  "motion.question.detail": "Lås din iPhone och väck den: låsskärmen spelar upp rörelsen en gång.",
+  "motion.yes": "Ja, den rör sig",
+  "motion.no": "Nej",
+  "motion.thanks": "Toppen. Nya sparningar använder samma format.",
+  "motion.trouble.title": "Så får du den att röra sig",
+  "motion.trouble.body": "Stäng av Strömsparläge och Minska rörelse (Inställningar › Hjälpmedel › Rörelse) och välj Live Photo-bilden igen. Se till att uppspelningsknappen för Live Photo är på i bakgrundsredigeraren. Använd den sparade bilden som den är: redigerade kopior, Loop- eller Studs-effekter och kopior från delade album tappar rörelsen.",
+  "motion.resave": "Spara en kompatibel version",
+  "motion.saving": "Sparar en kompatibel version …",
+  "motion.resaved": "Sparad i Bilder. Ställ in den som bakgrund igen och kom sedan tillbaka hit.",
+  "motion.closing.title": "Den här står still på din iPhone",
+  "motion.closing.body": "Vi har provat alla våra format. iOS avgör vilka Live Photo-bilder som rör sig och säger inte varför, så den här blir en stillbild. Andra scener eller dina egna videor kan fortfarande röra sig."
 }

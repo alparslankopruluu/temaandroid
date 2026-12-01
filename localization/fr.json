@@ -288,5 +288,17 @@
   "trial.reminder.title": "Ton essai ScreenMotion se termine demain",
   "trial.reminder.body": "Pour la gérer, ouvre Réglages, touche ton nom, puis Abonnements.",
   "pro.bestValue": "Meilleure offre",
-  "pro.trial.switch": "Envie d’essayer d’abord ? %d jours offerts avec Annuel"
+  "pro.trial.switch": "Envie d’essayer d’abord ? %d jours offerts avec Annuel",
+  "motion.question": "Votre fond d’écran a-t-il bougé ?",
+  "motion.question.detail": "Verrouillez votre iPhone puis réactivez-le : l’écran verrouillé joue le mouvement une fois.",
+  "motion.yes": "Oui, il bouge",
+  "motion.no": "Non",
+  "motion.thanks": "Parfait. Les prochains enregistrements utiliseront le même format.",
+  "motion.trouble.title": "Faisons-le bouger",
+  "motion.trouble.body": "Désactivez le mode Économie d’énergie et Réduire les animations (Réglages › Accessibilité › Mouvement), puis choisissez à nouveau la Live Photo. Dans l’éditeur de fond d’écran, vérifiez que le bouton de lecture Live Photo est activé. Utilisez la photo enregistrée telle quelle : les copies modifiées, les effets Boucle ou Rebond et les copies d’albums partagés perdent le mouvement.",
+  "motion.resave": "Enregistrer une version compatible",
+  "motion.saving": "Enregistrement d’une version compatible…",
+  "motion.resaved": "Enregistré dans Photos. Définissez-le à nouveau comme fond d’écran, puis revenez ici.",
+  "motion.closing.title": "Celui-ci reste fixe sur votre iPhone",
+  "motion.closing.body": "Nous avons essayé tous nos formats. iOS décide quelles Live Photos bougent sans dire pourquoi : celui-ci reste donc un fond d’écran fixe. D’autres scènes ou vos propres vidéos peuvent encore bouger."
 }

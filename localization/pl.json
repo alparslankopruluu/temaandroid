@@ -288,5 +288,17 @@
   "trial.reminder.title": "Okres próbny ScreenMotion kończy się jutro",
   "trial.reminder.body": "Aby nim zarządzać, otwórz Ustawienia, stuknij swoje imię i nazwisko, a potem Subskrypcje.",
   "pro.bestValue": "Najkorzystniej",
-  "pro.trial.switch": "Wolisz najpierw wypróbować? %d dni za darmo w planie Rocznie"
+  "pro.trial.switch": "Wolisz najpierw wypróbować? %d dni za darmo w planie Rocznie",
+  "motion.question": "Czy tapeta się poruszyła?",
+  "motion.question.detail": "Zablokuj iPhone’a i go wybudź: ekran blokady odtworzy ruch raz.",
+  "motion.yes": "Tak, rusza się",
+  "motion.no": "Nie",
+  "motion.thanks": "Świetnie. Kolejne zapisy użyją tego samego formatu.",
+  "motion.trouble.title": "Sprawmy, by się ruszała",
+  "motion.trouble.body": "Wyłącz tryb niskiego zużycia energii i Ogranicz ruch (Ustawienia › Dostępność › Ruch), a potem wybierz zdjęcie Live Photo ponownie. W edytorze tapety upewnij się, że przycisk odtwarzania Live Photo jest włączony. Używaj zapisanego zdjęcia bez zmian: edytowane kopie, efekty Pętla lub Odbicie oraz kopie z albumów udostępnionych tracą ruch.",
+  "motion.resave": "Zapisz wersję zgodną",
+  "motion.saving": "Zapisywanie wersji zgodnej…",
+  "motion.resaved": "Zapisano w Zdjęciach. Ustaw je ponownie jako tapetę i wróć tutaj.",
+  "motion.closing.title": "Ta pozostanie nieruchoma na Twoim iPhonie",
+  "motion.closing.body": "Wypróbowaliśmy wszystkie nasze formaty. iOS decyduje, które zdjęcia Live Photo się ruszają, i nie podaje powodu, więc ta tapeta pozostanie nieruchoma. Inne sceny lub Twoje własne filmy mogą się ruszać."
 }

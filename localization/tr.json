@@ -288,5 +288,17 @@
   "trial.reminder.title": "ScreenMotion denemen yarın bitiyor",
   "trial.reminder.body": "Yönetmek için Ayarlar’ı aç, adına ve ardından Abonelikler’e dokun.",
   "pro.bestValue": "En avantajlı",
-  "pro.trial.switch": "Önce denemek mi istersin? Yıllık ile %d gün ücretsiz"
+  "pro.trial.switch": "Önce denemek mi istersin? Yıllık ile %d gün ücretsiz",
+  "motion.question": "Duvar kağıdın hareket etti mi?",
+  "motion.question.detail": "iPhone’unu kilitle ve uyandır: Kilitli Ekran hareketi bir kez oynatır.",
+  "motion.yes": "Evet, hareket ediyor",
+  "motion.no": "Hayır",
+  "motion.thanks": "Harika. Yeni kayıtlar aynı biçimi kullanacak.",
+  "motion.trouble.title": "Hadi hareket ettirelim",
+  "motion.trouble.body": "Düşük Güç Modu’nu ve Hareketi Azalt’ı kapat (Ayarlar › Erişilebilirlik › Hareket), sonra Live Photo’yu yeniden seç. Duvar kağıdı düzenleyicisinde Live Photo oynatma düğmesinin açık olduğundan emin ol. Kaydedilen fotoğrafı olduğu gibi kullan: düzenlenmiş kopyalar, Döngü veya Sektirme efektleri ve paylaşılan albümlerden gelen kopyalar hareketi kaybeder.",
+  "motion.resave": "Uyumlu sürümü kaydet",
+  "motion.saving": "Uyumlu sürüm kaydediliyor…",
+  "motion.resaved": "Fotoğraflar’a kaydedildi. Yeniden duvar kağıdı yap, sonra buraya dön.",
+  "motion.closing.title": "Bu, iPhone’unda sabit kalacak",
+  "motion.closing.body": "Elimizdeki tüm biçimleri denedik. Hangi Live Photo’ların hareket edeceğine iOS karar veriyor ve nedenini söylemiyor; bu yüzden bu duvar kağıdı sabit kalacak. Diğer sahneler veya kendi videoların yine de hareket edebilir."
 }

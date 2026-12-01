@@ -288,5 +288,17 @@
   "trial.reminder.title": "你的 ScreenMotion 试用明天结束",
   "trial.reminder.body": "如需管理，请打开“设置”，轻点你的姓名，然后轻点“订阅”。",
   "pro.bestValue": "最划算",
-  "pro.trial.switch": "想先试用？选择按年方案可免费 %d 天"
+  "pro.trial.switch": "想先试用？选择按年方案可免费 %d 天",
+  "motion.question": "你的墙纸动起来了吗？",
+  "motion.question.detail": "锁定 iPhone 后再唤醒，锁定屏幕会播放一次动态效果。",
+  "motion.yes": "动了",
+  "motion.no": "没有",
+  "motion.thanks": "太好了。之后保存会沿用这个格式。",
+  "motion.trouble.title": "让它动起来",
+  "motion.trouble.body": "请关闭低电量模式和“减弱动态效果”（设置 › 辅助功能 › 动态效果），然后重新选择这张实况照片。在墙纸编辑器中，确认实况照片的播放按钮已打开。请直接使用保存的照片：编辑过的副本、循环播放或来回播放效果以及共享相簿中的副本都会失去动态效果。",
+  "motion.resave": "保存兼容版本",
+  "motion.saving": "正在保存兼容版本…",
+  "motion.resaved": "已存入“照片”。请再次设为墙纸，然后回到这里。",
+  "motion.closing.title": "这张墙纸在你的 iPhone 上会保持静止",
+  "motion.closing.body": "我们已经试过所有格式。哪些实况照片能动由 iOS 决定，且不会说明原因，所以这张会保持为静态墙纸。其他场景或你自己的视频仍可能动起来。"
 }

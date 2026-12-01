@@ -39440,6 +39440,1638 @@
           }
         }
       }
+    },
+    "motion.question": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duvar kağıdın hareket etti mi?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewoog je achtergrond?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "壁紙は動きましたか？"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hat sich dein Hintergrundbild bewegt?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обои ожили?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czy tapeta się poruszyła?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Did your wallpaper move?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo sfondo si è mosso?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的墙纸动起来了吗？"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre fond d’écran a-t-il bougé ?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या आपका वॉलपेपर चला?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu papel de parede se mexeu?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배경화면이 움직였나요?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hình nền của bạn có chuyển động không?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apakah wallpaper Anda bergerak?"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bevægede din baggrund sig?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาพพื้นหลังของคุณขยับไหม"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rörde sig din bakgrund?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Se movió tu fondo de pantalla?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تحرّكت خلفيتك؟"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的背景圖片有動起來嗎？"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beveget bakgrunnen seg?"
+          }
+        }
+      }
+    },
+    "motion.question.detail": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone’unu kilitle ve uyandır: Kilitli Ekran hareketi bir kez oynatır."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergrendel je iPhone en activeer hem: het toegangsscherm speelt de beweging één keer af."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneをロックしてからスリープ解除すると、ロック画面で動きが1回再生されます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sperre dein iPhone und wecke es: Der Sperrbildschirm spielt die Bewegung einmal ab."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заблокируйте iPhone и выведите из сна: на экране блокировки движение проиграется один раз."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokuj iPhone’a i go wybudź: ekran blokady odtworzy ruch raz."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock your iPhone and wake it: the Lock Screen plays the motion once."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocca l’iPhone e riattivalo: la schermata di blocco riproduce il movimento una volta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定 iPhone 后再唤醒，锁定屏幕会播放一次动态效果。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verrouillez votre iPhone puis réactivez-le : l’écran verrouillé joue le mouvement une fois."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपना iPhone लॉक करें और फिर जगाएँ: लॉक स्क्रीन एक बार मोशन चलाती है।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqueie o iPhone e desperte-o: a Tela Bloqueada reproduz o movimento uma vez."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone을 잠갔다가 깨우면 잠금 화면에서 움직임이 한 번 재생됩니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khóa iPhone rồi đánh thức: Màn hình khóa sẽ phát chuyển động một lần."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci iPhone Anda lalu bangunkan: Layar Terkunci memutar gerakannya sekali."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lås din iPhone, og væk den: Låseskærmen afspiller bevægelsen én gang."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ล็อค iPhone แล้วปลุกขึ้นมา หน้าจอล็อคจะเล่นการเคลื่อนไหวหนึ่งครั้ง"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lås din iPhone och väck den: låsskärmen spelar upp rörelsen en gång."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquea tu iPhone y actívalo: la pantalla bloqueada reproduce el movimiento una vez."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقفل iPhone ثم أيقظه: تعرض شاشة القفل الحركة مرة واحدة."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鎖定 iPhone 後再喚醒，鎖定畫面會播放一次動態效果。"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lås iPhonen og vekk den: Låseskjermen spiller av bevegelsen én gang."
+          }
+        }
+      }
+    },
+    "motion.yes": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evet, hareket ediyor"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, hij beweegt"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "はい、動きます"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, es bewegt sich"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Да, двигается"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tak, rusza się"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, it moves"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sì, si muove"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "动了"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oui, il bouge"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हाँ, चलता है"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sim, se mexe"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "네, 움직여요"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có, nó chuyển động"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya, bergerak"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, den bevæger sig"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช่ ขยับแล้ว"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, den rör sig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sí, se mueve"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نعم، تتحرك"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有動"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja, den beveger seg"
+          }
+        }
+      }
+    },
+    "motion.no": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hayır"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nee"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "いいえ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nein"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नहीं"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아니요"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nej"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nej"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nei"
+          }
+        }
+      }
+    },
+    "motion.thanks": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harika. Yeni kayıtlar aynı biçimi kullanacak."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top. Volgende bewaringen gebruiken hetzelfde formaat."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "よかったです。次からも同じ形式で保存します。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Super. Neue Sicherungen nutzen dasselbe Format."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отлично. Следующие сохранения будут в том же формате."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Świetnie. Kolejne zapisy użyją tego samego formatu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Great. New saves will use the same format."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ottimo. I prossimi salvataggi useranno lo stesso formato."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "太好了。之后保存会沿用这个格式。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parfait. Les prochains enregistrements utiliseront le même format."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बढ़िया। नई सेविंग इसी फ़ॉर्मैट में होगी।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ótimo. Os próximos salvamentos usarão o mesmo formato."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "좋아요. 앞으로도 같은 형식으로 저장할게요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuyệt. Các lần lưu sau sẽ dùng cùng định dạng."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagus. Simpanan berikutnya memakai format yang sama."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fint. Nye gemte billeder bruger samme format."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เยี่ยม การบันทึกครั้งต่อไปจะใช้รูปแบบเดียวกัน"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toppen. Nya sparningar använder samma format."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genial. Lo próximo que guardes usará el mismo formato."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رائع. ستستخدم الحفظات الجديدة التنسيق نفسه."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "太好了。之後儲存會沿用這個格式。"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flott. Nye lagringer bruker samme format."
+          }
+        }
+      }
+    },
+    "motion.trouble.title": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hadi hareket ettirelim"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zo krijg je beweging"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "動かすには"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So kommt Bewegung hinein"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Давайте оживим их"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawmy, by się ruszała"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let’s get it moving"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facciamolo muovere"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让它动起来"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faisons-le bouger"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आइए इसे चलाएँ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vamos fazer ele se mexer"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "움직이게 해 볼게요"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cùng làm nó chuyển động"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayo buat bergerak"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lad os få den til at bevæge sig"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มาทำให้ขยับกัน"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Så får du den att röra sig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hagamos que se mueva"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لنجعلها تتحرك"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓它動起來"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La oss få den til å bevege seg"
+          }
+        }
+      }
+    },
+    "motion.trouble.body": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşük Güç Modu’nu ve Hareketi Azalt’ı kapat (Ayarlar › Erişilebilirlik › Hareket), sonra Live Photo’yu yeniden seç. Duvar kağıdı düzenleyicisinde Live Photo oynatma düğmesinin açık olduğundan emin ol. Kaydedilen fotoğrafı olduğu gibi kullan: düzenlenmiş kopyalar, Döngü veya Sektirme efektleri ve paylaşılan albümlerden gelen kopyalar hareketi kaybeder."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet de energiebesparingsmodus en 'Verminder beweging' uit (Instellingen › Toegankelijkheid › Beweging) en kies de Live Photo opnieuw. Zorg in de achtergrondeditor dat de Live Photo-afspeelknop aan staat. Gebruik de bewaarde foto zoals hij is: bewerkte kopieën, Herhaal- of Stuiter-effecten en kopieën uit gedeelde albums verliezen de beweging."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低電力モードと「視差効果を減らす」（設定 › アクセシビリティ › 動作）をオフにしてから、Live Photosを選び直してください。壁紙エディタでLive Photosの再生ボタンがオンになっていることを確認してください。保存した写真はそのまま使ってください。編集したコピー、ループやバウンスのエフェクト、共有アルバムからのコピーは動きが失われます。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deaktiviere den Stromsparmodus und „Bewegung reduzieren“ (Einstellungen › Bedienungshilfen › Bewegung) und wähle das Live Photo erneut. Achte im Hintergrund-Editor darauf, dass die Live Photo-Wiedergabetaste aktiviert ist. Nutze das gesicherte Foto unverändert: Bearbeitete Kopien, Endlos- oder Abprallen-Effekte und Kopien aus geteilten Alben verlieren die Bewegung."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выключите режим энергосбережения и «Уменьшение движения» (Настройки › Универсальный доступ › Движение), затем снова выберите Live Photo. В редакторе обоев проверьте, что кнопка воспроизведения Live Photo включена. Используйте сохранённое фото без изменений: отредактированные копии, эффекты «Петля» или «Маятник» и копии из общих альбомов теряют движение."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłącz tryb niskiego zużycia energii i Ogranicz ruch (Ustawienia › Dostępność › Ruch), a potem wybierz zdjęcie Live Photo ponownie. W edytorze tapety upewnij się, że przycisk odtwarzania Live Photo jest włączony. Używaj zapisanego zdjęcia bez zmian: edytowane kopie, efekty Pętla lub Odbicie oraz kopie z albumów udostępnionych tracą ruch."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off Low Power Mode and Reduce Motion (Settings › Accessibility › Motion), then pick the Live Photo again. In the wallpaper editor, make sure the Live Photo play button is on. Use the saved photo as it is: edited copies, Loop or Bounce effects and copies from shared albums lose motion."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disattiva Risparmio energetico e Riduci movimento (Impostazioni › Accessibilità › Movimento), poi scegli di nuovo la Live Photo. Nell’editor dello sfondo, assicurati che il pulsante di riproduzione Live Photo sia attivo. Usa la foto salvata così com’è: copie modificate, effetti Loop o Rimbalzo e copie da album condivisi perdono il movimento."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请关闭低电量模式和“减弱动态效果”（设置 › 辅助功能 › 动态效果），然后重新选择这张实况照片。在墙纸编辑器中，确认实况照片的播放按钮已打开。请直接使用保存的照片：编辑过的副本、循环播放或来回播放效果以及共享相簿中的副本都会失去动态效果。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivez le mode Économie d’énergie et Réduire les animations (Réglages › Accessibilité › Mouvement), puis choisissez à nouveau la Live Photo. Dans l’éditeur de fond d’écran, vérifiez que le bouton de lecture Live Photo est activé. Utilisez la photo enregistrée telle quelle : les copies modifiées, les effets Boucle ou Rebond et les copies d’albums partagés perdent le mouvement."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लो पावर मोड और कम गति (सेटिंग्ज़ › ऐक्सेसिबिलिटी › गति) बंद करें, फिर Live Photo दोबारा चुनें। वॉलपेपर एडिटर में Live Photo का प्ले बटन चालू रखें। सेव की गई फ़ोटो को वैसे ही इस्तेमाल करें: संपादित कॉपी, लूप या बाउंस इफ़ेक्ट और शेयर किए गए एल्बम की कॉपी में मोशन नहीं रहता।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desative o Modo de Pouca Energia e Reduzir Movimento (Ajustes › Acessibilidade › Movimento) e escolha a Live Photo de novo. No editor de papel de parede, verifique se o botão de reprodução da Live Photo está ativado. Use a foto salva como está: cópias editadas, efeitos Repetição ou Ricochete e cópias de álbuns compartilhados perdem o movimento."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저전력 모드와 동작 줄이기(설정 › 손쉬운 사용 › 동작)를 끈 다음 Live Photo를 다시 선택하세요. 배경화면 편집기에서 Live Photo 재생 버튼이 켜져 있는지 확인하세요. 저장된 사진을 그대로 사용하세요. 편집한 사본, 루프나 바운스 효과, 공유 앨범의 사본은 움직임이 사라집니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt Chế độ nguồn điện thấp và Giảm chuyển động (Cài đặt › Trợ năng › Chuyển động), rồi chọn lại Live Photo. Trong trình chỉnh sửa hình nền, hãy bật nút phát Live Photo. Dùng ảnh đã lưu như nguyên bản: bản sao đã sửa, hiệu ứng Lặp lại hoặc Nảy và bản sao từ album được chia sẻ sẽ mất chuyển động."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matikan Mode Daya Rendah dan Kurangi Gerakan (Pengaturan › Aksesibilitas › Gerakan), lalu pilih Live Photo lagi. Di editor wallpaper, pastikan tombol putar Live Photo menyala. Gunakan foto yang tersimpan apa adanya: salinan yang diedit, efek Loop atau Pantul, dan salinan dari album bersama kehilangan gerakan."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå Strømsparetilstand og Reducer bevægelse fra (Indstillinger › Tilgængelighed › Bevægelse), og vælg Live Photo-billedet igen. Sørg for, at Live Photo-afspilningsknappen er slået til i baggrundseditoren. Brug det gemte billede, som det er: Redigerede kopier, Loop- eller Bounce-effekter og kopier fra delte album mister bevægelsen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปิดโหมดประหยัดพลังงานและการลดการเคลื่อนไหว (การตั้งค่า › การช่วยการเข้าถึง › การเคลื่อนไหว) แล้วเลือก Live Photo อีกครั้ง ในตัวแก้ไขภาพพื้นหลัง ตรวจสอบว่าปุ่มเล่น Live Photo เปิดอยู่ ใช้รูปที่บันทึกไว้ตามเดิม สำเนาที่แก้ไข เอฟเฟกต์วนซ้ำหรือเด้งกลับ และสำเนาจากอัลบั้มที่แชร์จะไม่มีการเคลื่อนไหว"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stäng av Strömsparläge och Minska rörelse (Inställningar › Hjälpmedel › Rörelse) och välj Live Photo-bilden igen. Se till att uppspelningsknappen för Live Photo är på i bakgrundsredigeraren. Använd den sparade bilden som den är: redigerade kopior, Loop- eller Studs-effekter och kopior från delade album tappar rörelsen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactiva el modo de bajo consumo y Reducir movimiento (Ajustes › Accesibilidad › Movimiento) y vuelve a elegir la Live Photo. En el editor de fondos, asegúrate de que el botón de reproducción de Live Photo esté activado. Usa la foto guardada tal cual: las copias editadas, los efectos Bucle o Rebote y las copias de álbumes compartidos pierden el movimiento."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقف وضع الطاقة المنخفضة وتقليل الحركة (الإعدادات › تسهيلات الاستخدام › الحركة)، ثم اختر صورة Live Photo مجددًا. في محرر الخلفية، تأكد من تشغيل زر تشغيل Live Photo. استخدم الصورة المحفوظة كما هي: النسخ المعدّلة وتأثيرات التكرار والارتداد والنسخ من الألبومات المشتركة تفقد الحركة."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請關閉低耗電模式和「減少動態效果」（設定 › 輔助使用 › 動態效果），然後重新選擇這張原況照片。在背景圖片編輯器中，確認原況照片的播放按鈕已開啟。請直接使用儲存的照片：編輯過的副本、重複播放或來回彈跳效果，以及共享相簿中的副本都會失去動態效果。"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå av Strømsparingsmodus og Reduser bevegelse (Innstillinger › Tilgjengelighet › Bevegelse), og velg Live Photo-bildet på nytt. Sørg for at Live Photo-avspillingsknappen er på i bakgrunnsredigereren. Bruk det lagrede bildet slik det er: Redigerte kopier, Loop- eller Sprett-effekter og kopier fra delte album mister bevegelsen."
+          }
+        }
+      }
+    },
+    "motion.resave": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyumlu sürümü kaydet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar een compatibele versie"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "互換バージョンを保存"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kompatible Version sichern"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить совместимую версию"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz wersję zgodną"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save a compatibility version"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva una versione compatibile"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存兼容版本"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer une version compatible"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संगत संस्करण सेव करें"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar uma versão compatível"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "호환 버전 저장"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu phiên bản tương thích"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simpan versi kompatibel"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gem en kompatibel version"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกเวอร์ชันที่เข้ากันได้"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spara en kompatibel version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar una versión compatible"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ نسخة متوافقة"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存相容版本"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagre en kompatibel versjon"
+          }
+        }
+      }
+    },
+    "motion.saving": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyumlu sürüm kaydediliyor…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compatibele versie bewaren…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "互換バージョンを保存中…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kompatible Version wird gesichert …"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохраняем совместимую версию…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisywanie wersji zgodnej…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving a compatibility version…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvataggio della versione compatibile…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在保存兼容版本…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement d’une version compatible…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संगत संस्करण सेव हो रहा है…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvando uma versão compatível…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "호환 버전 저장 중…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang lưu phiên bản tương thích…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menyimpan versi kompatibel…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemmer en kompatibel version …"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "กำลังบันทึกเวอร์ชันที่เข้ากันได้…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparar en kompatibel version …"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardando una versión compatible…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ حفظ نسخة متوافقة…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在儲存相容版本…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagrer en kompatibel versjon …"
+          }
+        }
+      }
+    },
+    "motion.resaved": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraflar’a kaydedildi. Yeniden duvar kağıdı yap, sonra buraya dön."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaard in Foto’s. Stel hem opnieuw in als achtergrond en kom dan hier terug."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "写真に保存しました。もう一度壁紙に設定してから、ここに戻ってください。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Fotos gesichert. Lege es erneut als Hintergrundbild fest und komm dann hierher zurück."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранено в «Фото». Снова установите его как обои и вернитесь сюда."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisano w Zdjęciach. Ustaw je ponownie jako tapetę i wróć tutaj."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved to Photos. Set it as your wallpaper again, then come back here."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvato in Foto. Impostalo di nuovo come sfondo, poi torna qui."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已存入“照片”。请再次设为墙纸，然后回到这里。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistré dans Photos. Définissez-le à nouveau comme fond d’écran, puis revenez ici."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ोटो में सेव हो गया। इसे फिर से वॉलपेपर बनाएँ, फिर यहाँ लौटें।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvo no Fotos. Defina como papel de parede de novo e volte aqui."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진에 저장했어요. 다시 배경화면으로 설정한 다음 여기로 돌아오세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu vào Ảnh. Hãy đặt lại làm hình nền rồi quay lại đây."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tersimpan di Foto. Jadikan wallpaper lagi, lalu kembali ke sini."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemt i Fotos. Brug det som baggrund igen, og kom så tilbage hertil."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกในรูปภาพแล้ว ตั้งเป็นภาพพื้นหลังอีกครั้ง แล้วกลับมาที่นี่"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparad i Bilder. Ställ in den som bakgrund igen och kom sedan tillbaka hit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardado en Fotos. Configúralo de nuevo como fondo y vuelve aquí."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحفظ في الصور. عيّنها خلفية مرة أخرى، ثم عُد إلى هنا."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已存入「照片」。請再次設為背景圖片，然後回到這裡。"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagret i Bilder. Bruk det som bakgrunn igjen, og kom så tilbake hit."
+          }
+        }
+      }
+    },
+    "motion.closing.title": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, iPhone’unda sabit kalacak"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze blijft stil op je iPhone"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この壁紙はお使いのiPhoneでは静止画になります"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses bleibt auf deinem iPhone unbewegt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На вашем iPhone эти обои останутся статичными"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta pozostanie nieruchoma na Twoim iPhonie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This one stays still on your iPhone"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo resta fermo sul tuo iPhone"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这张墙纸在你的 iPhone 上会保持静止"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celui-ci reste fixe sur votre iPhone"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह आपके iPhone पर स्थिर रहेगा"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este fica parado no seu iPhone"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 배경화면은 iPhone에서 정지 화면으로 보여요"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hình này sẽ đứng yên trên iPhone của bạn"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yang ini tetap diam di iPhone Anda"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne forbliver stille på din iPhone"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ภาพนี้จะนิ่งบน iPhone ของคุณ"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den här står still på din iPhone"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este se queda quieto en tu iPhone"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستبقى هذه ثابتة على iPhone"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這張背景圖片在你的 iPhone 上會保持靜止"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denne forblir stille på iPhonen din"
+          }
+        }
+      }
+    },
+    "motion.closing.body": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimizdeki tüm biçimleri denedik. Hangi Live Photo’ların hareket edeceğine iOS karar veriyor ve nedenini söylemiyor; bu yüzden bu duvar kağıdı sabit kalacak. Diğer sahneler veya kendi videoların yine de hareket edebilir."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We hebben al onze formaten geprobeerd. iOS bepaalt welke Live Photos bewegen en zegt niet waarom, dus deze blijft een stilstaande achtergrond. Andere scènes of je eigen video’s kunnen wel bewegen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用意しているすべての形式を試しました。どのLive Photosが動くかはiOSが理由を示さずに決めるため、この壁紙は静止画のままになります。ほかのシーンやご自身の動画なら動く場合があります。"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wir haben jedes Format ausprobiert. iOS entscheidet ohne Begründung, welche Live Photos sich bewegen, daher bleibt dieses ein Standbild. Andere Szenen oder deine eigenen Videos bewegen sich vielleicht trotzdem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мы попробовали все наши форматы. iOS сама решает, какие Live Photo двигаются, и не объясняет почему, поэтому эти обои останутся статичными. Другие сцены или ваши собственные видео могут двигаться."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wypróbowaliśmy wszystkie nasze formaty. iOS decyduje, które zdjęcia Live Photo się ruszają, i nie podaje powodu, więc ta tapeta pozostanie nieruchoma. Inne sceny lub Twoje własne filmy mogą się ruszać."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We tried every format we have. iOS decides which Live Photos move and does not say why, so this one stays a still wallpaper. Other scenes or your own videos may still move."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbiamo provato tutti i formati disponibili. iOS decide quali Live Photo si muovono senza spiegare perché, quindi questo resta uno sfondo fisso. Altre scene o i tuoi video potrebbero muoversi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们已经试过所有格式。哪些实况照片能动由 iOS 决定，且不会说明原因，所以这张会保持为静态墙纸。其他场景或你自己的视频仍可能动起来。"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nous avons essayé tous nos formats. iOS décide quelles Live Photos bougent sans dire pourquoi : celui-ci reste donc un fond d’écran fixe. D’autres scènes ou vos propres vidéos peuvent encore bouger."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हमने अपने सभी फ़ॉर्मैट आज़माए। कौन-सी Live Photo चलेगी, यह iOS तय करता है और कारण नहीं बताता, इसलिए यह स्थिर वॉलपेपर रहेगा। दूसरे दृश्य या आपके अपने वीडियो चल सकते हैं।"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testamos todos os formatos que temos. O iOS decide quais Live Photos se mexem e não diz por quê, então este fica como papel de parede parado. Outras cenas ou seus próprios vídeos ainda podem se mexer."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가지고 있는 모든 형식을 시도했어요. 어떤 Live Photo가 움직일지는 iOS가 이유 없이 정하기 때문에 이 배경화면은 정지 화면으로 남아요. 다른 장면이나 직접 찍은 동영상은 움직일 수 있어요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chúng tôi đã thử mọi định dạng hiện có. iOS tự quyết định Live Photo nào được chuyển động và không cho biết lý do, nên hình này sẽ là hình nền tĩnh. Các cảnh khác hoặc video của riêng bạn vẫn có thể chuyển động."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kami sudah mencoba semua format yang ada. iOS menentukan Live Photo mana yang bergerak tanpa menjelaskan alasannya, jadi yang ini tetap menjadi wallpaper diam. Adegan lain atau video Anda sendiri mungkin tetap bergerak."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vi har prøvet alle vores formater. iOS bestemmer, hvilke Live Photo-billeder der bevæger sig, og siger ikke hvorfor, så denne forbliver en stillestående baggrund. Andre scener eller dine egne videoer kan stadig bevæge sig."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เราลองทุกรูปแบบที่มีแล้ว iOS เป็นผู้ตัดสินว่า Live Photo ใดจะขยับโดยไม่บอกเหตุผล ภาพนี้จึงเป็นภาพพื้นหลังแบบนิ่ง ฉากอื่นหรือวิดีโอของคุณเองอาจยังขยับได้"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vi har provat alla våra format. iOS avgör vilka Live Photo-bilder som rör sig och säger inte varför, så den här blir en stillbild. Andra scener eller dina egna videor kan fortfarande röra sig."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probamos todos los formatos que tenemos. iOS decide qué Live Photos se mueven y no explica por qué, así que este se queda como fondo fijo. Otras escenas o tus propios videos pueden moverse."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جرّبنا كل التنسيقات المتاحة لدينا. يقرر iOS أي صور Live Photo تتحرك دون أن يوضح السبب، لذا ستبقى هذه خلفية ثابتة. قد تتحرك مشاهد أخرى أو مقاطع الفيديو الخاصة بك."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我們已經試過所有格式。哪些原況照片能動由 iOS 決定，且不會說明原因，所以這張會保持為靜態背景圖片。其他場景或你自己的影片仍可能動起來。"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vi har prøvd alle formatene våre. iOS bestemmer hvilke Live Photo-bilder som beveger seg, uten å si hvorfor, så denne forblir en stillestående bakgrunn. Andre scener eller dine egne videoer kan fortsatt bevege seg."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

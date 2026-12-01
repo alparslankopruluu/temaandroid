@@ -288,5 +288,17 @@
   "trial.reminder.title": "Your ScreenMotion trial ends tomorrow",
   "trial.reminder.body": "To manage it, open Settings, tap your name, then Subscriptions.",
   "pro.bestValue": "Best value",
-  "pro.trial.switch": "Prefer to try first? %d days free with Yearly"
+  "pro.trial.switch": "Prefer to try first? %d days free with Yearly",
+  "motion.question": "Did your wallpaper move?",
+  "motion.question.detail": "Lock your iPhone and wake it: the Lock Screen plays the motion once.",
+  "motion.yes": "Yes, it moves",
+  "motion.no": "No",
+  "motion.thanks": "Great. New saves will use the same format.",
+  "motion.trouble.title": "Let’s get it moving",
+  "motion.trouble.body": "Turn off Low Power Mode and Reduce Motion (Settings › Accessibility › Motion), then pick the Live Photo again. In the wallpaper editor, make sure the Live Photo play button is on. Use the saved photo as it is: edited copies, Loop or Bounce effects and copies from shared albums lose motion.",
+  "motion.resave": "Save a compatibility version",
+  "motion.saving": "Saving a compatibility version…",
+  "motion.resaved": "Saved to Photos. Set it as your wallpaper again, then come back here.",
+  "motion.closing.title": "This one stays still on your iPhone",
+  "motion.closing.body": "We tried every format we have. iOS decides which Live Photos move and does not say why, so this one stays a still wallpaper. Other scenes or your own videos may still move."
 }

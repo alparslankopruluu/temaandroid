@@ -108,6 +108,7 @@ struct VideoLiveView: View {
                 .overlay(alignment: .top) { LockScreenClock(compact: false).padding(.top, 24).allowsHitTesting(false) }
             if exported {
                 Label("export.success", systemImage: "checkmark.circle.fill").font(.title2.bold()).foregroundStyle(Design.accent)
+                WallpaperMotionCard()
                 WallpaperSetupSteps { showGuide = true }
                 Button("video.another") { reset() }.frame(maxWidth: .infinity, minHeight: 44)
             } else {
@@ -190,14 +191,16 @@ struct VideoLiveView: View {
         player.pause()
         AppTelemetry.log(.exportStarted, ["kind": "video"])
         do {
-            _ = try await service.exportClip(clip, start: start, fit: fit)
+            let recipe = WallpaperMotionStore.shared.defaultRecipe
+            _ = try await service.exportClip(clip, start: start, fit: fit, compatibility: recipe)
             if !purchases.isPro { library.recordVideoConversion() }
             AppTelemetry.log(.videoConverted, ["pro": purchases.isPro ? "1" : "0", "framing": fit ? "fit" : "fill"])
             AppTelemetry.log(.exportCompleted, ["kind": "video"])
             exported = true
-            // A rating is queued for the user's return; the notification question waits for the 2nd save so prompts never stack.
+            // The motion question waits for the user's return from Photos and a Yes earns the rating;
+            // the notification question waits for the 2nd save so prompts never stack.
             let saves = library.recordSuccessfulExport()
-            library.queueReview(afterSave: saves)
+            WallpaperMotionStore.shared.registerSave(.clip(path: clip.path, start: start, fit: fit), recipe: recipe, kind: "video", save: saves)
             if saves == 2 { Task { await PushService.shared.requestPermission(source: "second_save") } }
         } catch {
             AppTelemetry.log(.exportFailed, ["kind": "video", "reason": ExportFailure.reason(error)])

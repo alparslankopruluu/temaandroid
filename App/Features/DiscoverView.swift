@@ -106,6 +106,8 @@ struct DiscoverView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     header.zIndex(1)
+                    // After a save, the user's return from Photos: did the wallpaper move?
+                    WallpaperMotionCard()
                     if showSearch { TextField("search.placeholder", text: $query).textFieldStyle(.roundedBorder).accessibilityIdentifier("themeSearch") }
                     if query.isEmpty, filter == .all {
                         if let theme = ThemeCatalog.featured(in: filtered) { hero(theme) }
@@ -133,7 +135,7 @@ struct DiscoverView: View {
                     Text("platform.short").font(.footnote).foregroundStyle(Design.muted).padding(.bottom, 20)
                 }.padding(.horizontal, Design.padding).padding(.top, 10)
             }.background(Design.background).toolbar(.hidden, for: .navigationBar)
-                .modifier(ReviewOnReturn())
+                .modifier(WallpaperMotionReturn())
                 // Discover is the first tab and stays alive for the session; clear a stale trial reminder here.
                 .onChange(of: TrialReminder.shouldRemove(isPro: purchases.isPro, entitlementsLoaded: purchases.offeringAvailable), initial: true) { _, remove in
                     if remove { TrialReminderService.shared.removePendingReminder() }

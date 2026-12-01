@@ -288,5 +288,17 @@
   "trial.reminder.title": "Thời gian dùng thử ScreenMotion kết thúc vào ngày mai",
   "trial.reminder.body": "Để quản lý, hãy mở Cài đặt, chạm vào tên của bạn, rồi chọn Gói đăng ký.",
   "pro.bestValue": "Tiết kiệm nhất",
-  "pro.trial.switch": "Muốn dùng thử trước? Miễn phí %d ngày với gói Hàng năm"
+  "pro.trial.switch": "Muốn dùng thử trước? Miễn phí %d ngày với gói Hàng năm",
+  "motion.question": "Hình nền của bạn có chuyển động không?",
+  "motion.question.detail": "Khóa iPhone rồi đánh thức: Màn hình khóa sẽ phát chuyển động một lần.",
+  "motion.yes": "Có, nó chuyển động",
+  "motion.no": "Không",
+  "motion.thanks": "Tuyệt. Các lần lưu sau sẽ dùng cùng định dạng.",
+  "motion.trouble.title": "Cùng làm nó chuyển động",
+  "motion.trouble.body": "Tắt Chế độ nguồn điện thấp và Giảm chuyển động (Cài đặt › Trợ năng › Chuyển động), rồi chọn lại Live Photo. Trong trình chỉnh sửa hình nền, hãy bật nút phát Live Photo. Dùng ảnh đã lưu như nguyên bản: bản sao đã sửa, hiệu ứng Lặp lại hoặc Nảy và bản sao từ album được chia sẻ sẽ mất chuyển động.",
+  "motion.resave": "Lưu phiên bản tương thích",
+  "motion.saving": "Đang lưu phiên bản tương thích…",
+  "motion.resaved": "Đã lưu vào Ảnh. Hãy đặt lại làm hình nền rồi quay lại đây.",
+  "motion.closing.title": "Hình này sẽ đứng yên trên iPhone của bạn",
+  "motion.closing.body": "Chúng tôi đã thử mọi định dạng hiện có. iOS tự quyết định Live Photo nào được chuyển động và không cho biết lý do, nên hình này sẽ là hình nền tĩnh. Các cảnh khác hoặc video của riêng bạn vẫn có thể chuyển động."
 }

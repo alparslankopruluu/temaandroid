@@ -36,8 +36,6 @@ enum ReviewPolicy {
     private(set) var videoConversions = 0
     private(set) var successfulExports = 0
     private(set) var hasSeenLaunchPaywall = false
-    /// A rating earned by a save, asked when the user next returns to the app (see `ReviewOnReturn`).
-    private(set) var reviewPending = false
     /// Discover filters picked during onboarding; matching scenes are listed first.
     private(set) var interests: [String] = []
     /// The scene Nightstand reopens with, so a charging automation lands on the user's own pick.
@@ -58,7 +56,6 @@ enum ReviewPolicy {
         videoConversions = defaults.integer(forKey: "video-conversions")
         successfulExports = defaults.integer(forKey: "successful-exports")
         hasSeenLaunchPaywall = defaults.bool(forKey: "launch-paywall")
-        reviewPending = defaults.bool(forKey: "review-pending")
         interests = defaults.stringArray(forKey: "interests") ?? []
         nightstandThemeID = defaults.string(forKey: "nightstand-theme")
         if let data = defaults.data(forKey: "designs"), let decoded = try? JSONDecoder().decode([SavedDesign].self, from: data) { designs = decoded }
@@ -79,23 +76,11 @@ enum ReviewPolicy {
     func setNightstandTheme(_ id: String) { nightstandThemeID = id; defaults.set(id, forKey: "nightstand-theme") }
     var freeVideoConversionsLeft: Int { max(0, Self.freeVideoConversions - videoConversions) }
     func recordVideoConversion() { videoConversions += 1; defaults.set(videoConversions, forKey: "video-conversions") }
-    /// Returns the new total; `queueReview(afterSave:)` and the notification question key off it.
+    /// Returns the new total; the motion question's rating rule and the notification question key off it.
     @discardableResult func recordSuccessfulExport() -> Int {
         successfulExports += 1
         defaults.set(successfulExports, forKey: "successful-exports")
         return successfulExports
-    }
-    func queueReview(afterSave count: Int) {
-        guard ReviewPolicy.earnsReview(save: count) else { return }
-        reviewPending = true
-        defaults.set(true, forKey: "review-pending")
-    }
-    /// True once per earned review; the caller shows the system prompt.
-    func takePendingReview() -> Bool {
-        guard reviewPending else { return false }
-        reviewPending = false
-        defaults.set(false, forKey: "review-pending")
-        return true
     }
     func toggleStep(_ key: String) {
         if installationSteps.contains(key) { installationSteps.remove(key) } else { installationSteps.insert(key) }
